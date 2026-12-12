@@ -30,3 +30,4 @@ soulshale.raids.*
 soulshale.maps.*
 soulshale.worldgen.*
 soulshale.client.*
+soulshale.structures.*

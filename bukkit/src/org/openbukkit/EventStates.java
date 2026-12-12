@@ -54,6 +54,8 @@ final class EventStates {
         CookEvents.kinds(k);
         ProtectionEvents.kinds(k);
         PaperEvents.kinds(k);
+        // Last: where the server fires them, its events replace the layer's emulations above.
+        ServerStateEvents.kinds(k);
         k.forEach((c, kind) -> m.put(c.getName().replace('.', '/'), kind));
     }
 
@@ -68,6 +70,12 @@ final class EventStates {
         }
         if (kind >= SoulEvents.event.VEHICLE_CREATE && kind <= SoulEvents.event.VEHICLE_ENTITY_COLLISION) {
             return VehicleEvents.create(kind, header);
+        }
+        if (kind >= SoulEvents.event.TAB_COMPLETE && kind <= SoulEvents.event.PERMISSIONS_CHANGED
+                || kind >= SoulEvents.event.TICK_START && kind <= SoulEvents.event.RESOURCES_RELOADED
+                || kind == SoulEvents.event.ENTITIES_LOAD
+                || kind == SoulEvents.event.ENTITIES_UNLOAD) {
+            return ServerStateEvents.create(kind, header);
         }
         Events.State s = GameplayEvents.create(kind, header);
         if (s == null) {

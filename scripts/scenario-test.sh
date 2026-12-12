@@ -51,6 +51,9 @@ cp -r examples/containers/resources/. "$BUILD/classes/containers/"
 compile_java "$BUILD/classes/clientviews" "$CLASSPATH_LIBS" examples/clientviews/src
 cp -r examples/clientviews/resources/. "$BUILD/classes/clientviews/"
 "$JAR" --create --file "$BUILD/local-plugins/clientviews.jar" -C "$BUILD/classes/clientviews" .
+compile_java "$BUILD/classes/serverapi" "$CLASSPATH_LIBS" examples/serverapi/src
+cp -r examples/serverapi/resources/. "$BUILD/classes/serverapi/"
+"$JAR" --create --file "$BUILD/local-plugins/serverapi.jar" -C "$BUILD/classes/serverapi" .
 fetch_paper_jar
 CATALOGUE="$BUILD/plugin-test/catalogue.json"
 exec python3 "$ROOT/scripts/scenario_test.py" --server "$SERVER" \

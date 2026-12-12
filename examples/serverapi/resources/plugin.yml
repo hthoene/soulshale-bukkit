@@ -1,0 +1,13 @@
+name: OpenBukkitServerApi
+version: 1.0.0
+main: org.openbukkit.examples.serverapi.ServerApiPlugin
+api-version: '26.3'
+description: Test helper of scripts/scenario-test.sh. /sa <step> copies and places structure templates, sends chat of chat types and reports the server list ping, tab completion, harvest and tick events it saw.
+commands:
+  sa:
+    description: Runs a server API step (console).
+    usage: /sa <step>
+    permission: openbukkit.serverapi
+permissions:
+  openbukkit.serverapi:
+    default: op

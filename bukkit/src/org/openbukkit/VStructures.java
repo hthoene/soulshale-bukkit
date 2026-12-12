@@ -35,6 +35,7 @@ import org.bukkit.util.BlockTransformer;
 import org.bukkit.util.BlockVector;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.EntityTransformer;
+import org.openbukkit.jvm.Native;
 
 /**
  * Bukkit's structure templates ({@code StructureManager}): Vanilla's structure files
@@ -226,7 +227,12 @@ final class VStructures implements StructureManager {
             if (palettes.isEmpty()) {
                 return;
             }
-            List<Block> blocks = palettes.get(palette == -1 ? random.nextInt(palettes.size()) : palette);
+            int chosen = palette == -1 ? random.nextInt(palettes.size()) : palette;
+            if (StructuresApi.on()
+                    && placeNative(world, ox, oy, oz, includeEntities, rotation, mirror, chosen, integrity, random)) {
+                return;
+            }
+            List<Block> blocks = palettes.get(chosen);
             for (Block b : blocks) {
                 if (integrity < 1.0F && random.nextFloat() > integrity) {
                     continue;
@@ -280,6 +286,110 @@ final class VStructures implements StructureManager {
             }
         }
 
+        /**
+         * Loads the chunks the template can reach from the origin in any rotation and mirror, as
+         * Bukkit's block writes do: the server places only into loaded chunks.
+         */
+        private void loadArea(World world, int ox, int oz) {
+            int reach = Math.max(sizeX, sizeZ);
+            int id = ((VWorld) world).id;
+            for (int cx = (ox - reach) >> 4; cx <= (ox + reach) >> 4; cx++) {
+                for (int cz = (oz - reach) >> 4; cz <= (oz + reach) >> 4; cz++) {
+                    NativeAccess.loadChunk(id, cx, cz);
+                }
+            }
+        }
+
+        /**
+         * Places the template by the server's structure placement ({@code soulshale.structures});
+         * false when the server did not take it (the caller places block by block). A world the
+         * calling thread does not own gets it on its own thread, as the layer's other writes.
+         */
+        private boolean placeNative(
+                World world,
+                int ox,
+                int oy,
+                int oz,
+                boolean includeEntities,
+                StructureRotation rotation,
+                Mirror mirror,
+                int palette,
+                float integrity,
+                Random random) {
+            long template = StructuresApi.load(BinaryNbt.write(save(this)));
+            if (template == 0) {
+                return false;
+            }
+            long seed = random.nextLong();
+            Runnable placed = () -> {
+                try {
+                    loadArea(world, ox, oz);
+                    int later = StructuresApi.place(
+                            world, template, ox, oy, oz, rotation, mirror, integrity, seed, palette, includeEntities);
+                    if (later != org.openbukkit.abi.SoulCore.status.OK) {
+                        Native.log(
+                                org.openbukkit.abi.SoulCore.log_level.WARN,
+                                "Structure placement failed (" + later + "): " + Native.lastError());
+                    }
+                } finally {
+                    StructuresApi.release(template);
+                }
+            };
+            loadArea(world, ox, oz);
+            int status = StructuresApi.place(
+                    world, template, ox, oy, oz, rotation, mirror, integrity, seed, palette, includeEntities);
+            if (status == org.openbukkit.abi.SoulCore.status.OK) {
+                StructuresApi.release(template);
+                return true;
+            }
+            if (NativeAccess.defer(world, status, placed)) {
+                return true;
+            }
+            StructuresApi.release(template);
+            Native.log(
+                    org.openbukkit.abi.SoulCore.log_level.WARN,
+                    "Structure placement by the server failed (" + status + "), placing block by block: "
+                            + Native.lastError());
+            return false;
+        }
+
+        /**
+         * {@link #fill} by the server's capture ({@code soulshale.structures}): the blocks, block
+         * entities and entities of the box as a structure block saves them; false when the server
+         * did not capture it (the caller reads block by block). The persistent data stays.
+         */
+        private boolean fillNative(
+                World world, int ox, int oy, int oz, int sx, int sy, int sz, boolean includeEntities) {
+            long template = StructuresApi.capture(world, ox, oy, oz, sx, sy, sz, includeEntities);
+            if (template == 0) {
+                return false;
+            }
+            byte[] nbt;
+            try {
+                nbt = StructuresApi.save(template);
+            } finally {
+                StructuresApi.release(template);
+            }
+            if (nbt == null) {
+                return false;
+            }
+            VStructure captured;
+            try {
+                captured =
+                        load(BinaryNbt.read(new GZIPInputStream(new java.io.ByteArrayInputStream(nbt)).readAllBytes()));
+            } catch (IOException | RuntimeException e) {
+                return false;
+            }
+            palettes.clear();
+            palettes.addAll(captured.palettes);
+            entities.clear();
+            entities.addAll(captured.entities);
+            sizeX = sx;
+            sizeY = sy;
+            sizeZ = sz;
+            return true;
+        }
+
         @Override
         public void fill(Location corner1, Location corner2, boolean includeEntities) {
             if (corner1.getWorld() == null || !corner1.getWorld().equals(corner2.getWorld())) {
@@ -314,6 +424,9 @@ final class VStructures implements StructureManager {
             int ox = origin.getBlockX();
             int oy = origin.getBlockY();
             int oz = origin.getBlockZ();
+            if (StructuresApi.on() && fillNative(world, ox, oy, oz, sx, sy, sz, includeEntities)) {
+                return;
+            }
             List<Block> full = new ArrayList<>();
             List<Block> withEntity = new ArrayList<>();
             List<Block> other = new ArrayList<>();
@@ -480,12 +593,12 @@ final class VStructures implements StructureManager {
         return root;
     }
 
-    /** A block state as a palette entry ({@code Name}, {@code Properties}). */
+    /** A block state as a palette entry ({@code id}, {@code properties}, as Vanilla writes it). */
     private static Map<String, Object> stateNbt(BlockData d) {
         String s = d.getAsString();
         Map<String, Object> m = new LinkedHashMap<>();
         int bracket = s.indexOf('[');
-        m.put("Name", bracket < 0 ? s : s.substring(0, bracket));
+        m.put("id", bracket < 0 ? s : s.substring(0, bracket));
         if (bracket >= 0 && s.endsWith("]") && bracket + 1 < s.length() - 1) {
             Map<String, Object> props = new LinkedHashMap<>();
             for (String kv : s.substring(bracket + 1, s.length() - 1).split(",")) {
@@ -494,18 +607,23 @@ final class VStructures implements StructureManager {
                     props.put(kv.substring(0, eq), kv.substring(eq + 1));
                 }
             }
-            m.put("Properties", props);
+            m.put("properties", props);
         }
         return m;
     }
 
-    /** A palette entry as block data; air for an unknown block. */
+    /**
+     * A palette entry as block data ({@code id} and {@code properties}, or the {@code Name} and
+     * {@code Properties} of older files); air for an unknown block.
+     */
     private static BlockData blockData(Object entry) {
-        if (!(entry instanceof Map<?, ?> m) || !(m.get("Name") instanceof String name)) {
+        if (!(entry instanceof Map<?, ?> m)
+                || !((m.containsKey("id") ? m.get("id") : m.get("Name")) instanceof String name)) {
             return Bukkit.createBlockData(org.bukkit.Material.AIR);
         }
+        Object properties = m.containsKey("properties") ? m.get("properties") : m.get("Properties");
         StringBuilder b = new StringBuilder(name);
-        if (m.get("Properties") instanceof Map<?, ?> props && !props.isEmpty()) {
+        if (properties instanceof Map<?, ?> props && !props.isEmpty()) {
             b.append('[');
             boolean comma = false;
             for (Map.Entry<?, ?> p : props.entrySet()) {
@@ -608,13 +726,30 @@ final class VStructures implements StructureManager {
         return registered.get(key);
     }
 
+    /**
+     * Registers in the layer and, with {@code soulshale.structures}, in the server: structure
+     * blocks, {@code /place template} and jigsaws find it as on Paper.
+     */
     @Override
     public Structure registerStructure(NamespacedKey key, Structure structure) {
-        return registered.put(key, checked(structure));
+        VStructure s = checked(structure);
+        Structure before = registered.put(key, s);
+        if (StructuresApi.on()) {
+            long template = StructuresApi.load(BinaryNbt.write(save(s)));
+            try {
+                StructuresApi.store(key.toString(), template);
+            } finally {
+                StructuresApi.release(template);
+            }
+        }
+        return before;
     }
 
     @Override
     public Structure unregisterStructure(NamespacedKey key) {
+        if (StructuresApi.on()) {
+            StructuresApi.forget(key.toString());
+        }
         return registered.remove(key);
     }
 
@@ -637,6 +772,13 @@ final class VStructures implements StructureManager {
     }
 
     private Structure find(NamespacedKey key) throws IOException {
+        if (StructuresApi.on()) {
+            // The server's templates: stored, the world's generated folder, the data packs, Vanilla's.
+            byte[] nbt = StructuresApi.find(key.toString());
+            if (nbt != null) {
+                return loadStructure(new java.io.ByteArrayInputStream(nbt));
+            }
+        }
         File generated = getStructureFile(key);
         if (generated.isFile()) {
             return loadStructure(generated);

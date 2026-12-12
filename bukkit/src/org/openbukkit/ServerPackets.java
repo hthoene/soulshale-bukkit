@@ -65,7 +65,8 @@ final class ServerPackets {
             UNTRACK,
             CONDUCT,
             RECONFIGURE,
-            "com/destroystokyo/paper/event/server/PaperServerListPingEvent");
+            "com/destroystokyo/paper/event/server/PaperServerListPingEvent",
+            "com/destroystokyo/paper/event/server/AsyncTabCompleteEvent");
 
     interface Handler {
         /** A replacement body, {@link #CANCEL}, or null to leave the packet as it is. */
@@ -125,8 +126,13 @@ final class ServerPackets {
                     ServerPackets::reconfigured);
             reconfigureListened = true;
         }
-        if (referred.contains("org/bukkit/event/server/ServerListPingEvent")
-                || referred.contains("com/destroystokyo/paper/event/server/PaperServerListPingEvent")) {
+        if (referred.contains("com/destroystokyo/paper/event/server/AsyncTabCompleteEvent")) {
+            TabCompletes.subscribe();
+        }
+        if ((referred.contains("org/bukkit/event/server/ServerListPingEvent")
+                        || referred.contains("com/destroystokyo/paper/event/server/PaperServerListPingEvent"))
+                // The server's own ping event where it has one, else the status packets.
+                && !(ServerPing.supported() && ServerPing.subscribe())) {
             listen(
                     SoulNetwork.packet_state.HANDSHAKE,
                     SoulNetwork.packet_direction.SERVERBOUND,
@@ -625,7 +631,7 @@ final class ServerPackets {
     }
 
     /** An address as the server writes it ({@code ip:port}, IPv6 in brackets); 0.0.0.0 without one. */
-    private static InetSocketAddress address(String text) {
+    static InetSocketAddress address(String text) {
         int colon = text.lastIndexOf(':');
         if (colon > 0) {
             String host = text.substring(0, colon);
@@ -642,8 +648,7 @@ final class ServerPackets {
         return new InetSocketAddress(java.net.InetAddress.ofLiteral("0.0.0.0"), 0);
     }
 
-    private record Client(InetSocketAddress address, int protocol, InetSocketAddress virtualHost)
-            implements StatusClient {
+    record Client(InetSocketAddress address, int protocol, InetSocketAddress virtualHost) implements StatusClient {
         @Override
         public SocketAddress getSocketAddress() {
             return address;
@@ -666,7 +671,7 @@ final class ServerPackets {
     }
 
     /** Paper's ping event with the server's online players. */
-    private static final class Ping extends PaperServerListPingEvent {
+    static final class Ping extends PaperServerListPingEvent {
         Ping(
                 StatusClient client,
                 Component motd,

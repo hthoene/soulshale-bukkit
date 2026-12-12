@@ -761,6 +761,54 @@ final class SelfTestApi {
                 "structure files under generated/<namespace>/structures");
     }
 
+    /**
+     * The server's structures, ping, tab completion, cookie and chat type calls (events 1.30,
+     * structures 1.0, players 1.16): without a server every path stays the layer's own, and the
+     * values handed to the server are as it reads them.
+     */
+    static void serverCalls() throws NoSuchMethodException {
+        check(
+                !StructuresApi.on()
+                        && !ServerStateEvents.NATIVE
+                        && !ServerPing.supported()
+                        && !TabCompletes.subscribe()
+                        && !VPlayerGaps.Cookies.NATIVE,
+                "without the server's calls the layer keeps its own paths");
+        check(
+                TabCompletes.start("/give @p di") == "/give @p ".length()
+                        && TabCompletes.start("/msg \u00e4\u00f6 x") == 10
+                        && TabCompletes.start("/gi") == 0,
+                "tab completions replace the last word, in bytes");
+        var plain = com.destroystokyo.paper.event.server.AsyncTabCompleteEvent.Completion.completion("a");
+        var tip = com.destroystokyo.paper.event.server.AsyncTabCompleteEvent.Completion.completion(
+                "b", net.kyori.adventure.text.Component.text("tip"));
+        check(
+                TabCompletes.json(java.util.List.of(plain, tip)).startsWith("[\"a\",{\"text\":\"b\",\"tooltip\":")
+                        && TabCompletes.json(java.util.List.of(plain, tip)).contains("tip"),
+                "tab completions as the server reads them");
+        var host = ServerPing.virtualHost("play.example:25566");
+        check(
+                host != null
+                        && host.getHostString().equals("play.example")
+                        && host.getPort() == 25566
+                        && ServerPing.virtualHost("") == null
+                        && ServerPing.virtualHost("nohost") == null,
+                "ping virtual host from host:port");
+        check(
+                !java.lang.reflect.Modifier.isAbstract(VPlayerDisplay.class
+                                .getMethod(
+                                        "sendMessage",
+                                        net.kyori.adventure.text.Component.class,
+                                        net.kyori.adventure.chat.ChatType.Bound.class)
+                                .getModifiers())
+                        && VPlayerDisplay.class
+                                        .getMethod(
+                                                "deleteMessage", net.kyori.adventure.chat.SignedMessage.Signature.class)
+                                        .getDeclaringClass()
+                                == VPlayerDisplay.class,
+                "players send chat of a chat type and delete signed messages");
+    }
+
     /** Per-player features (#543): the Player methods of players 1.4 are implemented, none left to the stub. */
     static void playerFeatures() throws NoSuchMethodException {
         check(VPlayerFakes.class.isAssignableFrom(VPlayer.class), "players implement the per-player features");

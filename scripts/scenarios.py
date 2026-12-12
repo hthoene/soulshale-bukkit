@@ -418,6 +418,20 @@ SCENARIOS = [
     # changes, a respawn, a world change and back, hidden again, and after b quits. "view _prelude"
     # forgets what the join brought; the dropped lines are Vanilla's own (bat sounds, block
     # breaking, health and permission updates of the join, respawn and world change).
+    # Server calls of Paper's API the server answers itself where it can (structure templates,
+    # chat types, the server list ping, tab completion of other commands, harvest and tick events).
+    {"name": "Server calls", "plugins": ["local:serverapi"], "steps": [
+        "con sa build", "wait 1", "run capture sa capture", "run place sa place", "wait 1",
+        "probe source blocks world 0 205 -3 2 207 -1", "probe rotated blocks world 8 205 -3 10 207 -1",
+        "probe mirrored blocks world 0 205 8 2 207 10",
+        "run vanilla sa vanilla", "wait 1", "probe igloo blocks world 20 205 10 26 209 17",
+        "run forget sa forget",
+        "con sa chat", "wait 1", "chat chat",
+        "view _prelude", "a !tab /time s", "a !tab /weather c", "a !tab /gamemode cr", "wait 2", "view tab",
+        "con sa berries", "wait 1", "a !use 1 200 2", "wait 1", "probe bush blocks world 1 200 2 1 200 2",
+        "run seen sa seen",
+        "motd motd",
+    ]},
     {"name": "Client views", "plugins": ["local:clientviews"],
      "drop": [r"view: got level_event (1025|2001) ", r"view: got health 20\.0 food=20 ",
               r"view: got (entity_event (self|other) (3|15|19|22|23|24|28)|experience 0\.00 level=0 total=0)$",
@@ -529,5 +543,5 @@ SUITE = [
     "Baseline (no plugins)", "Player.loadData", "WorldEdit", "PlotSquared", "Multiverse-Core", "LuckPerms",
     "EssentialsX", "EssentialsX Chat", "SkinsRestorer", "ProtocolLib", "Citizens", "CoreProtect", "WorldGuard",
     "DecentHolograms", "CommandPanels", "PlaceholderAPI", "floodgate", "StructuresLocateEvent",
-    "World creation reentrancy", "Client views",
+    "World creation reentrancy", "Client views", "Server calls",
 ]

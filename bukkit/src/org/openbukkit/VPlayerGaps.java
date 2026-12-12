@@ -143,6 +143,22 @@ public interface VPlayerGaps extends Player {
                 .computeIfAbsent(getUniqueId(), k -> new ConcurrentHashMap<>())
                 .computeIfAbsent(key.toString(), k -> new ConcurrentLinkedQueue<>())
                 .add(future);
+        if (Cookies.NATIVE) {
+            var s = org.openbukkit.jvm.Native.scratch();
+            int status = org.openbukkit.abi.SoulClient.request_cookie(
+                    org.openbukkit.jvm.Native.plugin, s.uuid(getUniqueId()), s.str(key.toString()));
+            if (status != org.openbukkit.abi.SoulCore.status.OK) {
+                Cookies.PENDING
+                        .getOrDefault(getUniqueId(), Map.of())
+                        .getOrDefault(key.toString(), new ConcurrentLinkedQueue<>())
+                        .remove(future);
+                future.completeExceptionally(new IllegalStateException(
+                        status == org.openbukkit.abi.SoulCore.status.NOT_FOUND
+                                ? "Player is not online"
+                                : org.openbukkit.jvm.Native.lastError()));
+            }
+            return future;
+        }
         if (!ClientPackets.send(
                 getUniqueId(),
                 ClientPackets.of("minecraft:cookie_request", new ClientPackets.Buf().string(key.toString())))) {
@@ -164,16 +180,97 @@ public interface VPlayerGaps extends Player {
         /** Vanilla's longest cookie payload. */
         private static final int MAX_PAYLOAD = 5120;
 
+        /**
+         * Whether the server asks for cookies itself (soulshale.client 1.1) and answers with
+         * {@code COOKIE_RESPONSE}; else the layer sends the request and reads the answer packet.
+         */
+        static final boolean NATIVE = org.openbukkit.abi.SoulClient.available()
+                && org.openbukkit.abi.SoulClient.hostMinor() >= 1
+                && ServerStateEvents.NATIVE;
+
         static synchronized void listen() {
             if (listening) {
                 return;
             }
             listening = true;
+            if (NATIVE) {
+                subscribe();
+                return;
+            }
             ServerPackets.listen(
                     org.openbukkit.abi.SoulNetwork.packet_state.PLAY,
                     org.openbukkit.abi.SoulNetwork.packet_direction.SERVERBOUND,
                     "minecraft:cookie_response",
                     Cookies::answer);
+        }
+
+        /** Subscribes the concurrent {@code COOKIE_RESPONSE} handler. */
+        private static void subscribe() {
+            var upcall =
+                    org.openbukkit.jvm.Native.upcall(Cookies.class, "event", org.openbukkit.abi.SoulEvents.Fn.EventFn);
+            try (java.lang.foreign.Arena arena = java.lang.foreign.Arena.ofConfined()) {
+                var spec = arena.allocate(org.openbukkit.abi.SoulEvents.SubscribeSpec.LAYOUT);
+                var out = arena.allocate(java.lang.foreign.ValueLayout.JAVA_LONG);
+                spec.set(java.lang.foreign.ValueLayout.JAVA_INT, org.openbukkit.abi.SoulEvents.SubscribeSpec.size, (int)
+                        org.openbukkit.abi.SoulEvents.SubscribeSpec.SIZE);
+                spec.set(
+                        java.lang.foreign.ValueLayout.JAVA_INT,
+                        org.openbukkit.abi.SoulEvents.SubscribeSpec.kind,
+                        org.openbukkit.abi.SoulEvents.event.COOKIE_RESPONSE);
+                spec.set(
+                        java.lang.foreign.ValueLayout.JAVA_INT,
+                        org.openbukkit.abi.SoulEvents.SubscribeSpec.priority,
+                        org.openbukkit.abi.SoulCore.priority.LOWEST);
+                spec.set(
+                        java.lang.foreign.ValueLayout.JAVA_INT,
+                        org.openbukkit.abi.SoulEvents.SubscribeSpec.flags,
+                        org.openbukkit.abi.SoulEvents.subscribe_flag.CONCURRENT);
+                spec.set(
+                        java.lang.foreign.ValueLayout.ADDRESS, org.openbukkit.abi.SoulEvents.SubscribeSpec.run, upcall);
+                spec.set(
+                        java.lang.foreign.ValueLayout.ADDRESS,
+                        org.openbukkit.abi.SoulEvents.SubscribeSpec.drop,
+                        java.lang.foreign.MemorySegment.NULL);
+                spec.set(
+                        java.lang.foreign.ValueLayout.ADDRESS,
+                        org.openbukkit.abi.SoulEvents.SubscribeSpec.user,
+                        java.lang.foreign.MemorySegment.NULL);
+                org.openbukkit.abi.SoulEvents.subscribe(org.openbukkit.jvm.Native.plugin, spec, out);
+            }
+        }
+
+        /** {@code COOKIE_RESPONSE}: completes the oldest request of the player for the key. */
+        private static int event(
+                java.lang.foreign.MemorySegment user,
+                java.lang.foreign.MemorySegment ctx,
+                java.lang.foreign.MemorySegment header) {
+            try {
+                var e = header.reinterpret(org.openbukkit.abi.SoulEvents.CookieEvent.SIZE);
+                UUID player = Events.uuid(e, org.openbukkit.abi.SoulEvents.CookieEvent.player);
+                String key = Events.str(e, org.openbukkit.abi.SoulEvents.CookieEvent.key);
+                byte[] payload = null;
+                if (e.get(java.lang.foreign.ValueLayout.JAVA_INT, org.openbukkit.abi.SoulEvents.CookieEvent.present)
+                        != 0) {
+                    var bytes = e.asSlice(
+                            org.openbukkit.abi.SoulEvents.CookieEvent.value, org.openbukkit.abi.SoulCore.Bytes.SIZE);
+                    long len =
+                            bytes.get(java.lang.foreign.ValueLayout.JAVA_LONG, org.openbukkit.abi.SoulCore.Bytes.len);
+                    payload = bytes.get(java.lang.foreign.ValueLayout.ADDRESS, org.openbukkit.abi.SoulCore.Bytes.ptr)
+                            .reinterpret(len)
+                            .toArray(java.lang.foreign.ValueLayout.JAVA_BYTE);
+                }
+                Map<String, Queue<CompletableFuture<byte[]>>> byKey = PENDING.get(player);
+                Queue<CompletableFuture<byte[]>> waiting = byKey == null ? null : byKey.get(key);
+                CompletableFuture<byte[]> f = waiting == null ? null : waiting.poll();
+                if (f != null) {
+                    f.complete(payload);
+                }
+            } catch (Throwable t) {
+                org.openbukkit.jvm.Native.log(
+                        org.openbukkit.abi.SoulCore.log_level.ERROR,
+                        "Cookie answer dispatch failed: " + org.openbukkit.jvm.Native.trace(t));
+            }
+            return org.openbukkit.abi.SoulCore.status.OK;
         }
 
         /** {@code cookie_response}: the key, then the payload when the client has one. */
