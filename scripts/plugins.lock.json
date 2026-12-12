@@ -67,7 +67,7 @@
     "version": "7.6.1",
     "url": "https://codeload.github.com/IntellectualSites/PlotSquared/tar.gz/refs/tags/7.6.1",
     "sha256": "557e8d48cde68b3bacf16c35e67a530d4cebe3bd6c1d0484bf9eedb06832657d",
-    "command": "./gradlew --no-daemon -q -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64 :plotsquared-bukkit:shadowJar",
+    "command": "git init -q && git -c user.name=build -c user.email=build@localhost commit -q --allow-empty -m source && ./gradlew --no-daemon :plotsquared-bukkit:shadowJar",
     "artifact": "Bukkit/build/libs/plotsquared-bukkit-*.jar"
   },
   "ProtocolLib": {

@@ -8,8 +8,9 @@ its version, where it comes from and the SHA-256 of the download:
    "command": <build command run in the unpacked source>, "artifact": <glob of the built jar>}
 Downloads are verified against "sha256" and kept in <cache>/pinned by their hash, so a run
 downloads each jar once. A "build" entry is a plugin without a free binary (PlotSquared): its
-source archive is verified, then built once with the runner's JDK; the built jar is cached by
-the archive's hash.
+source archive is verified, then built once with the runner's JDK (Gradle settings in
+<cache>/gradle: bounded memory, the runner's JDK as toolchain); the built jar is cached by the
+archive's hash.
 
 scripts/scenario_test.py --pin renews the hangar and modrinth entries of the fixed set to their
 newest 26.x version and fills in missing hashes; url and build entries stay as written.
@@ -66,6 +67,39 @@ def fetch_verified(url, digest, path):
     return path
 
 
+# Gradle settings of every plugin build; they win over the plugin's own gradle.properties (which
+# may ask for a 2 GiB daemon with parallel workers). One build JVM with a bounded heap and two
+# workers keeps a build inside the memory budget of the test machines (about 1.5 GiB in all).
+GRADLE_PROPERTIES = """org.gradle.daemon=false
+org.gradle.parallel=false
+org.gradle.workers.max=2
+org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=512m -XX:+UseSerialGC -Dfile.encoding=UTF-8
+"""
+
+# Compiles with the runner's JDK instead of the toolchain version the plugin asks for (a machine
+# need not have that JDK and Gradle downloads none); the plugin's javac --release keeps its
+# bytecode level.
+GRADLE_INIT = """allprojects {
+    plugins.withId('java') {
+        afterEvaluate {
+            java.toolchain.languageVersion = JavaLanguageVersion.of(JavaVersion.current().majorVersion)
+        }
+    }
+}
+"""
+
+
+def gradle_home(cache):
+    """The Gradle user home of plugin builds in the cache, with GRADLE_PROPERTIES and GRADLE_INIT."""
+    home = os.path.join(cache, "gradle")
+    os.makedirs(os.path.join(home, "init.d"), exist_ok=True)
+    for path, text in ((os.path.join(home, "gradle.properties"), GRADLE_PROPERTIES),
+                       (os.path.join(home, "init.d", "runner-jdk.gradle"), GRADLE_INIT)):
+        with open(path, "w") as fh:
+            fh.write(text)
+    return home
+
+
 def jar(name, entry, cache, java_home):
     """The verified jar of a lock entry (downloaded or built once, then from the cache)."""
     if not entry.get("sha256"):
@@ -86,7 +120,7 @@ def jar(name, entry, cache, java_home):
     (top,) = os.listdir(work)
     src = os.path.join(work, top)
     pt.log(f"building {name} {entry['version']} from source ...")
-    env = dict(os.environ, JAVA_HOME=java_home)
+    env = dict(os.environ, JAVA_HOME=java_home, GRADLE_USER_HOME=gradle_home(cache))
     with open(os.path.join(work, "build.log"), "w") as logf:
         r = subprocess.run(entry["command"], shell=True, cwd=src, env=env, stdout=logf, stderr=subprocess.STDOUT)
     if r.returncode != 0:

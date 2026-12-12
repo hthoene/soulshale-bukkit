@@ -441,7 +441,7 @@ SCENARIOS = [
         "view _prelude",
         "con cv bar", "con cv board", "con cv border", "wait 1", "view setup",
         "con cv bar2", "con cv board2", "con cv border2", "wait 1", "view changed",
-        "con cv shots", "wait 2", "view shots",
+        "run tracked cv tracked", "con cv shots", "wait 2", "view shots",
         "con cv swing", "wait 1", "view swing",
         "con kill pt00001", "wait 4", "view respawn",
         "con execute in minecraft:the_nether run tp pt00001 0.5 120 0.5", "wait 4", "view nether",

@@ -403,7 +403,8 @@ LOG_PREFIX = re.compile(r"^\[\d\d:\d\d:\d\d(?: [A-Z]+)?\](?: \[[^\]]*/[A-Z]+\])?
 LOG_NOISE = re.compile(r"issued server command|logged in|lost connection|UUID of player|Can't keep up|\[Not Secure\]"
                        r"|^\s+at |^\s*$|moved too quickly|Disconnecting|dropped \d+s after joining"
                        r"|synchronous chunk loads blocked the tick|stopped every world (for|\d+ more times)"
-                       r"|ms on the server thread; further slow ones|more slow tasks of ")
+                       r"|ms on the server thread; further slow ones|more slow tasks of "
+                       r"|Map color cache build successfully")
 RUN_WAIT = 4.0
 
 
