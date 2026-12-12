@@ -429,7 +429,7 @@ public final class SoulClient {
     }
 
     private static final class H_bar_create {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.bar_create", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** client.bar_create [global] -> u64 (normal). */
     public static int bar_create(int plugin, MemorySegment spec, MemorySegment out) {
@@ -444,7 +444,7 @@ public final class SoulClient {
     }
 
     private static final class H_bar_set {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.bar_set", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** client.bar_set [global] (normal). */
     public static int bar_set(int plugin, long bar, MemorySegment spec) {
@@ -459,7 +459,7 @@ public final class SoulClient {
     }
 
     private static final class H_bar_show {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Items.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.bar_show", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Items.LAYOUT, JAVA_INT), false);
     }
     /** client.bar_show [global] (normal). */
     public static int bar_show(int plugin, long bar, MemorySegment viewers, int shown) {
@@ -474,7 +474,7 @@ public final class SoulClient {
     }
 
     private static final class H_bar_release {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.bar_release", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** client.bar_release [global] (normal). */
     public static int bar_release(int plugin, long bar) {
@@ -489,7 +489,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_create {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_create", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** client.board_create [global] -> u64 (normal). */
     public static int board_create(int plugin, MemorySegment out) {
@@ -504,7 +504,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_objective {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_objective", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** client.board_objective [global] (normal). */
     public static int board_objective(int plugin, long board, MemorySegment spec) {
@@ -519,7 +519,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_objective_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_objective_remove", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
     }
     /** client.board_objective_remove [global] (normal). */
     public static int board_objective_remove(int plugin, long board, MemorySegment name) {
@@ -534,7 +534,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_display {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_display", 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** client.board_display [global] (normal). */
     public static int board_display(int plugin, long board, int slot, MemorySegment objective) {
@@ -549,7 +549,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_score {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_score", 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** client.board_score [global] (normal). */
     public static int board_score(int plugin, long board, MemorySegment objective, MemorySegment holder, MemorySegment spec) {
@@ -564,7 +564,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_score_reset {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_score_reset", 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** client.board_score_reset [global] (normal). */
     public static int board_score_reset(int plugin, long board, MemorySegment objective, MemorySegment holder) {
@@ -579,7 +579,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_team {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_team", 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** client.board_team [global] (normal). */
     public static int board_team(int plugin, long board, MemorySegment spec) {
@@ -594,7 +594,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_team_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_team_remove", 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
     }
     /** client.board_team_remove [global] (normal). */
     public static int board_team_remove(int plugin, long board, MemorySegment name) {
@@ -609,7 +609,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_team_members {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Items.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_team_members", 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Items.LAYOUT, JAVA_INT), false);
     }
     /** client.board_team_members [global] (normal). */
     public static int board_team_members(int plugin, long board, MemorySegment team, MemorySegment holders, int add) {
@@ -624,7 +624,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_show {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_show", 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_LONG), false);
     }
     /** client.board_show [global] (normal). */
     public static int board_show(int plugin, MemorySegment player, long board) {
@@ -639,7 +639,7 @@ public final class SoulClient {
     }
 
     private static final class H_board_release {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.board_release", 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** client.board_release [global] (normal). */
     public static int board_release(int plugin, long board) {
@@ -654,7 +654,7 @@ public final class SoulClient {
     }
 
     private static final class H_set_border {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.set_border", 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** client.set_border [global] (normal). */
     public static int set_border(int plugin, MemorySegment player, MemorySegment border) {
@@ -669,7 +669,7 @@ public final class SoulClient {
     }
 
     private static final class H_animate {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.animate", 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS, SoulCore.Items.LAYOUT), false);
     }
     /** client.animate [global] (normal). */
     public static int animate(int plugin, int entity, MemorySegment spec, MemorySegment viewers) {
@@ -684,7 +684,7 @@ public final class SoulClient {
     }
 
     private static final class H_block_damage {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.block_damage", 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** client.block_damage [global] (normal). */
     public static int block_damage(int plugin, MemorySegment world, MemorySegment pos, int source, int stage, MemorySegment viewers) {
@@ -699,7 +699,7 @@ public final class SoulClient {
     }
 
     private static final class H_level_event {
-        static final MethodHandle H = Native.link(T.TABLE, 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.level_event", 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, SoulCore.Items.LAYOUT), false);
     }
     /** client.level_event [global] (normal). */
     public static int level_event(int plugin, MemorySegment world, MemorySegment spec, MemorySegment viewers) {
@@ -714,7 +714,7 @@ public final class SoulClient {
     }
 
     private static final class H_show_health {
-        static final MethodHandle H = Native.link(T.TABLE, 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_FLOAT, JAVA_INT, JAVA_FLOAT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.show_health", 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_FLOAT, JAVA_INT, JAVA_FLOAT), false);
     }
     /** client.show_health [global] (normal). */
     public static int show_health(int plugin, MemorySegment player, float health, int food, float saturation) {
@@ -729,7 +729,7 @@ public final class SoulClient {
     }
 
     private static final class H_show_experience {
-        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_FLOAT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.show_experience", 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_FLOAT, JAVA_INT, JAVA_INT), false);
     }
     /** client.show_experience [global] (normal). */
     public static int show_experience(int plugin, MemorySegment player, float progress, int level, int total) {
@@ -744,7 +744,7 @@ public final class SoulClient {
     }
 
     private static final class H_show_effect {
-        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.show_effect", 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** client.show_effect [global] (normal). */
     public static int show_effect(int plugin, MemorySegment player, int entity, MemorySegment spec) {
@@ -759,7 +759,7 @@ public final class SoulClient {
     }
 
     private static final class H_hide_effect {
-        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.hide_effect", 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT, JAVA_INT), false);
     }
     /** client.hide_effect [global] (normal). */
     public static int hide_effect(int plugin, MemorySegment player, int entity, int effect) {
@@ -774,7 +774,7 @@ public final class SoulClient {
     }
 
     private static final class H_camera {
-        static final MethodHandle H = Native.link(T.TABLE, 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.camera", 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** client.camera [global] (normal). */
     public static int camera(int plugin, MemorySegment player, int entity) {
@@ -789,7 +789,7 @@ public final class SoulClient {
     }
 
     private static final class H_clear_title {
-        static final MethodHandle H = Native.link(T.TABLE, 200, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.clear_title", 200, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** client.clear_title [global] (normal). */
     public static int clear_title(int plugin, MemorySegment player, int reset) {
@@ -804,7 +804,7 @@ public final class SoulClient {
     }
 
     private static final class H_show_screen {
-        static final MethodHandle H = Native.link(T.TABLE, 208, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.show_screen", 208, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** client.show_screen [global] (normal). */
     public static int show_screen(int plugin, MemorySegment player, int screen) {
@@ -819,7 +819,7 @@ public final class SoulClient {
     }
 
     private static final class H_look_at {
-        static final MethodHandle H = Native.link(T.TABLE, 216, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.look_at", 216, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** client.look_at [global] (normal). */
     public static int look_at(int plugin, MemorySegment player, MemorySegment spec) {
@@ -834,7 +834,7 @@ public final class SoulClient {
     }
 
     private static final class H_show_op_level {
-        static final MethodHandle H = Native.link(T.TABLE, 224, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.show_op_level", 224, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** client.show_op_level [global] (normal). */
     public static int show_op_level(int plugin, MemorySegment player, int level) {
@@ -849,7 +849,7 @@ public final class SoulClient {
     }
 
     private static final class H_show_block_entity {
-        static final MethodHandle H = Native.link(T.TABLE, 232, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.show_block_entity", 232, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, SoulCore.Bytes.LAYOUT), false);
     }
     /** client.show_block_entity [global] (normal). */
     public static int show_block_entity(int plugin, MemorySegment player, MemorySegment pos, int kind, MemorySegment nbt) {
@@ -864,7 +864,7 @@ public final class SoulClient {
     }
 
     private static final class H_fake_spawn {
-        static final MethodHandle H = Native.link(T.TABLE, 240, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.fake_spawn", 240, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** client.fake_spawn [global] -> i32 (normal). */
     public static int fake_spawn(int plugin, MemorySegment spec, MemorySegment out) {
@@ -879,7 +879,7 @@ public final class SoulClient {
     }
 
     private static final class H_fake_move {
-        static final MethodHandle H = Native.link(T.TABLE, 248, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.fake_move", 248, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** client.fake_move [global] (normal). */
     public static int fake_move(int plugin, int id, MemorySegment to) {
@@ -894,7 +894,7 @@ public final class SoulClient {
     }
 
     private static final class H_fake_data {
-        static final MethodHandle H = Native.link(T.TABLE, 256, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.fake_data", 256, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Bytes.LAYOUT), false);
     }
     /** client.fake_data [global] (normal). */
     public static int fake_data(int plugin, int id, MemorySegment nbt) {
@@ -909,7 +909,7 @@ public final class SoulClient {
     }
 
     private static final class H_fake_equipment {
-        static final MethodHandle H = Native.link(T.TABLE, 264, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.fake_equipment", 264, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** client.fake_equipment [global] (normal). */
     public static int fake_equipment(int plugin, int id, MemorySegment items) {
@@ -924,7 +924,7 @@ public final class SoulClient {
     }
 
     private static final class H_fake_show {
-        static final MethodHandle H = Native.link(T.TABLE, 272, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.fake_show", 272, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT, JAVA_INT), false);
     }
     /** client.fake_show [global] (normal). */
     public static int fake_show(int plugin, int id, MemorySegment viewers, int shown) {
@@ -939,7 +939,7 @@ public final class SoulClient {
     }
 
     private static final class H_fake_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 280, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.fake_remove", 280, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** client.fake_remove [global] (normal). */
     public static int fake_remove(int plugin, int id) {
@@ -954,7 +954,7 @@ public final class SoulClient {
     }
 
     private static final class H_tab_entry {
-        static final MethodHandle H = Native.link(T.TABLE, 288, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.tab_entry", 288, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, SoulCore.Items.LAYOUT), false);
     }
     /** client.tab_entry [global] (normal). */
     public static int tab_entry(int plugin, MemorySegment entry, MemorySegment viewers) {
@@ -969,7 +969,7 @@ public final class SoulClient {
     }
 
     private static final class H_tab_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 296, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.tab_remove", 296, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT), false);
     }
     /** client.tab_remove [global] (normal). */
     public static int tab_remove(int plugin, MemorySegment uuid, MemorySegment viewers) {
@@ -984,7 +984,7 @@ public final class SoulClient {
     }
 
     private static final class H_tab_listed {
-        static final MethodHandle H = Native.link(T.TABLE, 304, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.tab_listed", 304, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** client.tab_listed [global] (normal). */
     public static int tab_listed(int plugin, MemorySegment viewer, MemorySegment player, int listed) {
@@ -999,7 +999,7 @@ public final class SoulClient {
     }
 
     private static final class H_map_update {
-        static final MethodHandle H = Native.link(T.TABLE, 312, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.map_update", 312, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS, SoulCore.Items.LAYOUT), false);
     }
     /** client.map_update [global] (normal). */
     public static int map_update(int plugin, int map, MemorySegment spec, MemorySegment viewers) {
@@ -1014,7 +1014,7 @@ public final class SoulClient {
     }
 
     private static final class H_store_cookie {
-        static final MethodHandle H = Native.link(T.TABLE, 320, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.store_cookie", 320, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Bytes.LAYOUT), false);
     }
     /** client.store_cookie [global] (normal). */
     public static int store_cookie(int plugin, MemorySegment player, MemorySegment key, MemorySegment value) {
@@ -1029,7 +1029,7 @@ public final class SoulClient {
     }
 
     private static final class H_server_links {
-        static final MethodHandle H = Native.link(T.TABLE, 328, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.server_links", 328, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT), false);
     }
     /** client.server_links [global] (normal). */
     public static int server_links(int plugin, MemorySegment player, MemorySegment links) {
@@ -1044,7 +1044,7 @@ public final class SoulClient {
     }
 
     private static final class H_chat_completions {
-        static final MethodHandle H = Native.link(T.TABLE, 336, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "client.chat_completions", 336, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** client.chat_completions [global] (normal). */
     public static int chat_completions(int plugin, MemorySegment player, int action, MemorySegment entries) {

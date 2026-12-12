@@ -71,7 +71,7 @@ public final class SoulMaps {
     }
 
     private static final class H_info {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "maps.info", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** maps.info [global] -> MapInfo (normal). */
     public static int info(int plugin, int id, MemorySegment out) {
@@ -86,7 +86,7 @@ public final class SoulMaps {
     }
 
     private static final class H_set_info {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "maps.set_info", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** maps.set_info [global] (normal). */
     public static int set_info(int plugin, int id, MemorySegment info) {
@@ -101,7 +101,7 @@ public final class SoulMaps {
     }
 
     private static final class H_create {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "maps.create", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** maps.create [global] -> i32 (normal). */
     public static int create(int plugin, int dimension, int x, int z, int scale, int flags, MemorySegment out) {
@@ -116,7 +116,7 @@ public final class SoulMaps {
     }
 
     private static final class H_colors {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "maps.colors", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** maps.colors [global] (normal). */
     public static int colors(int plugin, int id, MemorySegment out) {
@@ -131,7 +131,7 @@ public final class SoulMaps {
     }
 
     private static final class H_holders {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "maps.holders", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** maps.holders [global] -> Each<Uuid> (normal). */
     public static int holders(int plugin, int id, MemorySegment out) {
@@ -146,7 +146,7 @@ public final class SoulMaps {
     }
 
     private static final class H_set_plugin_drawn {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "maps.set_plugin_drawn", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** maps.set_plugin_drawn [global] (normal). */
     public static int set_plugin_drawn(int plugin, int id, int drawn) {

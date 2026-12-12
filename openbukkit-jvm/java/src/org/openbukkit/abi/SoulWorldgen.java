@@ -62,7 +62,7 @@ public final class SoulWorldgen {
     }
 
     private static final class H_transform {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "worldgen.transform", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** worldgen.transform [host] (normal). */
     public static int transform(int plugin, MemorySegment spec) {

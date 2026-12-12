@@ -29,6 +29,9 @@ one by themselves. Without plugin jars there is no Java and no extra cost.
 - Commands with tab completion, permissions, the common events, plugin world generators and
   plugins built for older API versions.
 - API methods that are not done yet fail with a clear message that names them.
+- Made for the newest Minecraft release. Servers on older versions (checked: 1.21.11) can run
+  plugins that use only the Bukkit, Spigot and Paper API; plugins that use Minecraft's
+  internals need the newest release. See [Minecraft versions](docs/hosting.md#minecraft-versions).
 - Proximity voice chat (Simple Voice Chat, Plasmo Voice): open the plugin's UDP port (Simple
   Voice Chat: `24454`; Plasmo Voice: the server's port number) in the firewall, in Docker
   publish it as UDP (`-p 24454:24454/udp`).

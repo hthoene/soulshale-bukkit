@@ -1,0 +1,13 @@
+# A simulated host of Minecraft 1.21.11 (openbukkit-jvm's OPENBUKKIT_OLDER_HOST): what it reports
+# and which ABI minors it lacks. scripts/OlderHost.java adds the registry entries of that version
+# (from the Paper API of scripts/legacy-api.txt) at test time; nothing of the version's data is
+# kept in the repository.
+# game <minecraft> <data version> <protocol>
+game 1.21.11 4671 774
+# table <interface> <minor> <table size in bytes>: the interface as an older host builds it, the
+# oldest frozen layouts of ABI v1 that later minors grew.
+table soulshale.commands 2 64
+table soulshale.entities 15 288
+table soulshale.events 24 40
+table soulshale.hosting 1 56
+table soulshale.players 11 368

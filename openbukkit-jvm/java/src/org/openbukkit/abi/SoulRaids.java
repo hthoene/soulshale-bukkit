@@ -74,7 +74,7 @@ public final class SoulRaids {
     }
 
     private static final class H_list {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "raids.list", 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS), false);
     }
     /** raids.list [read(world)] -> Each<RaidInfo> (normal). */
     public static int list(MemorySegment ctx, MemorySegment world, MemorySegment out) {
@@ -89,7 +89,7 @@ public final class SoulRaids {
     }
 
     private static final class H_raiders {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "raids.raiders", 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** raids.raiders [read(world)] -> Each<Uuid> (normal). */
     public static int raiders(MemorySegment ctx, MemorySegment world, int id, MemorySegment out) {
@@ -104,7 +104,7 @@ public final class SoulRaids {
     }
 
     private static final class H_heroes {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "raids.heroes", 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** raids.heroes [read(world)] -> Each<Uuid> (normal). */
     public static int heroes(MemorySegment ctx, MemorySegment world, int id, MemorySegment out) {
@@ -119,7 +119,7 @@ public final class SoulRaids {
     }
 
     private static final class H_set_bad_omen {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "raids.set_bad_omen", 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** raids.set_bad_omen [write(world)] -> Bool (normal). */
     public static int set_bad_omen(MemorySegment ctx, MemorySegment world, int id, int level, MemorySegment out) {

@@ -125,7 +125,7 @@ public final class SoulHosting {
     }
 
     private static final class H_set_hosted {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.set_hosted", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** hosting.set_hosted [host] (normal). */
     public static int set_hosted(int plugin, MemorySegment plugins) {
@@ -140,7 +140,7 @@ public final class SoulHosting {
     }
 
     private static final class H_vanilla_server_jar {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.vanilla_server_jar", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** hosting.vanilla_server_jar [host] -> Str (normal). */
     public static int vanilla_server_jar(int plugin, MemorySegment out) {
@@ -155,7 +155,7 @@ public final class SoulHosting {
     }
 
     private static final class H_reserve_entity_ids {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.reserve_entity_ids", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** hosting.reserve_entity_ids [global] -> i32 (normal). */
     public static int reserve_entity_ids(int plugin, int count, MemorySegment out) {
@@ -170,7 +170,7 @@ public final class SoulHosting {
     }
 
     private static final class H_add_child {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.add_child", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** hosting.add_child [host] -> PluginId (normal). */
     public static int add_child(int plugin, MemorySegment child, MemorySegment out) {
@@ -185,7 +185,7 @@ public final class SoulHosting {
     }
 
     private static final class H_remove_child {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.remove_child", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** hosting.remove_child [host] (normal). */
     public static int remove_child(int plugin, int child) {
@@ -200,7 +200,7 @@ public final class SoulHosting {
     }
 
     private static final class H_set_child_state {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.set_child_state", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** hosting.set_child_state [host] (normal). */
     public static int set_child_state(int plugin, int child, int state) {
@@ -215,7 +215,7 @@ public final class SoulHosting {
     }
 
     private static final class H_set_hang_report {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "hosting.set_hang_report", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** hosting.set_hang_report [host] (normal). */
     public static int set_hang_report(int plugin, MemorySegment report) {

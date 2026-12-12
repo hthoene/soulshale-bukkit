@@ -67,7 +67,7 @@ public final class SoulLoot {
     }
 
     private static final class H_roll {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "loot.roll", 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** loot.roll [read(world)] -> Each<ItemStack> (normal). */
     public static int roll(MemorySegment ctx, MemorySegment world, int table, MemorySegment params, MemorySegment out) {

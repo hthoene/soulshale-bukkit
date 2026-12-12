@@ -374,8 +374,8 @@ impl Gen {
             for (name, crit) in variants {
                 let _ = writeln!(
                     out,
-                    "    private static final class H_{name} {{\n        static final MethodHandle H = Native.link(T.TABLE, {}, {desc}, {crit});\n    }}",
-                    f.offset
+                    "    private static final class H_{name} {{\n        static final MethodHandle H = Native.link(T.TABLE, \"{area}.{}\", {}, {desc}, {crit});\n    }}",
+                    f.name, f.offset
                 );
                 let decl = params
                     .iter()

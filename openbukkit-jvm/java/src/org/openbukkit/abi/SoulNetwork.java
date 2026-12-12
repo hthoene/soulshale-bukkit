@@ -221,7 +221,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_subscribe {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.subscribe", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** network.subscribe [host] -> u64 (normal). */
     public static int subscribe(int plugin, MemorySegment spec, MemorySegment out) {
@@ -236,7 +236,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_unsubscribe {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.unsubscribe", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** network.unsubscribe [host] (normal). */
     public static int unsubscribe(int plugin, long listener) {
@@ -251,7 +251,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_packet_id {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.packet_id", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** network.packet_id [host] -> i32 (normal). */
     public static int packet_id(int plugin, int state, int direction, MemorySegment name, MemorySegment out) {
@@ -266,7 +266,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_packet_name {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.packet_name", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** network.packet_name [host] -> Str (normal). */
     public static int packet_name(int plugin, int state, int direction, int id, MemorySegment out) {
@@ -281,7 +281,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_protocol_version {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.protocol_version", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** network.protocol_version [host] -> i32 (normal). */
     public static int protocol_version(int plugin, MemorySegment out) {
@@ -296,7 +296,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_send {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.send", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
     }
     /** network.send [global] (normal). */
     public static int send(int plugin, MemorySegment player, MemorySegment body, int flags) {
@@ -311,7 +311,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_receive {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.receive", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
     }
     /** network.receive [global] (normal). */
     public static int receive(int plugin, MemorySegment player, MemorySegment body, int flags) {
@@ -326,7 +326,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_register_channel {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.register_channel", 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** network.register_channel [host] (normal). */
     public static int register_channel(int plugin, MemorySegment channel) {
@@ -341,7 +341,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_send_plugin_message {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.send_plugin_message", 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Bytes.LAYOUT), false);
     }
     /** network.send_plugin_message [global] (normal). */
     public static int send_plugin_message(int plugin, MemorySegment player, MemorySegment channel, MemorySegment data) {
@@ -356,7 +356,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_subscribe_transactions {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.subscribe_transactions", 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** network.subscribe_transactions [host] -> u64 (normal). */
     public static int subscribe_transactions(int plugin, MemorySegment spec, MemorySegment out) {
@@ -371,7 +371,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_unsubscribe_transactions {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.unsubscribe_transactions", 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** network.unsubscribe_transactions [host] (normal). */
     public static int unsubscribe_transactions(int plugin, long handler) {
@@ -386,7 +386,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_send_transaction {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.send_transaction", 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** network.send_transaction [host] -> i32 (normal). */
     public static int send_transaction(int plugin, MemorySegment player, MemorySegment out) {
@@ -401,7 +401,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_send_connection {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.send_connection", 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
     }
     /** network.send_connection [global] (normal). */
     public static int send_connection(int plugin, long connection, MemorySegment body, int flags) {
@@ -416,7 +416,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_receive_connection {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.receive_connection", 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT, JAVA_INT), false);
     }
     /** network.receive_connection [global] (normal). */
     public static int receive_connection(int plugin, long connection, MemorySegment body, int flags) {
@@ -431,7 +431,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_hold_configuration {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.hold_configuration", 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** network.hold_configuration [global] (normal). */
     public static int hold_configuration(int plugin, long connection) {
@@ -446,7 +446,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_release_configuration {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.release_configuration", 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** network.release_configuration [global] (normal). */
     public static int release_configuration(int plugin, long connection) {
@@ -461,7 +461,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_reconfigure {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.reconfigure", 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT), false);
     }
     /** network.reconfigure [global] (normal). */
     public static int reconfigure(int plugin, MemorySegment player) {
@@ -476,7 +476,7 @@ public final class SoulNetwork {
     }
 
     private static final class H_set_login_profile {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "network.set_login_profile", 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** network.set_login_profile [global] (normal). */
     public static int set_login_profile(int plugin, long connection, MemorySegment uuid, MemorySegment name, MemorySegment properties) {

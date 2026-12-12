@@ -37,7 +37,7 @@ public final class SoulItems {
     }
 
     private static final class H_create {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.create", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** items.create [global] -> ItemStack (normal). */
     public static int create(int plugin, int kind, int count, MemorySegment out) {
@@ -52,7 +52,7 @@ public final class SoulItems {
     }
 
     private static final class H_from_snbt {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.from_snbt", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** items.from_snbt [global] -> ItemStack (normal). */
     public static int from_snbt(int plugin, MemorySegment snbt, MemorySegment out) {
@@ -67,7 +67,7 @@ public final class SoulItems {
     }
 
     private static final class H_to_snbt {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.to_snbt", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.to_snbt [global] -> Str (normal). */
     public static int to_snbt(int plugin, long stack, MemorySegment out) {
@@ -82,7 +82,7 @@ public final class SoulItems {
     }
 
     private static final class H_from_nbt {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Bytes.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.from_nbt", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Bytes.LAYOUT, ADDRESS), false);
     }
     /** items.from_nbt [global] -> ItemStack (normal). */
     public static int from_nbt(int plugin, MemorySegment nbt, MemorySegment out) {
@@ -97,7 +97,7 @@ public final class SoulItems {
     }
 
     private static final class H_to_nbt {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.to_nbt", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.to_nbt [global] -> Bytes (normal). */
     public static int to_nbt(int plugin, long stack, MemorySegment out) {
@@ -112,7 +112,7 @@ public final class SoulItems {
     }
 
     private static final class H_copy {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.copy", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.copy [global] -> ItemStack (normal). */
     public static int copy(int plugin, long stack, MemorySegment out) {
@@ -127,7 +127,7 @@ public final class SoulItems {
     }
 
     private static final class H_release {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.release", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** items.release [global] (normal). */
     public static int release(int plugin, long stack) {
@@ -142,7 +142,7 @@ public final class SoulItems {
     }
 
     private static final class H_kind {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.kind", 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.kind [global] -> Key (normal). */
     public static int kind(int plugin, long stack, MemorySegment out) {
@@ -157,7 +157,7 @@ public final class SoulItems {
     }
 
     private static final class H_count {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.count", 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.count [global] -> u32 (normal). */
     public static int count(int plugin, long stack, MemorySegment out) {
@@ -172,7 +172,7 @@ public final class SoulItems {
     }
 
     private static final class H_set_count {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.set_count", 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT), false);
     }
     /** items.set_count [global] (normal). */
     public static int set_count(int plugin, long stack, int count) {
@@ -187,7 +187,7 @@ public final class SoulItems {
     }
 
     private static final class H_same {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.same", 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_LONG, ADDRESS), false);
     }
     /** items.same [global] -> Bool (normal). */
     public static int same(int plugin, long a, long b, MemorySegment out) {
@@ -202,7 +202,7 @@ public final class SoulItems {
     }
 
     private static final class H_component {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.component", 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** items.component [global] -> Str (normal). */
     public static int component(int plugin, long stack, MemorySegment name, MemorySegment out) {
@@ -217,7 +217,7 @@ public final class SoulItems {
     }
 
     private static final class H_set_component {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.set_component", 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** items.set_component [global] (normal). */
     public static int set_component(int plugin, long stack, MemorySegment name, MemorySegment snbt) {
@@ -232,7 +232,7 @@ public final class SoulItems {
     }
 
     private static final class H_data {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.data", 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** items.data [global] -> Each<DataValue> (normal). */
     public static int data(int plugin, long stack, MemorySegment key, MemorySegment out) {
@@ -247,7 +247,7 @@ public final class SoulItems {
     }
 
     private static final class H_set_data {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.set_data", 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** items.set_data [global] (normal). */
     public static int set_data(int plugin, long stack, MemorySegment key, MemorySegment value) {
@@ -262,7 +262,7 @@ public final class SoulItems {
     }
 
     private static final class H_remove_data {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.remove_data", 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
     }
     /** items.remove_data [global] (normal). */
     public static int remove_data(int plugin, long stack, MemorySegment key) {
@@ -277,7 +277,7 @@ public final class SoulItems {
     }
 
     private static final class H_data_keys {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.data_keys", 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.data_keys [global] -> Each<Str> (normal). */
     public static int data_keys(int plugin, long stack, MemorySegment out) {
@@ -292,7 +292,7 @@ public final class SoulItems {
     }
 
     private static final class H_enchant_with_levels {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.enchant_with_levels", 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.enchant_with_levels [global] -> ItemStack (normal). */
     public static int enchant_with_levels(int plugin, long stack, int levels, int treasure, long seed, MemorySegment out) {
@@ -307,7 +307,7 @@ public final class SoulItems {
     }
 
     private static final class H_damage_item {
-        static final MethodHandle H = Native.link(T.TABLE, 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.damage_item", 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** items.damage_item [global] -> ItemStack (normal). */
     public static int damage_item(int plugin, long stack, int amount, int infinite, MemorySegment out) {
@@ -322,7 +322,7 @@ public final class SoulItems {
     }
 
     private static final class H_fuel_ticks {
-        static final MethodHandle H = Native.link(T.TABLE, 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.fuel_ticks", 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.fuel_ticks [global] -> i32 (normal). */
     public static int fuel_ticks(int plugin, long stack, MemorySegment out) {

@@ -1,0 +1,4 @@
+# What scripts/OlderHost.java needs besides the older Paper API of scripts/legacy-api.txt (its
+# adventure-key 4 refers to it). Downloaded at test time, never shipped.
+# <group:artifact:version> <sha256>
+net.kyori:examination-api:1.3.0 c9237ffecb05428f6eff86216246ac70ce0b47b04c08ea7ca35020fde57f8492

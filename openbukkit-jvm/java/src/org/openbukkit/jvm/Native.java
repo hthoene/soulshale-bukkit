@@ -127,10 +127,12 @@ public final class Native {
     }
 
     /**
-     * Links the function at {@code offset} of an interface table; a function the server's
-     * table does not have (or a missing table) throws when it is called.
+     * Links the function {@code name} ({@code players.load_data}) at {@code offset} of an
+     * interface table; a function the server's table does not have (or a missing table) throws
+     * when it is called, naming it.
      */
-    public static MethodHandle link(MemorySegment table, long offset, FunctionDescriptor descriptor, boolean critical) {
+    public static MethodHandle link(
+            MemorySegment table, String name, long offset, FunctionDescriptor descriptor, boolean critical) {
         if (offset + 8 > table.byteSize()) {
             MethodHandle fail = MethodHandles.throwException(
                     descriptor.toMethodType().returnType(), UnsupportedOperationException.class);
@@ -138,8 +140,8 @@ public final class Native {
                     fail,
                     MethodHandles.constant(
                             UnsupportedOperationException.class,
-                            new UnsupportedOperationException(
-                                    "this server does not support this call (its plugin API lacks it)")));
+                            new UnsupportedOperationException("this server does not support " + name
+                                    + " (its plugin API is older than the layer's)")));
             return MethodHandles.dropArguments(
                     fail, 0, descriptor.toMethodType().parameterList());
         }

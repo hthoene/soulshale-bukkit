@@ -75,6 +75,22 @@ fetch_legacy_api() {
     CLASSPATH_LEGACY_API="$FETCHED"
 }
 
+# Writes the profile of a simulated older host (scripts/older-host/<version>.txt plus the registry
+# entries of the older Paper API, scripts/OlderHost.java) to the build folder and sets
+# OLDER_HOST_PROFILE to it: openbukkit-jvm's OPENBUKKIT_OLDER_HOST reads it.
+older_host_profile() {
+    local header="$ROOT/scripts/older-host/$1.txt" api extra
+    [[ -f "$header" ]] || { echo "no simulated older host $1 (scripts/older-host/)" >&2; exit 1; }
+    fetch_legacy_api
+    api="$CLASSPATH_LEGACY_API"
+    fetch_list scripts/older-host/libraries.txt
+    extra="$FETCHED"
+    fetch_libraries
+    OLDER_HOST_PROFILE="$BUILD/older-host/$1.txt"
+    mkdir -p "$BUILD/older-host"
+    "$JAVA" -cp "$api:$extra:$CLASSPATH_LIBS" "$ROOT/scripts/OlderHost.java" "$header" "$OLDER_HOST_PROFILE" "${api%%:*}" >/dev/null
+}
+
 # Downloads the jars of a compat module (compat/<name>/libraries.txt: <url> <sha1> [bundle]) into
 # the cache and sets CLASSPATH_COMPAT to them and BUNDLE_COMPAT to those marked "bundle" (unpacked
 # into the module's jar by build.sh); the others are never shipped.

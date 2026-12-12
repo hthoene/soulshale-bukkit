@@ -188,6 +188,7 @@ final class VRegistry<T extends Keyed> implements Registry<T> {
         }
         if (gone) {
             keys.put(v, k);
+            logStandIn(k);
             return v;
         }
         T prev = entries.putIfAbsent(k, v);
@@ -201,14 +202,36 @@ final class VRegistry<T extends Keyed> implements Registry<T> {
     private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
 
     /**
-     * Whether the type's own constants ask (its class initialiser): a constant of the API whose
-     * entry this Minecraft version no longer has ({@code Fluid.FLOWING_WATER} and
-     * {@code Sound.INTENTIONALLY_EMPTY} since 26.4) gets a stand-in, so that the class still
-     * initialises; plugins asking for that key get null.
+     * Whether the API's constants ask (a class initialiser of the type or of an API class that
+     * holds its constants, {@code DataComponentTypes}): a constant whose entry the server does not
+     * have gets a stand-in, so that the class still initialises; plugins asking for that key get
+     * null. Such entries: those this Minecraft version no longer has ({@code Fluid.FLOWING_WATER}
+     * and {@code Sound.INTENTIONALLY_EMPTY} since 26.4), and on a server of an older Minecraft
+     * version the newer ones (logged once per registry).
      */
     private boolean inConstants() {
-        return WALKER.walk(frames -> frames.anyMatch(
-                f -> f.getDeclaringClass() == type && f.getMethodName().equals("<clinit>")));
+        return WALKER.walk(frames -> frames.anyMatch(f -> f.getMethodName().equals("<clinit>")
+                && (f.getDeclaringClass() == type || apiConstants(f.getDeclaringClass()))));
+    }
+
+    /** A class of the Bukkit or Paper API, loaded with the type (not a plugin's or the layer's). */
+    private boolean apiConstants(Class<?> c) {
+        String name = c.getName();
+        return (name.startsWith("org.bukkit.") || name.startsWith("io.papermc.paper."))
+                && c.getClassLoader() == type.getClassLoader();
+    }
+
+    /** Whether the stand-ins of this registry were logged. */
+    private volatile boolean standInsLogged;
+
+    private void logStandIn(NamespacedKey k) {
+        if (!standInsLogged) {
+            standInsLogged = true;
+            Native.log(
+                    SoulCore.log_level.INFO,
+                    "The server has no " + k + " in " + key.key().asString() + " (and maybe more entries the API "
+                            + "names): their API constants are stand-ins, lookups by key give null");
+        }
     }
 
     @Override

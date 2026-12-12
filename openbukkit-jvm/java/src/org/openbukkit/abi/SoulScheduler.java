@@ -67,7 +67,7 @@ public final class SoulScheduler {
     }
 
     private static final class H_schedule {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "scheduler.schedule", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** scheduler.schedule [host] -> u64 (normal). */
     public static int schedule(int plugin, MemorySegment spec, MemorySegment out) {
@@ -82,7 +82,7 @@ public final class SoulScheduler {
     }
 
     private static final class H_cancel {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "scheduler.cancel", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** scheduler.cancel [host] (normal). */
     public static int cancel(int plugin, long task) {
@@ -97,7 +97,7 @@ public final class SoulScheduler {
     }
 
     private static final class H_current {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "scheduler.current", 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** scheduler.current [host] -> Owner (normal). */
     public static int current(MemorySegment ctx, MemorySegment out) {
@@ -112,7 +112,7 @@ public final class SoulScheduler {
     }
 
     private static final class H_of_entity {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "scheduler.of_entity", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** scheduler.of_entity [global] -> Owner (normal). */
     public static int of_entity(int plugin, MemorySegment entity, MemorySegment out) {

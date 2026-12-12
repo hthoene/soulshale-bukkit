@@ -269,7 +269,7 @@ public final class SoulAi {
     }
 
     private static final class H_target {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.target", 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** ai.target [read(mob)] -> Uuid (normal). */
     public static int target(MemorySegment ctx, MemorySegment mob, MemorySegment out) {
@@ -284,7 +284,7 @@ public final class SoulAi {
     }
 
     private static final class H_set_target {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.set_target", 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT), false);
     }
     /** ai.set_target [write(mob)] (normal). */
     public static int set_target(MemorySegment ctx, MemorySegment mob, MemorySegment target) {
@@ -299,7 +299,7 @@ public final class SoulAi {
     }
 
     private static final class H_navigate {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_DOUBLE), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.navigate", 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_DOUBLE), false);
     }
     /** ai.navigate [write(mob)] (normal). */
     public static int navigate(MemorySegment ctx, MemorySegment mob, MemorySegment to, double speed) {
@@ -314,7 +314,7 @@ public final class SoulAi {
     }
 
     private static final class H_move_to {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_DOUBLE), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.move_to", 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_DOUBLE), false);
     }
     /** ai.move_to [write(mob)] (normal). */
     public static int move_to(MemorySegment ctx, MemorySegment mob, MemorySegment to, double speed) {
@@ -329,7 +329,7 @@ public final class SoulAi {
     }
 
     private static final class H_attack {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.attack", 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** ai.attack [write(mob)] -> Bool (normal). */
     public static int attack(MemorySegment ctx, MemorySegment mob, MemorySegment target, MemorySegment out) {
@@ -344,7 +344,7 @@ public final class SoulAi {
     }
 
     private static final class H_add_goal {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.add_goal", 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** ai.add_goal [write(mob)] -> u64 (normal). */
     public static int add_goal(MemorySegment ctx, MemorySegment mob, MemorySegment goal, MemorySegment out) {
@@ -359,7 +359,7 @@ public final class SoulAi {
     }
 
     private static final class H_remove_goal {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.remove_goal", 56, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_LONG), false);
     }
     /** ai.remove_goal [write(mob)] (normal). */
     public static int remove_goal(MemorySegment ctx, MemorySegment mob, long goal) {
@@ -374,7 +374,7 @@ public final class SoulAi {
     }
 
     private static final class H_clear_goals {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.clear_goals", 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** ai.clear_goals [write(mob)] (normal). */
     public static int clear_goals(MemorySegment ctx, MemorySegment mob, int which) {
@@ -389,7 +389,7 @@ public final class SoulAi {
     }
 
     private static final class H_spawn_npc {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.spawn_npc", 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** ai.spawn_npc [write(world)] -> Uuid (normal). */
     public static int spawn_npc(MemorySegment ctx, MemorySegment world, MemorySegment spec, MemorySegment out) {
@@ -404,7 +404,7 @@ public final class SoulAi {
     }
 
     private static final class H_set_npc_profile {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.set_npc_profile", 80, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** ai.set_npc_profile [write(npc)] (normal). */
     public static int set_npc_profile(MemorySegment ctx, MemorySegment npc, MemorySegment name, MemorySegment properties) {
@@ -419,7 +419,7 @@ public final class SoulAi {
     }
 
     private static final class H_add_context_goal {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.add_context_goal", 88, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** ai.add_context_goal [write(mob)] -> u64 (normal). */
     public static int add_context_goal(MemorySegment ctx, MemorySegment mob, MemorySegment goal, MemorySegment out) {
@@ -434,7 +434,7 @@ public final class SoulAi {
     }
 
     private static final class H_goals {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.goals", 96, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** ai.goals [read(mob)] -> Each<GoalInfo> (normal). */
     public static int goals(MemorySegment ctx, MemorySegment mob, MemorySegment out) {
@@ -449,7 +449,7 @@ public final class SoulAi {
     }
 
     private static final class H_remove_vanilla_goals {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.remove_vanilla_goals", 104, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** ai.remove_vanilla_goals [write(mob)] (normal). */
     public static int remove_vanilla_goals(MemorySegment ctx, MemorySegment mob, int key) {
@@ -464,7 +464,7 @@ public final class SoulAi {
     }
 
     private static final class H_find_path {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.find_path", 112, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** ai.find_path [write(mob)] -> Each<PathPoint> (normal). */
     public static int find_path(MemorySegment ctx, MemorySegment mob, MemorySegment to, int reach, MemorySegment out) {
@@ -479,7 +479,7 @@ public final class SoulAi {
     }
 
     private static final class H_path {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.path", 120, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** ai.path [read(mob)] -> Each<PathPoint> (normal). */
     public static int path(MemorySegment ctx, MemorySegment mob, MemorySegment out) {
@@ -494,7 +494,7 @@ public final class SoulAi {
     }
 
     private static final class H_nav_flags {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.nav_flags", 128, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** ai.nav_flags [read(mob)] -> u32 (normal). */
     public static int nav_flags(MemorySegment ctx, MemorySegment mob, MemorySegment out) {
@@ -509,7 +509,7 @@ public final class SoulAi {
     }
 
     private static final class H_set_nav_flags {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.set_nav_flags", 136, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** ai.set_nav_flags [write(mob)] (normal). */
     public static int set_nav_flags(MemorySegment ctx, MemorySegment mob, int flags) {
@@ -524,7 +524,7 @@ public final class SoulAi {
     }
 
     private static final class H_look_at {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_FLOAT, JAVA_FLOAT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "ai.look_at", 144, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_FLOAT, JAVA_FLOAT), false);
     }
     /** ai.look_at [write(mob)] (normal). */
     public static int look_at(MemorySegment ctx, MemorySegment mob, MemorySegment at, float yaw_speed, float pitch_max) {

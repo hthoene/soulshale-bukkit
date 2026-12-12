@@ -267,7 +267,7 @@ public final class SoulData {
     }
 
     private static final class H_config_load {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_load", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** data.config_load [host] (normal). */
     public static int config_load(int plugin, MemorySegment defaults) {
@@ -282,7 +282,7 @@ public final class SoulData {
     }
 
     private static final class H_config_string {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_string", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.config_string [host] -> Str (normal). */
     public static int config_string(int plugin, MemorySegment key, MemorySegment out) {
@@ -297,7 +297,7 @@ public final class SoulData {
     }
 
     private static final class H_config_int {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_int", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.config_int [host] -> i64 (normal). */
     public static int config_int(int plugin, MemorySegment key, MemorySegment out) {
@@ -312,7 +312,7 @@ public final class SoulData {
     }
 
     private static final class H_config_float {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_float", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.config_float [host] -> f64 (normal). */
     public static int config_float(int plugin, MemorySegment key, MemorySegment out) {
@@ -327,7 +327,7 @@ public final class SoulData {
     }
 
     private static final class H_config_bool {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_bool", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.config_bool [host] -> Bool (normal). */
     public static int config_bool(int plugin, MemorySegment key, MemorySegment out) {
@@ -342,7 +342,7 @@ public final class SoulData {
     }
 
     private static final class H_config_toml {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_toml", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.config_toml [host] -> Str (normal). */
     public static int config_toml(int plugin, MemorySegment key, MemorySegment out) {
@@ -357,7 +357,7 @@ public final class SoulData {
     }
 
     private static final class H_config_set {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_set", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** data.config_set [host] (normal). */
     public static int config_set(int plugin, MemorySegment key, MemorySegment toml) {
@@ -372,7 +372,7 @@ public final class SoulData {
     }
 
     private static final class H_config_save {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.config_save", 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
     }
     /** data.config_save [host] (normal). */
     public static int config_save(int plugin) {
@@ -387,7 +387,7 @@ public final class SoulData {
     }
 
     private static final class H_server_rule {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.server_rule", 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.server_rule [global] -> Str (normal). */
     public static int server_rule(int plugin, MemorySegment name, MemorySegment out) {
@@ -402,7 +402,7 @@ public final class SoulData {
     }
 
     private static final class H_key {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.key", 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.key [host] -> Key (normal). */
     public static int key(int plugin, MemorySegment name, MemorySegment out) {
@@ -417,7 +417,7 @@ public final class SoulData {
     }
 
     private static final class H_key_name {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.key_name", 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.key_name [host] -> Str (normal). */
     public static int key_name(int plugin, int key, MemorySegment out) {
@@ -432,7 +432,7 @@ public final class SoulData {
     }
 
     private static final class H_registry_entries {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.registry_entries", 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.registry_entries [global] -> Each<Str> (normal). */
     public static int registry_entries(int plugin, MemorySegment registry, MemorySegment out) {
@@ -447,7 +447,7 @@ public final class SoulData {
     }
 
     private static final class H_registry_entry {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.registry_entry", 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.registry_entry [global] -> Str (normal). */
     public static int registry_entry(int plugin, MemorySegment registry, MemorySegment entry, MemorySegment out) {
@@ -462,7 +462,7 @@ public final class SoulData {
     }
 
     private static final class H_registry_tags {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.registry_tags", 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.registry_tags [global] -> Each<Str> (normal). */
     public static int registry_tags(int plugin, MemorySegment registry, MemorySegment out) {
@@ -477,7 +477,7 @@ public final class SoulData {
     }
 
     private static final class H_tag_entries {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.tag_entries", 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** data.tag_entries [global] -> Each<Str> (normal). */
     public static int tag_entries(int plugin, MemorySegment registry, MemorySegment tag, MemorySegment out) {
@@ -492,7 +492,7 @@ public final class SoulData {
     }
 
     private static final class H_data_pack_dir {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.data_pack_dir", 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.data_pack_dir [global] -> Str (normal). */
     public static int data_pack_dir(int plugin, MemorySegment out) {
@@ -507,7 +507,7 @@ public final class SoulData {
     }
 
     private static final class H_data_packs {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.data_packs", 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.data_packs [global] -> Each<Str> (normal). */
     public static int data_packs(int plugin, MemorySegment out) {
@@ -522,7 +522,7 @@ public final class SoulData {
     }
 
     private static final class H_block_type {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.block_type", 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.block_type [global] -> BlockTypeInfo (normal). */
     public static int block_type(int plugin, int block, MemorySegment out) {
@@ -537,7 +537,7 @@ public final class SoulData {
     }
 
     private static final class H_item_type {
-        static final MethodHandle H = Native.link(T.TABLE, 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.item_type", 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.item_type [global] -> ItemTypeInfo (normal). */
     public static int item_type(int plugin, int item, MemorySegment out) {
@@ -552,7 +552,7 @@ public final class SoulData {
     }
 
     private static final class H_block_state_info {
-        static final MethodHandle H = Native.link(T.TABLE, 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.block_state_info", 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.block_state_info [global] -> BlockStateInfo (normal). */
     public static int block_state_info(int plugin, int state, MemorySegment out) {
@@ -567,7 +567,7 @@ public final class SoulData {
     }
 
     private static final class H_entity_type {
-        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.entity_type", 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.entity_type [global] -> EntityTypeInfo (normal). */
     public static int entity_type(int plugin, int kind, MemorySegment out) {
@@ -582,7 +582,7 @@ public final class SoulData {
     }
 
     private static final class H_attribute {
-        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.attribute", 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.attribute [global] -> AttributeInfo (normal). */
     public static int attribute(int plugin, int attribute, MemorySegment out) {
@@ -597,7 +597,7 @@ public final class SoulData {
     }
 
     private static final class H_modify_registry {
-        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.modify_registry", 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.modify_registry [host] (normal). */
     public static int modify_registry(int plugin, MemorySegment spec) {
@@ -612,7 +612,7 @@ public final class SoulData {
     }
 
     private static final class H_game {
-        static final MethodHandle H = Native.link(T.TABLE, 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "data.game", 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** data.game [host] -> Each<GameInfo> (normal). */
     public static int game(int plugin, MemorySegment out) {

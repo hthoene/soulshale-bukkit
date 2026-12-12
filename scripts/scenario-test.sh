@@ -15,7 +15,9 @@
 # where its scenario names a reference_gap, passes on Soulshale alone, or is unsupported by its
 # plugin on both servers; scenarios with such a marker are re-tested with the newest Paper build
 # and plugin versions, and the run fails once the marker no longer holds there),
-# --pin (renews scripts/plugins.lock.json, see scripts/plugin_lock.py).
+# --pin (renews scripts/plugins.lock.json, see scripts/plugin_lock.py), --older-host <version> (the
+# layer sees a simulated host of that older Minecraft version, scripts/older-host/<version>.txt:
+# its version, fewer registry entries, blocks, items and data components, older ABI minors).
 # Exits 1 when a server of either side does not start or its bots do not join (status broken).
 # Paper and the plugin jars are downloaded at test time into the cache, never into the repository.
 # SPDX-License-Identifier: Apache-2.0
@@ -24,9 +26,19 @@ host_server
 : "${LOADBOT_BIN:?set LOADBOT_BIN to the loadbot binary of the Soulshale repository}"
 ARGS=()
 BUILD_LAYER=1
-for a in "$@"; do
-    if [[ "$a" == --no-build ]]; then BUILD_LAYER=""; else ARGS+=("$a"); fi
+OLDER_HOST=""
+while (($# > 0)); do
+    case "$1" in
+        --no-build) BUILD_LAYER="" ;;
+        --older-host) OLDER_HOST="$2"; shift ;;
+        *) ARGS+=("$1") ;;
+    esac
+    shift
 done
+if [[ -n "$OLDER_HOST" ]]; then
+    older_host_profile "$OLDER_HOST"
+    export OPENBUKKIT_OLDER_HOST="$OLDER_HOST_PROFILE"
+fi
 if [[ -n "$BUILD_LAYER" || ! -d "$BUILD/dist/plugins/openbukkit" ]]; then
     "$ROOT/scripts/build.sh" >/dev/null
 fi

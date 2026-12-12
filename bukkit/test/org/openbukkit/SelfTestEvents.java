@@ -287,6 +287,12 @@ final class SelfTestEvents {
         check(
                 "26.1.2".equals(PretendVersions.of(essentials, java.util.logging.Logger.getAnonymousLogger())),
                 "EssentialsX 2.22 is told Minecraft 26.1.2");
+        // Only a server newer than the told version tells it: a host of 1.21.11 tells the truth.
+        check(
+                PretendVersions.compare("1.21.11", "26.1.2") < 0
+                        && PretendVersions.compare("26.4", "26.1.2") > 0
+                        && PretendVersions.compare("26.1", "26.1.0") == 0,
+                "release versions compare part by part");
     }
 
     /**

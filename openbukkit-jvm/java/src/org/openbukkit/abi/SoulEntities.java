@@ -507,7 +507,7 @@ public final class SoulEntities {
     }
 
     private static final class H_location {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.location", 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), true);
     }
     /** entities.location [read(entity)] -> Location (critical). */
     public static int location(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -519,7 +519,7 @@ public final class SoulEntities {
     }
 
     private static final class H_location_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.location", 8, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.location [read(entity)] -> Location (normal). */
     public static int location_transition(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -534,7 +534,7 @@ public final class SoulEntities {
     }
 
     private static final class H_kind {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.kind", 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), true);
     }
     /** entities.kind [read(entity)] -> Key (critical). */
     public static int kind(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -546,7 +546,7 @@ public final class SoulEntities {
     }
 
     private static final class H_kind_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.kind", 16, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.kind [read(entity)] -> Key (normal). */
     public static int kind_transition(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -561,7 +561,7 @@ public final class SoulEntities {
     }
 
     private static final class H_teleport {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.teleport", 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.teleport [write(entity)] (normal). */
     public static int teleport(MemorySegment ctx, MemorySegment entity, MemorySegment to) {
@@ -576,7 +576,7 @@ public final class SoulEntities {
     }
 
     private static final class H_set_velocity {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.set_velocity", 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Vec3.LAYOUT), false);
     }
     /** entities.set_velocity [write(entity)] (normal). */
     public static int set_velocity(MemorySegment ctx, MemorySegment entity, MemorySegment velocity) {
@@ -591,7 +591,7 @@ public final class SoulEntities {
     }
 
     private static final class H_spawn {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.spawn", 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** entities.spawn [write(world)] -> Uuid (normal). */
     public static int spawn(MemorySegment ctx, MemorySegment world, MemorySegment spec, MemorySegment out) {
@@ -606,7 +606,7 @@ public final class SoulEntities {
     }
 
     private static final class H_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.remove", 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT), false);
     }
     /** entities.remove [write(entity)] (normal). */
     public static int remove(MemorySegment ctx, MemorySegment entity) {
@@ -621,7 +621,7 @@ public final class SoulEntities {
     }
 
     private static final class H_near {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_DOUBLE, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.near", 56, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Vec3.LAYOUT, JAVA_DOUBLE, JAVA_INT, ADDRESS), false);
     }
     /** entities.near [read(world)] -> Each<Uuid> (normal). */
     public static int near(MemorySegment ctx, MemorySegment world, MemorySegment center, double radius, int kind, MemorySegment out) {
@@ -636,7 +636,7 @@ public final class SoulEntities {
     }
 
     private static final class H_in_box {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Aabb.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.in_box", 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Aabb.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.in_box [read(world)] -> Each<EntityInfo> (normal). */
     public static int in_box(MemorySegment ctx, MemorySegment world, MemorySegment area, int kind, MemorySegment out) {
@@ -651,7 +651,7 @@ public final class SoulEntities {
     }
 
     private static final class H_get {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.get", 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), true);
     }
     /** entities.get [read(entity)] -> Value (critical). */
     public static int get(MemorySegment ctx, MemorySegment entity, int prop, MemorySegment out) {
@@ -663,7 +663,7 @@ public final class SoulEntities {
     }
 
     private static final class H_get_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.get", 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.get [read(entity)] -> Value (normal). */
     public static int get_transition(MemorySegment ctx, MemorySegment entity, int prop, MemorySegment out) {
@@ -678,7 +678,7 @@ public final class SoulEntities {
     }
 
     private static final class H_set {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.set", 80, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.set [write(entity)] (normal). */
     public static int set(MemorySegment ctx, MemorySegment entity, int prop, MemorySegment value) {
@@ -693,7 +693,7 @@ public final class SoulEntities {
     }
 
     private static final class H_name {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.name", 88, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.name [read(entity)] -> Str (normal). */
     public static int name(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -708,7 +708,7 @@ public final class SoulEntities {
     }
 
     private static final class H_set_name {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Text.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.set_name", 96, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Text.LAYOUT), false);
     }
     /** entities.set_name [write(entity)] (normal). */
     public static int set_name(MemorySegment ctx, MemorySegment entity, MemorySegment name) {
@@ -723,7 +723,7 @@ public final class SoulEntities {
     }
 
     private static final class H_passengers {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.passengers", 104, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.passengers [read(entity)] -> Each<Uuid> (normal). */
     public static int passengers(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -738,7 +738,7 @@ public final class SoulEntities {
     }
 
     private static final class H_vehicle {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.vehicle", 112, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.vehicle [read(entity)] -> Uuid (normal). */
     public static int vehicle(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -753,7 +753,7 @@ public final class SoulEntities {
     }
 
     private static final class H_mount {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.mount", 120, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Uuid.LAYOUT), false);
     }
     /** entities.mount [write(entity)] (normal). */
     public static int mount(MemorySegment ctx, MemorySegment entity, MemorySegment vehicle) {
@@ -768,7 +768,7 @@ public final class SoulEntities {
     }
 
     private static final class H_dismount {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.dismount", 128, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT), false);
     }
     /** entities.dismount [write(entity)] (normal). */
     public static int dismount(MemorySegment ctx, MemorySegment entity) {
@@ -783,7 +783,7 @@ public final class SoulEntities {
     }
 
     private static final class H_attribute {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.attribute", 136, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.attribute [read(entity)] -> AttributeValue (normal). */
     public static int attribute(MemorySegment ctx, MemorySegment entity, int attribute, MemorySegment out) {
@@ -798,7 +798,7 @@ public final class SoulEntities {
     }
 
     private static final class H_set_attribute_base {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, JAVA_DOUBLE), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.set_attribute_base", 144, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, JAVA_DOUBLE), false);
     }
     /** entities.set_attribute_base [write(entity)] (normal). */
     public static int set_attribute_base(MemorySegment ctx, MemorySegment entity, int attribute, double base) {
@@ -813,7 +813,7 @@ public final class SoulEntities {
     }
 
     private static final class H_modifiers {
-        static final MethodHandle H = Native.link(T.TABLE, 152, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.modifiers", 152, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.modifiers [read(entity)] -> Each<AttributeModifier> (normal). */
     public static int modifiers(MemorySegment ctx, MemorySegment entity, int attribute, MemorySegment out) {
@@ -828,7 +828,7 @@ public final class SoulEntities {
     }
 
     private static final class H_add_modifier {
-        static final MethodHandle H = Native.link(T.TABLE, 160, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.add_modifier", 160, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.add_modifier [write(entity)] (normal). */
     public static int add_modifier(MemorySegment ctx, MemorySegment entity, int attribute, MemorySegment modifier) {
@@ -843,7 +843,7 @@ public final class SoulEntities {
     }
 
     private static final class H_remove_modifier {
-        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.remove_modifier", 168, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** entities.remove_modifier [write(entity)] (normal). */
     public static int remove_modifier(MemorySegment ctx, MemorySegment entity, int attribute, MemorySegment id) {
@@ -858,7 +858,7 @@ public final class SoulEntities {
     }
 
     private static final class H_add_effect {
-        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.add_effect", 176, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.add_effect [write(entity)] (normal). */
     public static int add_effect(MemorySegment ctx, MemorySegment entity, MemorySegment effect) {
@@ -873,7 +873,7 @@ public final class SoulEntities {
     }
 
     private static final class H_remove_effect {
-        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.remove_effect", 184, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** entities.remove_effect [write(entity)] (normal). */
     public static int remove_effect(MemorySegment ctx, MemorySegment entity, int effect) {
@@ -888,7 +888,7 @@ public final class SoulEntities {
     }
 
     private static final class H_nbt {
-        static final MethodHandle H = Native.link(T.TABLE, 192, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.nbt", 192, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.nbt [read(entity)] -> Str (normal). */
     public static int nbt(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -903,7 +903,7 @@ public final class SoulEntities {
     }
 
     private static final class H_merge_nbt {
-        static final MethodHandle H = Native.link(T.TABLE, 200, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.merge_nbt", 200, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** entities.merge_nbt [write(entity)] (normal). */
     public static int merge_nbt(MemorySegment ctx, MemorySegment entity, MemorySegment snbt) {
@@ -918,7 +918,7 @@ public final class SoulEntities {
     }
 
     private static final class H_data {
-        static final MethodHandle H = Native.link(T.TABLE, 208, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.data", 208, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** entities.data [read(entity)] -> Each<DataValue> (normal). */
     public static int data(MemorySegment ctx, MemorySegment entity, MemorySegment key, MemorySegment out) {
@@ -933,7 +933,7 @@ public final class SoulEntities {
     }
 
     private static final class H_set_data {
-        static final MethodHandle H = Native.link(T.TABLE, 216, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.set_data", 216, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** entities.set_data [write(entity)] (normal). */
     public static int set_data(MemorySegment ctx, MemorySegment entity, MemorySegment key, MemorySegment value) {
@@ -948,7 +948,7 @@ public final class SoulEntities {
     }
 
     private static final class H_remove_data {
-        static final MethodHandle H = Native.link(T.TABLE, 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.remove_data", 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** entities.remove_data [write(entity)] (normal). */
     public static int remove_data(MemorySegment ctx, MemorySegment entity, MemorySegment key) {
@@ -963,7 +963,7 @@ public final class SoulEntities {
     }
 
     private static final class H_data_keys {
-        static final MethodHandle H = Native.link(T.TABLE, 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.data_keys", 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.data_keys [read(entity)] -> Each<Str> (normal). */
     public static int data_keys(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -978,7 +978,7 @@ public final class SoulEntities {
     }
 
     private static final class H_viewers {
-        static final MethodHandle H = Native.link(T.TABLE, 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.viewers", 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.viewers [read(entity)] -> Each<Uuid> (normal). */
     public static int viewers(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -993,7 +993,7 @@ public final class SoulEntities {
     }
 
     private static final class H_register_attribute {
-        static final MethodHandle H = Native.link(T.TABLE, 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.register_attribute", 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** entities.register_attribute [write(entity)] -> Bool (normal). */
     public static int register_attribute(MemorySegment ctx, MemorySegment entity, int attribute, MemorySegment out) {
@@ -1008,7 +1008,7 @@ public final class SoulEntities {
     }
 
     private static final class H_act {
-        static final MethodHandle H = Native.link(T.TABLE, 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.act", 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** entities.act [write(entity)] -> Value (normal). */
     public static int act(MemorySegment ctx, MemorySegment entity, MemorySegment spec, MemorySegment out) {
@@ -1023,7 +1023,7 @@ public final class SoulEntities {
     }
 
     private static final class H_damage {
-        static final MethodHandle H = Native.link(T.TABLE, 264, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_FLOAT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.damage", 264, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_FLOAT, ADDRESS, ADDRESS), false);
     }
     /** entities.damage [write(entity)] -> Bool (normal). */
     public static int damage(MemorySegment ctx, MemorySegment entity, float amount, MemorySegment source, MemorySegment out) {
@@ -1038,7 +1038,7 @@ public final class SoulEntities {
     }
 
     private static final class H_act_text {
-        static final MethodHandle H = Native.link(T.TABLE, 272, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.act_text", 272, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** entities.act_text [write(entity)] -> Str (normal). */
     public static int act_text(MemorySegment ctx, MemorySegment entity, MemorySegment spec, MemorySegment out) {
@@ -1053,7 +1053,7 @@ public final class SoulEntities {
     }
 
     private static final class H_touch_attribute {
-        static final MethodHandle H = Native.link(T.TABLE, 280, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.touch_attribute", 280, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, JAVA_INT), false);
     }
     /** entities.touch_attribute [write(entity)] (normal). */
     public static int touch_attribute(MemorySegment ctx, MemorySegment entity, int attribute) {
@@ -1068,7 +1068,7 @@ public final class SoulEntities {
     }
 
     private static final class H_velocity {
-        static final MethodHandle H = Native.link(T.TABLE, 288, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.velocity", 288, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), true);
     }
     /** entities.velocity [read(entity)] -> Vec3 (critical). */
     public static int velocity(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -1080,7 +1080,7 @@ public final class SoulEntities {
     }
 
     private static final class H_velocity_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 288, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.velocity", 288, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.velocity [read(entity)] -> Vec3 (normal). */
     public static int velocity_transition(MemorySegment ctx, MemorySegment entity, MemorySegment out) {

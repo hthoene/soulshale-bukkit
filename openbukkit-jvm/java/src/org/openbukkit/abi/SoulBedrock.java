@@ -72,7 +72,7 @@ public final class SoulBedrock {
     }
 
     private static final class H_player {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "bedrock.player", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** bedrock.player [global] -> Each<BedrockPlayer> (normal). */
     public static int player(int plugin, MemorySegment player, MemorySegment out) {
@@ -87,7 +87,7 @@ public final class SoulBedrock {
     }
 
     private static final class H_send_form {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "bedrock.send_form", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** bedrock.send_form [global] -> u32 (normal). */
     public static int send_form(int plugin, MemorySegment player, MemorySegment json, MemorySegment out) {

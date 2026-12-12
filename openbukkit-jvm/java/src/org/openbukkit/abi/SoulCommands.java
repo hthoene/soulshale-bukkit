@@ -274,7 +274,7 @@ public final class SoulCommands {
     }
 
     private static final class H_add {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.add", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** commands.add [host] (normal). */
     public static int add(int plugin, MemorySegment spec) {
@@ -289,7 +289,7 @@ public final class SoulCommands {
     }
 
     private static final class H_run_console {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.run_console", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** commands.run_console [global] (normal). */
     public static int run_console(int plugin, MemorySegment line) {
@@ -304,7 +304,7 @@ public final class SoulCommands {
     }
 
     private static final class H_update {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.update", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT), false);
     }
     /** commands.update [global] (normal). */
     public static int update(int plugin, MemorySegment player) {
@@ -319,7 +319,7 @@ public final class SoulCommands {
     }
 
     private static final class H_register_permission {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.register_permission", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, JAVA_INT), false);
     }
     /** commands.register_permission [host] (normal). */
     public static int register_permission(int plugin, MemorySegment node, int fallback) {
@@ -334,7 +334,7 @@ public final class SoulCommands {
     }
 
     private static final class H_has_permission {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.has_permission", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** commands.has_permission [host] -> Bool (normal). */
     public static int has_permission(int plugin, MemorySegment player, MemorySegment node, MemorySegment out) {
@@ -349,7 +349,7 @@ public final class SoulCommands {
     }
 
     private static final class H_run {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.run", 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** commands.run [write(world)] -> CommandResult (normal). */
     public static int run(MemorySegment ctx, MemorySegment world, MemorySegment sender, MemorySegment line, MemorySegment out) {
@@ -364,7 +364,7 @@ public final class SoulCommands {
     }
 
     private static final class H_server_commands {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "commands.server_commands", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** commands.server_commands [global] -> Each<ServerCommand> (normal). */
     public static int server_commands(int plugin, MemorySegment out) {

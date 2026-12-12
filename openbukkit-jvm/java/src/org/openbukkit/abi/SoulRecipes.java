@@ -141,7 +141,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_list {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.list", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** recipes.list [global] -> Each<Str> (normal). */
     public static int list(int plugin, MemorySegment out) {
@@ -156,7 +156,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_info {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.info", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** recipes.info [global] -> Each<Recipe> (normal). */
     public static int info(int plugin, MemorySegment key, MemorySegment out) {
@@ -171,7 +171,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_add {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.add", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** recipes.add [global] -> Bool (normal). */
     public static int add(int plugin, MemorySegment recipe, MemorySegment out) {
@@ -186,7 +186,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.remove", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** recipes.remove [global] -> Bool (normal). */
     public static int remove(int plugin, MemorySegment key, MemorySegment out) {
@@ -201,7 +201,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_discover {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.discover", 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** recipes.discover [write(player)] -> Bool (normal). */
     public static int discover(MemorySegment ctx, MemorySegment player, MemorySegment key, int discovered, MemorySegment out) {
@@ -216,7 +216,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_discovered {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.discovered", 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** recipes.discovered [read(player)] -> Each<Str> (normal). */
     public static int discovered(MemorySegment ctx, MemorySegment player, MemorySegment out) {
@@ -231,7 +231,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_clear {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.clear", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
     }
     /** recipes.clear [global] (normal). */
     public static int clear(int plugin) {
@@ -246,7 +246,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_craft {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Items.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.craft", 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Items.LAYOUT, ADDRESS), false);
     }
     /** recipes.craft [read(world)] -> Each<ItemStack> (normal). */
     public static int craft(MemorySegment ctx, MemorySegment world, MemorySegment grid, MemorySegment out) {
@@ -261,7 +261,7 @@ public final class SoulRecipes {
     }
 
     private static final class H_craft_recipe {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Items.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "recipes.craft_recipe", 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.Items.LAYOUT, ADDRESS), false);
     }
     /** recipes.craft_recipe [read(world)] -> Str (normal). */
     public static int craft_recipe(MemorySegment ctx, MemorySegment world, MemorySegment grid, MemorySegment out) {

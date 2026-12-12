@@ -16,6 +16,8 @@ build_bukkit() {
     cp -r bukkit/resources/. "$BUILD/classes/bukkit/"
     # The layer version for the server version string (VBuildInfo).
     sed -n 's/^version = "\(.*\)"/\1/p' package/plugin.toml > "$BUILD/classes/bukkit/org/openbukkit/layer-version"
+    # The Minecraft version NMS mode is built for (NmsMode: off on a server of another version).
+    grep -v '^#' nms/minecraft.txt | cut -d' ' -f1 > "$BUILD/classes/bukkit/org/openbukkit/nms-minecraft"
 }
 # build_compat <name> <compile class path> <bundled jars>
 build_compat() {

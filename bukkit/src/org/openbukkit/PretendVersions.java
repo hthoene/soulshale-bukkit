@@ -15,7 +15,8 @@ import org.bukkit.plugin.PluginDescriptionFile;
  * <p>Known plugins are listed in {@link #KNOWN} by their name and the start of their version, so
  * that a later release which supports the current version gets the truth. {@code
  * bukkit.pretend-versions} in {@code plugins/openbukkit/config.toml} adds or replaces entries
- * ({@code "Name=26.2, Other=off"}).
+ * ({@code "Name=26.2, Other=off"}). A known entry applies only on a server newer than the version it
+ * tells; on an older server the plugin gets the real version.
  */
 final class PretendVersions {
     private PretendVersions() {}
@@ -75,6 +76,10 @@ final class PretendVersions {
         if (pretend == null || pretend.isEmpty() || pretend.equalsIgnoreCase("off")) {
             return null;
         }
+        // A server older than the version it would be told (a host of an older Minecraft): the truth.
+        if (configured.get(name) == null && compare(VServer.MINECRAFT, release(pretend)) <= 0) {
+            return null;
+        }
         any = true;
         if (LOGGED.add(name)) {
             logger.warning(description.getFullName() + " does not support Minecraft " + VServer.MINECRAFT
@@ -94,6 +99,30 @@ final class PretendVersions {
                 .findFirst()
                 .map(l -> ((VPluginClassLoader) l).pretendVersion())
                 .orElse(null));
+    }
+
+    /** Compares two release versions ("1.21.11", "26.2") part by part, numerically. */
+    static int compare(String a, String b) {
+        String[] x = a.split("\\.");
+        String[] y = b.split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int c = Integer.compare(part(x, i), part(y, i));
+            if (c != 0) {
+                return c;
+            }
+        }
+        return 0;
+    }
+
+    private static int part(String[] parts, int i) {
+        if (i >= parts.length) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(parts[i]);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     /** The release part of a Minecraft version name ("26.2 Pre-Release 4": "26.2"). */

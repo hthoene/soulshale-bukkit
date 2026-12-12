@@ -127,7 +127,7 @@ public final class SoulAdvancements {
     }
 
     private static final class H_list {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "advancements.list", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** advancements.list [global] -> Each<Str> (normal). */
     public static int list(int plugin, MemorySegment out) {
@@ -142,7 +142,7 @@ public final class SoulAdvancements {
     }
 
     private static final class H_info {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "advancements.info", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** advancements.info [global] -> Each<AdvancementInfo> (normal). */
     public static int info(int plugin, MemorySegment key, MemorySegment out) {
@@ -157,7 +157,7 @@ public final class SoulAdvancements {
     }
 
     private static final class H_progress {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "advancements.progress", 24, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** advancements.progress [read(player)] -> Each<CriterionProgress> (normal). */
     public static int progress(MemorySegment ctx, MemorySegment player, MemorySegment key, MemorySegment out) {
@@ -172,7 +172,7 @@ public final class SoulAdvancements {
     }
 
     private static final class H_load {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "advancements.load", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** advancements.load [global] -> Bool (normal). */
     public static int load(int plugin, MemorySegment key, MemorySegment json, MemorySegment out) {
@@ -187,7 +187,7 @@ public final class SoulAdvancements {
     }
 
     private static final class H_remove {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "advancements.remove", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** advancements.remove [global] -> Bool (normal). */
     public static int remove(int plugin, MemorySegment key, MemorySegment out) {

@@ -49,6 +49,33 @@ kinds the plugins of the test set (Vault, LuckPerms, EssentialsX, WorldEdit, Wor
 PlaceholderAPI, ProtocolLib, Citizens and more) reach. Read it to see what a part of the
 interface buys.
 
+## Minecraft versions
+
+The layer follows the newest Minecraft release. A host of an older Minecraft version (1.21.11 is
+the one checked) can run plugins that use only the Bukkit, Spigot and Paper API; plugins that
+reach into Minecraft's internals (NMS mode, and the layer's adapters for such plugins) need a
+host of the version the layer's NMS mode is made for (`nms/minecraft.txt`, now 26.4). On an
+older host:
+
+- **Version:** the host reports its Minecraft version, data version and protocol through
+  `data.game`. Plugins see that version (`Server.getMinecraftVersion()`, `getBukkitVersion()`,
+  `getVersion()`), and the layer tells no plugin a version newer than the host's.
+- **Blocks, items, registries:** the host lists only what it has (`data.registry_entries`,
+  `registry_entry`, `tag_entries`, `block_type`, `item_type`, `blocks.parse_state`,
+  `items.create`, `items.component`). `Material.values()` and the registries then list only
+  that; API constants of newer entries (`BlockType.PALE_OAK_LOG`, `DataComponentTypes.*`) are
+  stand-ins that plugins cannot look up, and a block the host lacks fails with
+  `IllegalArgumentException`, as Paper fails for a material that is no block. Each logs one line.
+- **Interface versions:** functions of newer interface minors the host does not offer fail only
+  when called, with `UnsupportedOperationException` naming the function
+  (`players.load_data`).
+- **NMS mode** stays off, with one line naming the plugins that wanted it.
+
+To see how a host of an older version fares, `scripts/scenario-test.sh --older-host 1.21.11`
+puts a simulated host of that version in front of yours (`OPENBUKKIT_OLDER_HOST`, profile in
+`scripts/older-host/`): the layer sees that version, its registry entries (from the Paper API of
+that version, downloaded at test time) and the older interface minors.
+
 ## Events: fire these first
 
 The layer turns native events into Bukkit events. Most plugins listen to few of them. These 34

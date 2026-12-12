@@ -94,7 +94,7 @@ public final class SoulServer {
     }
 
     private static final class H_stats {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.stats", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.stats [global] -> ServerStats (normal). */
     public static int stats(int plugin, MemorySegment out) {
@@ -109,7 +109,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_motd {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Text.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_motd", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Text.LAYOUT), false);
     }
     /** server.set_motd [global] (normal). */
     public static int set_motd(int plugin, MemorySegment motd) {
@@ -124,7 +124,7 @@ public final class SoulServer {
     }
 
     private static final class H_broadcast {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Text.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.broadcast", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Text.LAYOUT), false);
     }
     /** server.broadcast [global] (normal). */
     public static int broadcast(int plugin, MemorySegment message) {
@@ -139,7 +139,7 @@ public final class SoulServer {
     }
 
     private static final class H_access_set {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.access_set", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT), false);
     }
     /** server.access_set [global] (normal). */
     public static int access_set(int plugin, MemorySegment entry, int add) {
@@ -154,7 +154,7 @@ public final class SoulServer {
     }
 
     private static final class H_access_get {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.access_get", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Uuid.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** server.access_get [global] -> Bool (normal). */
     public static int access_get(int plugin, int list, MemorySegment player, MemorySegment name, MemorySegment out) {
@@ -169,7 +169,7 @@ public final class SoulServer {
     }
 
     private static final class H_access_list {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.access_list", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.access_list [global] -> Each<Uuid> (normal). */
     public static int access_list(int plugin, int list, MemorySegment out) {
@@ -184,7 +184,7 @@ public final class SoulServer {
     }
 
     private static final class H_tick_state {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.tick_state", 56, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.tick_state [global] -> u32 (normal). */
     public static int tick_state(int plugin, MemorySegment out) {
@@ -199,7 +199,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_pause_allowed {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_pause_allowed", 64, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** server.set_pause_allowed [global] (normal). */
     public static int set_pause_allowed(int plugin, int allowed) {
@@ -214,7 +214,7 @@ public final class SoulServer {
     }
 
     private static final class H_save_players {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.save_players", 72, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
     }
     /** server.save_players [global] (normal). */
     public static int save_players(int plugin) {
@@ -229,7 +229,7 @@ public final class SoulServer {
     }
 
     private static final class H_whitelist_enforced {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.whitelist_enforced", 80, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.whitelist_enforced [global] -> Bool (normal). */
     public static int whitelist_enforced(int plugin, MemorySegment out) {
@@ -244,7 +244,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_whitelist_enforced {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_whitelist_enforced", 88, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** server.set_whitelist_enforced [global] (normal). */
     public static int set_whitelist_enforced(int plugin, int enforced) {
@@ -259,7 +259,7 @@ public final class SoulServer {
     }
 
     private static final class H_spawn_protection {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.spawn_protection", 96, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.spawn_protection [global] -> i32 (normal). */
     public static int spawn_protection(int plugin, MemorySegment out) {
@@ -274,7 +274,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_spawn_protection {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_spawn_protection", 104, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** server.set_spawn_protection [global] (normal). */
     public static int set_spawn_protection(int plugin, int radius) {
@@ -289,7 +289,7 @@ public final class SoulServer {
     }
 
     private static final class H_respawn_world {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.respawn_world", 112, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.respawn_world [global] -> WorldHandle (normal). */
     public static int respawn_world(int plugin, MemorySegment out) {
@@ -304,7 +304,7 @@ public final class SoulServer {
     }
 
     private static final class H_maintenance {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.maintenance", 120, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.maintenance [global] -> Bool (normal). */
     public static int maintenance(int plugin, MemorySegment out) {
@@ -319,7 +319,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_maintenance {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_maintenance", 128, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** server.set_maintenance [global] (normal). */
     public static int set_maintenance(int plugin, int on, MemorySegment reason) {
@@ -334,7 +334,7 @@ public final class SoulServer {
     }
 
     private static final class H_schedule_restart {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.schedule_restart", 136, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT), false);
     }
     /** server.schedule_restart [global] (normal). */
     public static int schedule_restart(int plugin, int seconds, MemorySegment reason) {
@@ -349,7 +349,7 @@ public final class SoulServer {
     }
 
     private static final class H_cancel_restart {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.cancel_restart", 144, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.cancel_restart [global] -> Bool (normal). */
     public static int cancel_restart(int plugin, MemorySegment out) {
@@ -364,7 +364,7 @@ public final class SoulServer {
     }
 
     private static final class H_start_backup {
-        static final MethodHandle H = Native.link(T.TABLE, 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.start_backup", 152, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
     }
     /** server.start_backup [global] (normal). */
     public static int start_backup(int plugin) {
@@ -379,7 +379,7 @@ public final class SoulServer {
     }
 
     private static final class H_start_pregen {
-        static final MethodHandle H = Native.link(T.TABLE, 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.start_pregen", 160, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** server.start_pregen [global] (normal). */
     public static int start_pregen(int plugin, MemorySegment world, int center_x, int center_z, int radius) {
@@ -394,7 +394,7 @@ public final class SoulServer {
     }
 
     private static final class H_cancel_pregen {
-        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.cancel_pregen", 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS), false);
     }
     /** server.cancel_pregen [global] -> Bool (normal). */
     public static int cancel_pregen(int plugin, MemorySegment world, MemorySegment out) {
@@ -409,7 +409,7 @@ public final class SoulServer {
     }
 
     private static final class H_tick_times {
-        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.tick_times", 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.tick_times [global] -> Each<i64> (normal). */
     public static int tick_times(int plugin, MemorySegment out) {
@@ -424,7 +424,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_max_players {
-        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_max_players", 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** server.set_max_players [global] (normal). */
     public static int set_max_players(int plugin, int max) {
@@ -439,7 +439,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_pause_when_empty {
-        static final MethodHandle H = Native.link(T.TABLE, 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_pause_when_empty", 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT), false);
     }
     /** server.set_pause_when_empty [global] (normal). */
     public static int set_pause_when_empty(int plugin, int seconds) {
@@ -454,7 +454,7 @@ public final class SoulServer {
     }
 
     private static final class H_set_respawn_world {
-        static final MethodHandle H = Native.link(T.TABLE, 200, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.set_respawn_world", 200, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT), false);
     }
     /** server.set_respawn_world [global] (normal). */
     public static int set_respawn_world(int plugin, MemorySegment world) {
@@ -469,7 +469,7 @@ public final class SoulServer {
     }
 
     private static final class H_update_resources {
-        static final MethodHandle H = Native.link(T.TABLE, 208, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.update_resources", 208, FunctionDescriptor.of(JAVA_INT, JAVA_INT), false);
     }
     /** server.update_resources [global] (normal). */
     public static int update_resources(int plugin) {
@@ -484,7 +484,7 @@ public final class SoulServer {
     }
 
     private static final class H_next_entity_id {
-        static final MethodHandle H = Native.link(T.TABLE, 216, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.next_entity_id", 216, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.next_entity_id [global] -> i32 (normal). */
     public static int next_entity_id(int plugin, MemorySegment out) {
@@ -499,7 +499,7 @@ public final class SoulServer {
     }
 
     private static final class H_frozen_ticks_to_run {
-        static final MethodHandle H = Native.link(T.TABLE, 224, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "server.frozen_ticks_to_run", 224, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** server.frozen_ticks_to_run [global] -> i32 (normal). */
     public static int frozen_ticks_to_run(int plugin, MemorySegment out) {

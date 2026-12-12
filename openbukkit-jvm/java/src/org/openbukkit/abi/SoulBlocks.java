@@ -178,7 +178,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_parse_state {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.parse_state", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** blocks.parse_state [global] -> BlockState (normal). */
     public static int parse_state(int plugin, MemorySegment text, MemorySegment out) {
@@ -193,7 +193,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_state_text {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.state_text", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.state_text [global] -> Str (normal). */
     public static int state_text(int plugin, int state, MemorySegment out) {
@@ -208,7 +208,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_state_type {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.state_type", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), true);
     }
     /** blocks.state_type [global] -> Key (critical). */
     public static int state_type(int plugin, int state, MemorySegment out) {
@@ -220,7 +220,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_state_type_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.state_type", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.state_type [global] -> Key (normal). */
     public static int state_type_transition(int plugin, int state, MemorySegment out) {
@@ -235,7 +235,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_get {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.get", 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), true);
     }
     /** blocks.get [read(world, pos)] -> BlockState (critical). */
     public static int get(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -247,7 +247,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_get_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.get", 32, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.get [read(world, pos)] -> BlockState (normal). */
     public static int get_transition(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -262,7 +262,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_set {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.set", 40, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.set [write(world, pos)] -> Bool (normal). */
     public static int set(MemorySegment ctx, MemorySegment world, MemorySegment pos, int state, int mode, MemorySegment out) {
@@ -277,7 +277,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_get_box {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockBox.LAYOUT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.get_box", 48, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockBox.LAYOUT, SoulCore.Items.LAYOUT), false);
     }
     /** blocks.get_box [read(world)] (normal). */
     public static int get_box(MemorySegment ctx, MemorySegment world, MemorySegment area, MemorySegment out) {
@@ -292,7 +292,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_set_box {
-        static final MethodHandle H = Native.link(T.TABLE, 56, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockBox.LAYOUT, SoulCore.Items.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.set_box", 56, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockBox.LAYOUT, SoulCore.Items.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.set_box [write(world)] -> u64 (normal). */
     public static int set_box(MemorySegment ctx, MemorySegment world, MemorySegment area, MemorySegment states, int mode, MemorySegment out) {
@@ -307,7 +307,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_entity_nbt {
-        static final MethodHandle H = Native.link(T.TABLE, 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.entity_nbt", 64, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.entity_nbt [read(world, pos)] -> Str (normal). */
     public static int entity_nbt(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -322,7 +322,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_merge_entity_nbt {
-        static final MethodHandle H = Native.link(T.TABLE, 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.merge_entity_nbt", 72, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** blocks.merge_entity_nbt [write(world, pos)] (normal). */
     public static int merge_entity_nbt(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment snbt) {
@@ -337,7 +337,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_biome {
-        static final MethodHandle H = Native.link(T.TABLE, 80, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.biome", 80, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.biome [read(world, pos)] -> Key (normal). */
     public static int biome(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -352,7 +352,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_set_biome {
-        static final MethodHandle H = Native.link(T.TABLE, 88, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockBox.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.set_biome", 88, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockBox.LAYOUT, JAVA_INT), false);
     }
     /** blocks.set_biome [write(world)] (normal). */
     public static int set_biome(MemorySegment ctx, MemorySegment world, MemorySegment area, int biome) {
@@ -367,7 +367,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_light {
-        static final MethodHandle H = Native.link(T.TABLE, 96, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.light", 96, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.light [read(world, pos)] -> Light (normal). */
     public static int light(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -382,7 +382,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_destroy {
-        static final MethodHandle H = Native.link(T.TABLE, 104, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_LONG, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.destroy", 104, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_LONG, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.destroy [write(world, pos)] -> Bool (normal). */
     public static int destroy(MemorySegment ctx, MemorySegment world, MemorySegment pos, long tool, MemorySegment breaker, int flags, MemorySegment out) {
@@ -397,7 +397,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_drops {
-        static final MethodHandle H = Native.link(T.TABLE, 112, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_LONG, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.drops", 112, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_LONG, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** blocks.drops [read(world, pos)] -> Each<ItemStack> (normal). */
     public static int drops(MemorySegment ctx, MemorySegment world, MemorySegment pos, long tool, MemorySegment breaker, MemorySegment out) {
@@ -412,7 +412,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_signal {
-        static final MethodHandle H = Native.link(T.TABLE, 120, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.signal", 120, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.signal [read(world, pos)] -> u32 (normal). */
     public static int signal(MemorySegment ctx, MemorySegment world, MemorySegment pos, int face, int kind, MemorySegment out) {
@@ -427,7 +427,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_bone_meal {
-        static final MethodHandle H = Native.link(T.TABLE, 128, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.bone_meal", 128, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.bone_meal [write(world, pos)] -> Bool (normal). */
     public static int bone_meal(MemorySegment ctx, MemorySegment world, MemorySegment pos, int face, MemorySegment out) {
@@ -442,7 +442,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_tick_block {
-        static final MethodHandle H = Native.link(T.TABLE, 136, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.tick_block", 136, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT), false);
     }
     /** blocks.tick_block [write(world, pos)] (normal). */
     public static int tick_block(MemorySegment ctx, MemorySegment world, MemorySegment pos, int kind) {
@@ -457,7 +457,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_can_survive {
-        static final MethodHandle H = Native.link(T.TABLE, 144, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.can_survive", 144, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.can_survive [read(world, pos)] -> Bool (normal). */
     public static int can_survive(MemorySegment ctx, MemorySegment world, MemorySegment pos, int state, MemorySegment out) {
@@ -472,7 +472,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_ring_bell {
-        static final MethodHandle H = Native.link(T.TABLE, 152, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.ring_bell", 152, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Uuid.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.ring_bell [write(world, pos)] -> Bool (normal). */
     public static int ring_bell(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment entity, int face, MemorySegment out) {
@@ -487,7 +487,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_bell {
-        static final MethodHandle H = Native.link(T.TABLE, 160, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.bell", 160, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.bell [read(world, pos)] -> BellState (normal). */
     public static int bell(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -502,7 +502,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_release_bees {
-        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.release_bees", 168, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.release_bees [write(world, pos)] -> Each<Uuid> (normal). */
     public static int release_bees(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -517,7 +517,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_add_bee {
-        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.add_bee", 176, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** blocks.add_bee [write(world, pos)] -> Bool (normal). */
     public static int add_bee(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment bee, MemorySegment out) {
@@ -532,7 +532,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_face_sturdy {
-        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.face_sturdy", 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.face_sturdy [global] -> Bool (normal). */
     public static int face_sturdy(int plugin, int state, int face, int support, MemorySegment out) {
@@ -547,7 +547,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_state_shape {
-        static final MethodHandle H = Native.link(T.TABLE, 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.state_shape", 192, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.state_shape [global] -> Each<Aabb> (normal). */
     public static int state_shape(int plugin, int state, MemorySegment pos, MemorySegment out) {
@@ -562,7 +562,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_dispense {
-        static final MethodHandle H = Native.link(T.TABLE, 200, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.dispense", 200, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.dispense [write(world, pos)] -> Bool (normal). */
     public static int dispense(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -577,7 +577,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_stop_jukebox {
-        static final MethodHandle H = Native.link(T.TABLE, 208, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.stop_jukebox", 208, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.stop_jukebox [write(world, pos)] -> Bool (normal). */
     public static int stop_jukebox(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -592,7 +592,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_destroy_progress {
-        static final MethodHandle H = Native.link(T.TABLE, 216, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.destroy_progress", 216, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** blocks.destroy_progress [read(world, pos)] -> f32 (normal). */
     public static int destroy_progress(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment player, MemorySegment out) {
@@ -607,7 +607,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_is_suffocating {
-        static final MethodHandle H = Native.link(T.TABLE, 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.is_suffocating", 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.is_suffocating [read(world, pos)] -> Bool (normal). */
     public static int is_suffocating(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -622,7 +622,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_prop {
-        static final MethodHandle H = Native.link(T.TABLE, 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.prop", 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.prop [read(world, pos)] -> Value (normal). */
     public static int prop(MemorySegment ctx, MemorySegment world, MemorySegment pos, int prop, MemorySegment out) {
@@ -637,7 +637,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_set_prop {
-        static final MethodHandle H = Native.link(T.TABLE, 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.set_prop", 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, JAVA_INT, ADDRESS), false);
     }
     /** blocks.set_prop [write(world, pos)] (normal). */
     public static int set_prop(MemorySegment ctx, MemorySegment world, MemorySegment pos, int prop, MemorySegment value) {
@@ -652,7 +652,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_act {
-        static final MethodHandle H = Native.link(T.TABLE, 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.act", 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** blocks.act [write(world, pos)] -> Value (normal). */
     public static int act(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment spec, MemorySegment out) {
@@ -667,7 +667,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_read_key {
-        static final MethodHandle H = Native.link(T.TABLE, 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS), true);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.read_key", 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS), true);
     }
     /** blocks.read_key [read(world)] -> ReadKey (critical). */
     public static int read_key(MemorySegment ctx, MemorySegment world, MemorySegment out) {
@@ -679,7 +679,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_read_key_transition {
-        static final MethodHandle H = Native.link(T.TABLE, 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.read_key", 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, ADDRESS), false);
     }
     /** blocks.read_key [read(world)] -> ReadKey (normal). */
     public static int read_key_transition(MemorySegment ctx, MemorySegment world, MemorySegment out) {

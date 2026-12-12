@@ -37,7 +37,7 @@ public final class SoulEvents extends SoulEventsPart1 {
     }
 
     private static final class H_subscribe {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "events.subscribe", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** events.subscribe [host] -> u64 (normal). */
     public static int subscribe(int plugin, MemorySegment spec, MemorySegment out) {
@@ -52,7 +52,7 @@ public final class SoulEvents extends SoulEventsPart1 {
     }
 
     private static final class H_unsubscribe {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
+        static final MethodHandle H = Native.link(T.TABLE, "events.unsubscribe", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG), false);
     }
     /** events.unsubscribe [host] (normal). */
     public static int unsubscribe(int plugin, long handler) {
@@ -67,7 +67,7 @@ public final class SoulEvents extends SoulEventsPart1 {
     }
 
     private static final class H_kind_of {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "events.kind_of", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** events.kind_of [host] -> u32 (normal). */
     public static int kind_of(int plugin, MemorySegment name, MemorySegment out) {
@@ -82,7 +82,7 @@ public final class SoulEvents extends SoulEventsPart1 {
     }
 
     private static final class H_fire {
-        static final MethodHandle H = Native.link(T.TABLE, 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, SoulCore.Bytes.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "events.fire", 32, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, SoulCore.Bytes.LAYOUT, ADDRESS), false);
     }
     /** events.fire [host] -> Bool (normal). */
     public static int fire(int plugin, MemorySegment ctx, int kind, MemorySegment data, MemorySegment out) {
@@ -97,7 +97,7 @@ public final class SoulEvents extends SoulEventsPart1 {
     }
 
     private static final class H_fired_kinds {
-        static final MethodHandle H = Native.link(T.TABLE, 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "events.fired_kinds", 40, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** events.fired_kinds [host] -> Each<u32> (normal). */
     public static int fired_kinds(int plugin, MemorySegment out) {
@@ -112,7 +112,7 @@ public final class SoulEvents extends SoulEventsPart1 {
     }
 
     private static final class H_take_stages {
-        static final MethodHandle H = Native.link(T.TABLE, 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "events.take_stages", 48, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** events.take_stages [host] -> Bool (normal). */
     public static int take_stages(int plugin, MemorySegment ctx, MemorySegment out) {

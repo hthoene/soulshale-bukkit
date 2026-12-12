@@ -15,10 +15,14 @@ public final class VBuildInfo implements ServerBuildInfo {
     private static final Key BRAND = Key.key("soulshale", "soulshale");
     private static final Instant BUILT = Instant.now();
     /** The layer version of package/plugin.toml, written into the jar by scripts/build.sh. */
-    static final String LAYER_VERSION = layerVersion();
+    static final String LAYER_VERSION = resource("layer-version");
 
-    private static String layerVersion() {
-        try (InputStream in = VBuildInfo.class.getResourceAsStream("layer-version")) {
+    /** The Minecraft version NMS mode is built for ({@code nms/minecraft.txt}); "unknown" without the build's file. */
+    static final String NMS_MINECRAFT = resource("nms-minecraft");
+
+    /** The first line of a build file next to this class, "unknown" without it. */
+    private static String resource(String name) {
+        try (InputStream in = VBuildInfo.class.getResourceAsStream(name)) {
             if (in != null) {
                 String version = new String(in.readAllBytes(), StandardCharsets.UTF_8).strip();
                 if (!version.isEmpty()) {

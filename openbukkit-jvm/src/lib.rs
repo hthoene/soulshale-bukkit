@@ -14,6 +14,7 @@
 mod attach;
 mod class_cache;
 mod hardware;
+mod older_host;
 #[cfg(unix)]
 mod signals;
 
@@ -425,10 +426,15 @@ unsafe fn table<T>(
 }
 
 fn start(host: *const abi::HostRoot, plugin: abi::PluginId) -> Result<(), String> {
-    // SAFETY: the host passes a valid root table that outlives the plugin.
-    let root = unsafe { host.as_ref() }.ok_or("no host table")?;
+    if host.is_null() {
+        return Err("no host table".to_owned());
+    }
     HOST.store(host as usize, Ordering::Relaxed);
     PLUGIN.store(plugin, Ordering::Relaxed);
+    // A simulated older host for tests (`OPENBUKKIT_OLDER_HOST`), otherwise the host's own table.
+    let host = older_host::wrap(host, plugin)?;
+    // SAFETY: the host passes a valid root table that outlives the plugin (or the filter's).
+    let root = unsafe { host.as_ref() }.ok_or("no host table")?;
     let vm = VM.load(Ordering::Acquire);
     if !vm.is_null() {
         // SAFETY: the JVM started by this library keeps running.

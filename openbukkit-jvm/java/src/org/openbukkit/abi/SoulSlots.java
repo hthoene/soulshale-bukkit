@@ -178,7 +178,7 @@ public final class SoulSlots {
     }
 
     private static final class H_generator {
-        static final MethodHandle H = Native.link(T.TABLE, 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "slots.generator", 8, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** slots.generator [host] (normal). */
     public static int generator(int plugin, MemorySegment spec) {
@@ -193,7 +193,7 @@ public final class SoulSlots {
     }
 
     private static final class H_populator {
-        static final MethodHandle H = Native.link(T.TABLE, 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "slots.populator", 16, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** slots.populator [host] (normal). */
     public static int populator(int plugin, MemorySegment spec) {
@@ -208,7 +208,7 @@ public final class SoulSlots {
     }
 
     private static final class H_permissions {
-        static final MethodHandle H = Native.link(T.TABLE, 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "slots.permissions", 24, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS, ADDRESS), false);
     }
     /** slots.permissions [host] (normal). */
     public static int permissions(int plugin, MemorySegment provider, MemorySegment user) {

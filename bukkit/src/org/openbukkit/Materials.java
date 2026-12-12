@@ -33,10 +33,65 @@ public final class Materials {
         return Arrays.copyOf(all, n);
     }
 
-    /** {@code Material.values()} for plugins, as on Paper: without the legacy materials. */
+    /** The modern materials the server has as a block or an item; null until the server answered. */
+    private static volatile Material[] present;
+
+    /**
+     * {@code Material.values()} for plugins, as on Paper: without the legacy materials, and on a
+     * server of an older Minecraft version without the blocks and items it does not have.
+     */
     public static Material[] modernValues() {
-        return MODERN.clone();
+        Material[] p = present;
+        return (p == null ? present() : p).clone();
     }
+
+    private static synchronized Material[] present() {
+        if (present != null) {
+            return present;
+        }
+        java.util.Set<String> known = new java.util.HashSet<>();
+        for (String registry : new String[] {"minecraft:block", "minecraft:item"}) {
+            java.util.List<String> entries;
+            try {
+                var s = Native.scratch();
+                entries = Native.strings(sink -> SoulData.registry_entries(Native.plugin, s.str(registry), sink));
+            } catch (UnsupportedOperationException e) {
+                // No server (the self test) or one without the call: all of them.
+                entries = null;
+            }
+            if (entries == null) {
+                return MODERN;
+            }
+            known.addAll(entries);
+        }
+        java.util.List<Material> out = new java.util.ArrayList<>(MODERN.length);
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (Material m : MODERN) {
+            if (known.contains(m.getKey().toString())) {
+                out.add(m);
+            } else {
+                missing.add(m.name());
+            }
+        }
+        if (out.isEmpty()) {
+            // A server that lists no blocks or items: nothing to go by.
+            present = MODERN;
+            return MODERN;
+        }
+        if (!missing.isEmpty()) {
+            Native.log(
+                    SoulCore.log_level.INFO,
+                    "Material.values() lists " + out.size() + " of " + MODERN.length
+                            + " materials: the server (Minecraft " + VServer.MINECRAFT + ") has no "
+                            + String.join(", ", missing.subList(0, Math.min(5, missing.size())))
+                            + (missing.size() > 5 ? " and " + (missing.size() - 5) + " more" : ""));
+        }
+        present = out.toArray(new Material[0]);
+        return present;
+    }
+
+    /** Materials whose missing block was logged (once each). */
+    private static final java.util.Set<Material> NO_BLOCK = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** The material of a block state id. */
     public static Material of(int state) {
@@ -76,7 +131,16 @@ public final class Materials {
         Material block = m.isLegacy() ? LegacyMaterials.modern(m, 0, false) : m;
         var s = Native.scratch();
         MemorySegment out = s.alloc(4);
-        Ctx.check(SoulBlocks.parse_state(Native.plugin, s.str(block.getKey().toString()), out), "block state of " + m);
+        int status = SoulBlocks.parse_state(Native.plugin, s.str(block.getKey().toString()), out);
+        if (status != SoulCore.status.OK && !block.isBlock()) {
+            // Paper's answer for a material that is no block; on an older server also new blocks.
+            String message = block + " is not a block on this server (Minecraft " + VServer.MINECRAFT + ")";
+            if (NO_BLOCK.add(block)) {
+                Native.log(SoulCore.log_level.WARN, message);
+            }
+            throw new IllegalArgumentException(message);
+        }
+        Ctx.check(status, "block state of " + m);
         id = out.get(JAVA_INT, 0);
         STATE[m.ordinal()] = id;
         return id;
