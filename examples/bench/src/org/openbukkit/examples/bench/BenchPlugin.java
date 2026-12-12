@@ -259,6 +259,56 @@ public final class BenchPlugin extends JavaPlugin implements Listener {
                         1);
     }
 
+    /**
+     * A chest's live inventory (14 of 27 slots filled) read whole and written slot by slot, the
+     * highest block of columns around 0 0, and particles for the world's players.
+     */
+    private void containers(List<String> out, String server, World world) {
+        Block chest = world.getBlockAt(2, 300, 2);
+        chest.setType(Material.CHEST);
+        org.bukkit.inventory.Inventory inv = ((org.bukkit.block.Container) chest.getState()).getInventory();
+        for (int i = 0; i < 27; i += 2) {
+            inv.setItem(i, new org.bukkit.inventory.ItemStack(i % 4 == 0 ? Material.STONE : Material.DIAMOND, 1 + i));
+        }
+        out.add(String.format(
+                "%s vbench Inventory.getContents (chest): %.1f ns",
+                server, median(10_000, n -> {
+                    long h = 0;
+                    for (long i = 0; i < n; i++) {
+                        h += inv.getContents().length;
+                    }
+                    return sink = h;
+                })));
+        org.bukkit.inventory.ItemStack dirt = new org.bukkit.inventory.ItemStack(Material.DIRT, 3);
+        out.add(String.format(
+                "%s vbench Inventory.setItem (chest): %.1f ns",
+                server, median(10_000, n -> {
+                    for (long i = 0; i < n; i++) {
+                        inv.setItem(1 + 2 * (int) (i % 13), (i & 1) == 0 ? dirt : null);
+                    }
+                    return n;
+                })));
+        inv.clear();
+        chest.setType(Material.AIR);
+        out.add(String.format(
+                "%s vbench World.getHighestBlockYAt: %.1f ns",
+                server, median(100_000, n -> {
+                    long h = 0;
+                    for (long i = 0; i < n; i++) {
+                        h += world.getHighestBlockYAt((int) (i & 15), (int) ((i >> 4) & 15));
+                    }
+                    return sink = h;
+                })));
+        out.add(String.format(
+                "%s vbench World.spawnParticle: %.1f ns",
+                server, median(10_000, n -> {
+                    for (long i = 0; i < n; i++) {
+                        world.spawnParticle(org.bukkit.Particle.FLAME, 0.5, 66, 0.5, 1);
+                    }
+                    return n;
+                })));
+    }
+
     private List<String> run() {
         List<String> out = new ArrayList<>();
         String server = getServer().getName();
@@ -296,6 +346,7 @@ public final class BenchPlugin extends JavaPlugin implements Listener {
                     return n;
                 })));
         high.setType(Material.AIR);
+        containers(out, server, world);
         Location center = new Location(world, 0.5, 65, 0.5);
         Collection<Entity> near = world.getNearbyEntities(center, 8, 8, 8);
         Entity entity =

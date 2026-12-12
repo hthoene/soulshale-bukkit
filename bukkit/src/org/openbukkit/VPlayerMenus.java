@@ -137,8 +137,11 @@ public abstract class VPlayerMenus extends VPlayerProps {
         }
         if (view instanceof VInventoryView v && v.top instanceof VCustomInventory) {
             openView(VInventoryView.create((VPlayer) this, v.top, v.title));
-        } else if (VMenuTypes.pluginWorkstation(view) && ((VInventoryView) view).player == this) {
-            openView((VInventoryView) view);
+        } else if (view instanceof VInventoryView w
+                && (VMenuTypes.pluginWorkstation(view) || w.top instanceof VMenuInventory m && m.merchant != null)
+                && w.player == this) {
+            // a workstation's menu or a plugin merchant's trades
+            openView(w);
         } else if (view != null) {
             openInventory(view.getTopInventory());
         }

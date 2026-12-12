@@ -245,7 +245,7 @@ final class VStructures implements StructureManager {
                     nbt.remove("x");
                     nbt.remove("y");
                     nbt.remove("z");
-                    NativeAccess.mergeBlockEntity(world, x, y, z, Snbt.write(nbt));
+                    NativeAccess.mergeBlockEntityData(world, x, y, z, nbt);
                 }
             }
             if (!includeEntities) {
@@ -285,8 +285,13 @@ final class VStructures implements StructureManager {
             if (corner1.getWorld() == null || !corner1.getWorld().equals(corner2.getWorld())) {
                 throw new IllegalArgumentException("The corners must be in the same world");
             }
-            BoundingBox box = BoundingBox.of(corner1.getBlock(), corner2.getBlock());
-            Location origin = new Location(corner1.getWorld(), box.getMinX(), box.getMinY(), box.getMinZ());
+            // The box between the two points: corners one block apart make a structure of one block.
+            BoundingBox box = BoundingBox.of(corner1, corner2);
+            Location origin = new Location(
+                    corner1.getWorld(),
+                    Math.floor(box.getMinX()),
+                    Math.floor(box.getMinY()),
+                    Math.floor(box.getMinZ()));
             fill(
                     origin,
                     new BlockVector((int) box.getWidthX(), (int) box.getHeight(), (int) box.getWidthZ()),
@@ -319,9 +324,8 @@ final class VStructures implements StructureManager {
                         if (d.getMaterial() == org.bukkit.Material.STRUCTURE_VOID) {
                             continue;
                         }
-                        String be = NativeAccess.blockEntity(world, ox + x, oy + y, oz + z);
-                        if (be != null && !be.isEmpty()) {
-                            Map<String, Object> nbt = Snbt.compound(be);
+                        Map<String, Object> nbt = NativeAccess.blockEntityData(world, ox + x, oy + y, oz + z);
+                        if (!nbt.isEmpty()) {
                             nbt.remove("x");
                             nbt.remove("y");
                             nbt.remove("z");

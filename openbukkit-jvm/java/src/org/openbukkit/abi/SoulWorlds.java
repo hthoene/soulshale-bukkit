@@ -7,14 +7,14 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import static java.lang.foreign.ValueLayout.*;
 
-/** Interface soulshale.worlds 1.16: its constants, records and functions. */
+/** Interface soulshale.worlds 1.17: its constants, records and functions. */
 @SuppressWarnings({"unused", "checkstyle:all"})
 public final class SoulWorlds {
     private SoulWorlds() {}
 
     /** The unit's version. */
     public static final int VERSION_MAJOR = 1;
-    public static final int VERSION_MINOR = 16;
+    public static final int VERSION_MINOR = 17;
 
     /** Constants world_prop. */
     public static final class world_prop {
@@ -513,10 +513,24 @@ public final class SoulWorlds {
             JAVA_INT.withName("paused")).withName("ClockInfo");
     }
 
+    /** Record Broadcast: layout, size and field offsets. */
+    public static final class Broadcast {
+        private Broadcast() {}
+        public static final long SIZE = 32;
+        public static final long size = 0;
+        public static final long range = 8;
+        public static final long except = 16;
+        public static final StructLayout LAYOUT = MemoryLayout.structLayout(
+            JAVA_INT.withName("size"),
+            MemoryLayout.paddingLayout(4),
+            JAVA_DOUBLE.withName("range"),
+            SoulCore.Uuid.LAYOUT.withName("except")).withName("Broadcast");
+    }
+
     /** The interface's name, major and minor version. */
     public static final String NAME = "soulshale.worlds";
     public static final int MAJOR = 1;
-    public static final int MINOR = 16;
+    public static final int MINOR = 17;
 
     private static final class T {
         static final MemorySegment TABLE = Native.table(NAME, MAJOR, 0);
@@ -1291,6 +1305,36 @@ public final class SoulWorlds {
         Native.bump();
         try {
             return (int) H_structure_at.H.invokeExact(ctx, world, pos, structure, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_particles {
+        static final MethodHandle H = Native.link(T.TABLE, 416, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
+    }
+    /** worlds.particles [global] (normal). */
+    public static int particles(int plugin, MemorySegment world, MemorySegment particles, MemorySegment to) {
+        Native.bump();
+        try {
+            return (int) H_particles.H.invokeExact(plugin, world, particles, to);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_play_sound {
+        static final MethodHandle H = Native.link(T.TABLE, 424, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
+    }
+    /** worlds.play_sound [global] (normal). */
+    public static int play_sound(int plugin, MemorySegment world, MemorySegment sound, MemorySegment to) {
+        Native.bump();
+        try {
+            return (int) H_play_sound.H.invokeExact(plugin, world, sound, to);
         } catch (Throwable t) {
             throw Native.rethrow(t);
         } finally {

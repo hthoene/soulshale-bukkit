@@ -103,12 +103,22 @@ final class MenuStates {
         return view;
     }
 
+    /**
+     * Whether a plugin wrote the container the clicked menu shows while the write could only be
+     * queued after the event: the click would then move the stacks as they were before the
+     * write, and the write would undo or double them.
+     */
+    private static boolean wroteShownContainer(org.bukkit.inventory.InventoryView view) {
+        return view.getTopInventory() instanceof VMenuInventory m && NativeAccess.eventWrote(m.opener);
+    }
+
     private abstract static class Menu extends Events.State {
         final Event event;
 
         Menu(MemorySegment header, Event event) {
             super(header);
             this.event = event;
+            NativeAccess.eventStarts();
             if (event instanceof org.bukkit.event.Cancellable c) {
                 c.setCancelled(cancelled());
             }
@@ -123,6 +133,13 @@ final class MenuStates {
             } finally {
                 Events.inMenuEvent = was;
             }
+            // No dupes: a click or drag over a container a plugin wrote in this event, the write
+            // queued after it, does not happen (the plugin's write does).
+            if (p != EventPriority.MONITOR
+                    && event instanceof org.bukkit.event.inventory.InventoryInteractEvent ie
+                    && wroteShownContainer(ie.getView())) {
+                ie.setCancelled(true);
+            }
             if (p != EventPriority.MONITOR && event instanceof org.bukkit.event.Cancellable c) {
                 cancel(c.isCancelled());
             }
@@ -132,11 +149,17 @@ final class MenuStates {
     static final class MenuOpen extends Menu {
         private final VPlayer player;
         private final VInventoryView view;
+        /** The block that opened the menu, null for none. */
+        private final org.bukkit.Location opener;
 
         MenuOpen(MemorySegment e, VPlayer player, VInventoryView view) {
             super(e, new InventoryOpenEvent(blockView(player, e, view)));
             this.player = player;
             this.view = view;
+            this.opener = e.get(java.lang.foreign.ValueLayout.JAVA_BYTE, SoulEvents.MenuEvent.has_pos) == 0
+                    ? null
+                    : block((VWorld) player.getWorld(), pos(e, SoulEvents.MenuEvent.pos))
+                            .getLocation();
         }
 
         @Override
@@ -232,6 +255,9 @@ final class MenuStates {
             }
             if (view.top instanceof VCustomInventory c && player.pendingView == view) {
                 return;
+            }
+            if (view.top instanceof VMenuInventory m && m.bound == null && opener != null) {
+                m.opener = opener;
             }
             player.openView = view;
         }

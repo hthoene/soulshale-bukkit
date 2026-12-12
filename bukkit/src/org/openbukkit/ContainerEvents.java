@@ -205,9 +205,17 @@ final class ContainerEvents {
                 return null;
             }
         }
-        return Events.listens(InventoryMoveItemEvent.class)
-                ? EventStates.Fire.of(e, new InventoryMoveItemEvent(from, item, to, sourceMoves))
-                : null;
+        if (!Events.listens(InventoryMoveItemEvent.class)) {
+            return null;
+        }
+        NativeAccess.eventStarts();
+        InventoryMoveItemEvent move = new InventoryMoveItemEvent(from, item, to, sourceMoves);
+        org.bukkit.Location fromAt = from.getLocation();
+        org.bukkit.Location toAt = to.getLocation();
+        // No dupes: a move between containers a plugin wrote in this event, the write queued
+        // after it, does not happen (the plugin's write does).
+        return EventStates.Fire.of(e, move)
+                .veto(() -> NativeAccess.eventWrote(fromAt) || NativeAccess.eventWrote(toAt));
     }
 
     /** The first slot of an inventory holding a stack like this one; -1 for none. */

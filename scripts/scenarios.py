@@ -87,6 +87,8 @@ SCENARIOS = [
         "a /nick Tester", "wait 1", "probe nick player pt00000", "chat nick",
         "a /broadcast Hello everyone", "chat broadcast",
         "run seen seen pt00001",
+        # /top reads the height map of generated terrain away from the platform.
+        "con tp pt00000 40.5 120 40.5", "wait 2", "a /top", "wait 2", "probe top player pt00000", "chat top",
     ]},
     {"name": "EssentialsX Chat", "plugins": ["EssentialsX", "EssentialsX Chat", "Vault", "LuckPerms"], "steps": [
         "con lp group default meta setprefix 1 [Member]", "wait 2",
@@ -117,6 +119,11 @@ SCENARIOS = [
         "probe paste blocks world 10 205 5 12 207 7", "chat paste",
         "a //sphere stone 2", "wait 1", "probe sphere blocks world 8 198 -2 12 202 2",
         "a //wand", "wait 1", "probe wand player pt00000", "chat sphere",
+        # A chest with its items copied and pasted (block entity data read and written).
+        "con setblock 0 205 -3 chest[facing=south]", "con item replace block 0 205 -3 container.4 with diamond 9",
+        "con tp pt00000 0.5 200 0.5", "a //pos1 0,205,-3", "a //pos2 0,205,-3", "a //copy",
+        "con tp pt00000 0.5 200 3.5", "a //paste", "wait 1",
+        "probe chest blocks world 0 205 0 0 205 0", "run chest_items data get block 0 205 0 Items",
     ]},
     {"name": "FastAsyncWorldEdit", "plugins": ["FastAsyncWorldEdit"], "drop": [r"[\d.]+s elapsed"], "steps": [
         "a //pos1 0,205,5", "a //pos2 2,207,7", "a //set stone", "wait 6",
@@ -331,6 +338,80 @@ SCENARIOS = [
      "drop": [r"[Gg]enerat", r"Preparing", r"took \d+"], "steps": [
         "con reentrancy create reentrant", "wait 20", "probe worlds worlds",
         "run check reentrancy check reentrant",
+    ]},
+    # Block containers, merchants and block data as plugins use them (local:containers, see its
+    # ContainersPlugin): what the plugin reads and what the world holds after the tick (comparator
+    # output, /data get), and that nothing is duplicated or lost when a plugin writes a container in
+    # the same tick as a click, a shift-click, a hopper, the block breaking or its chunk unloading.
+    {"name": "Containers", "plugins": ["local:containers"],
+     # Whether a chunk unloads at once differs (Paper keeps it loaded a while); what it holds after counts.
+     "drop": [r"[Gg]enerat", r"Preparing", r"ct (reload|unloadwrite): unloaded"], "steps": [
+        # A plugin's merchant: the player pays in the menu, takes the result, the plugin sees the use.
+        "con give pt00001 emerald 3", "wait 1", "con ct merchant pt00001", "wait 2", "chat merchant",
+        "b !click 30", "b !click 0", "wait 1", "b !click 2", "b !click 31", "wait 1",
+        "run uses_open ct uses", "b !close", "wait 1", "probe traded player pt00001", "run uses_closed ct uses",
+        "con clear pt00001",
+        # A chest and its comparator: plugin writes, comparator output after the tick, /data get.
+        "con setblock -2 200 -2 chest[facing=south]", "con setblock -2 200 -1 comparator[facing=north]",
+        "run put ct put -2 200 -2 0 DIAMOND 64", "wait 1", "run cmp_one data get block -2 200 -1 OutputSignal",
+        "run fill ct fill -2 200 -2 DIAMOND 64", "wait 1", "run cmp_full data get block -2 200 -1 OutputSignal",
+        "run items_data data get block -2 200 -2 Items[0].count", "run get ct get -2 200 -2",
+        "run pdc_near ct pdc -2 200 -2 owner bob",
+        "run pdc_near_data data get block -2 200 -2 PublicBukkitValues.\"openbukkitcontainers:owner\"",
+        "probe cmp blocks world -2 200 -1 -2 200 -1",
+        # Single slots written past the size, cut to the stack size, cleared.
+        "run put_big ct put -2 200 -2 1 EMERALD 99", "run put_clear ct put -2 200 -2 0 DIAMOND 0",
+        "run put_out ct put -2 200 -2 27 DIAMOND 1",
+        # The chest as a structure (block entity data read and written), placed 6 blocks north.
+        "run struct ct struct -2 200 -2 -2 200 -2 0 0 -6", "wait 1", "run struct_get ct get -2 200 -8",
+        # A double chest: the player's click and shift-click while a plugin moves the clicked stack
+        # out in the click event; nothing may be doubled.
+        "con setblock 5 200 -2 chest[facing=south,type=right]", "con setblock 6 200 -2 chest[facing=south,type=left]",
+        "run dfill ct fill 5 200 -2 DIAMOND 4", "run dtotal ct total DIAMOND 5 200 -2 6 200 -2",
+        "con ct guard 5 200 -2", "b !use 5 200 -2 3", "wait 1", "b !click 0", "wait 1", "b !shift 2", "wait 1",
+        "b !click 53", "wait 1", "b !close", "con ct guard off", "wait 1",
+        "run dtotal_click ct total DIAMOND 5 200 -2 6 200 -2", "run dget ct get 5 200 -2",
+        # A hopper pulls from the double chest while the plugin moves an item every tick.
+        "con clear pt00001", "con setblock 6 199 -2 hopper[facing=down]",
+        "run churn ct churn 5 200 -2 60", "wait 5",
+        "run dtotal_churn ct total DIAMOND 5 200 -2 6 200 -2 6 199 -2",
+        # Written, broken and written again in one tick: the first write drops, the second is lost.
+        "con setblock -2 200 2 chest[facing=north]", "run breakwrite ct breakwrite -2 200 2", "wait 2",
+        "run break_diamonds ct total DIAMOND -2 200 2", "run break_emeralds ct total EMERALD -2 200 2",
+        "con kill @e[type=item]",
+        # Written in the tick its chunk unloads: saved once, read again after loading.
+        "run far ct far", "run unloadwrite ct unloadwrite", "wait 2", "run far_get ct get 4000 200 4000",
+        # A block's persistent data: set, as /data sees it, kept over unloading and saving.
+        "run pdc ct pdc 4000 200 4000 owner alice", "run pdc_get ct pdcget 4000 200 4000",
+        "con save-all", "wait 2",
+        "run pdc_reload ct reload 4000 200 4000", "wait 2", "run pdc_get2 ct pdcget 4000 200 4000",
+        "run unloadwrite2 ct unloadwrite", "wait 2", "run far_get2 ct get 4000 200 4000",
+        # A villager's offers set by a plugin, as the entity saves them, changed by a command.
+        "run villager ct villager 2 200 -3", "wait 1",
+        "run voffers data get entity @e[type=villager,limit=1] Offers.Recipes[0].sell.count",
+        "con data modify entity @e[type=villager,limit=1] Offers.Recipes[0].uses set value 2",
+        "run vrecipes ct vrecipes",
+        # Height maps of the platform and of generated terrain; particles and a sound; known players.
+        "run top_platform ct top 0 0", "run top_terrain ct top 40 40",
+        "run effects ct effects", "run offline ct offline",
+    ]},
+    # BlockLocker protects a container with a sign it places and marks (the sign's persistent data).
+    {"name": "BlockLocker", "plugins": ["BlockLocker"], "steps": [
+        "con setblock 2 200 -2 chest[facing=south]", "con give pt00000 oak_sign 1", "wait 1",
+        "a !use 2 200 -2 3", "wait 2", "chat lock",
+        "probe sign blocks world 2 200 -1 2 200 -1", "run sign_data data get block 2 200 -1 front_text",
+        "run sign_pdc data get block 2 200 -1 PublicBukkitValues",
+        "b !use 2 200 -2 3", "wait 2", "probe b_open player pt00001", "chat denied",
+    ]},
+    # ChestSort sorts a chest's items when a player opens it (reads and writes the container).
+    {"name": "ChestSort", "plugins": ["ChestSort", "local:containers"], "steps": [
+        "con setblock -2 200 2 chest[facing=north]",
+        "con item replace block -2 200 2 container.0 with dirt 5",
+        "con item replace block -2 200 2 container.3 with diamond 2",
+        "con item replace block -2 200 2 container.7 with dirt 7",
+        "con item replace block -2 200 2 container.12 with apple 3",
+        "a /sort on", "wait 1", "chat toggle", "a !use -2 200 2 2", "wait 2", "a !close", "wait 1",
+        "run sorted ct get -2 200 2",
     ]},
     # The per-player views plugins show through the Bukkit API (a boss bar, a plugin scoreboard
     # with teams, an own world border, one-shot effects) as bot b's client keeps them: after

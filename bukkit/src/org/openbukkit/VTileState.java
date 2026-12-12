@@ -32,7 +32,7 @@ public abstract class VTileState extends VBlockState implements TileState {
     /** The snapshot of the block entity's data (empty when the block has none). */
     final Map<String, Object> nbt() {
         if (nbt == null) {
-            nbt = Snbt.compound(NativeAccess.blockEntity(world, x, y, z));
+            nbt = NativeAccess.blockEntityData(world, x, y, z);
         }
         return nbt;
     }
@@ -145,7 +145,7 @@ public abstract class VTileState extends VBlockState implements TileState {
             merge.put(KEY, persistentData());
         }
         if (!merge.isEmpty()) {
-            NativeAccess.mergeBlockEntity(world, x, y, z, Snbt.write(merge));
+            NativeAccess.mergeBlockEntityData(world, x, y, z, merge);
         }
         return true;
     }

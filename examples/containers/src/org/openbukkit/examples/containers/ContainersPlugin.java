@@ -1,0 +1,390 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package org.openbukkit.examples.containers;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.bukkit.Bukkit;
+import org.bukkit.HeightMap;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.Container;
+import org.bukkit.block.TileState;
+import org.bukkit.block.structure.Mirror;
+import org.bukkit.block.structure.StructureRotation;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Villager;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Merchant;
+import org.bukkit.inventory.MerchantRecipe;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.structure.Structure;
+
+/**
+ * Block containers, merchant offers, block entity data and world reads as plugins use them, for
+ * the scenario "Containers" of scripts/scenarios.py: the console command {@code ct <action> ...}
+ * prints one line {@code ct <action>: <what it saw>} that the scenario compares between Paper and
+ * Soulshale. Actions:
+ * <ul>
+ *   <li>{@code put x y z slot material count} (count 0 clears), {@code get x y z}, {@code fill x y
+ *       z material count}: a container's live inventory ({@code Container.getInventory}).
+ *   <li>{@code total material x y z ...}: the items of a kind in the containers, item entities
+ *       near the first one and the online players' inventories (what must stay the same).
+ *   <li>{@code guard x y z} / {@code guard off}: while a player clicks into that container's menu,
+ *       the clicked slot's stack moves into the player's inventory in the click event (a plugin
+ *       writing the container in the same tick as the click).
+ *   <li>{@code churn x y z ticks}: every tick one item moves from the first filled slot to the
+ *       last slot (read and write in one tick, against a hopper that pulls at the same time).
+ *   <li>{@code breakwrite x y z}: writes a slot, breaks the block and writes again in one tick.
+ *   <li>{@code far}, {@code unloadwrite}, {@code reload x y z}: a chest in a chunk only this
+ *       plugin keeps loaded, written and unloaded in one tick; unload and load again.
+ *   <li>{@code pdc x y z key value}, {@code pdcget x y z}: a block's persistent data.
+ *   <li>{@code top x z}: {@code getHighestBlockYAt} with every height map.
+ *   <li>{@code merchant player}, {@code uses}: a plugin's merchant opened for a player.
+ *   <li>{@code villager x y z}, {@code vrecipes}: a villager's offers.
+ *   <li>{@code effects}: particles and a sound for the world's players.
+ *   <li>{@code offline}: the players the server knows.
+ *   <li>{@code struct x1 y1 z1 x2 y2 z2 dx dy dz}: a structure of a box, placed shifted.
+ * </ul>
+ */
+public final class ContainersPlugin extends JavaPlugin implements Listener {
+    /** A chunk no player is near (the scenario's bots stay around 0 0). */
+    private static final int FAR = 4000;
+
+    private Block guarded;
+    private Merchant merchant;
+    private Villager villager;
+
+    @Override
+    public void onEnable() {
+        getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0) {
+            return false;
+        }
+        String out;
+        try {
+            out = run(args[0], Arrays.copyOfRange(args, 1, args.length));
+        } catch (RuntimeException e) {
+            out = "error " + e.getClass().getSimpleName();
+        }
+        sender.sendMessage("ct " + args[0] + ": " + out);
+        return true;
+    }
+
+    private static World world() {
+        return Bukkit.getWorlds().get(0);
+    }
+
+    private static Block block(String[] a, int at) {
+        return world().getBlockAt(Integer.parseInt(a[at]), Integer.parseInt(a[at + 1]), Integer.parseInt(a[at + 2]));
+    }
+
+    private static Inventory inventory(Block b) {
+        return b.getState() instanceof Container c ? c.getInventory() : null;
+    }
+
+    private String run(String action, String[] a) {
+        return switch (action) {
+            case "put" -> {
+                Inventory inv = inventory(block(a, 0));
+                int count = Integer.parseInt(a[5]);
+                inv.setItem(Integer.parseInt(a[3]), count == 0 ? null : new ItemStack(Material.valueOf(a[4]), count));
+                yield describe(inv);
+            }
+            case "get" -> {
+                Inventory inv = inventory(block(a, 0));
+                yield inv == null ? "no container" : describe(inv);
+            }
+            case "fill" -> {
+                Inventory inv = inventory(block(a, 0));
+                ItemStack[] items = new ItemStack[inv.getSize()];
+                for (int i = 0; i < items.length; i += 2) {
+                    items[i] = new ItemStack(Material.valueOf(a[3]), Integer.parseInt(a[4]));
+                }
+                inv.setContents(items);
+                yield describe(inv);
+            }
+            case "total" -> total(Material.valueOf(a[0]), Arrays.copyOfRange(a, 1, a.length));
+            case "guard" -> {
+                guarded = a[0].equals("off") ? null : block(a, 0);
+                yield guarded == null ? "off" : "on";
+            }
+            case "churn" -> churn(block(a, 0), Integer.parseInt(a[3]));
+            case "breakwrite" -> breakWrite(block(a, 0));
+            case "far" -> {
+                world().getChunkAt(FAR >> 4, FAR >> 4).addPluginChunkTicket(this);
+                Block b = world().getBlockAt(FAR, 200, FAR);
+                b.setType(Material.CHEST);
+                yield b.getType() + " " + describe(inventory(b));
+            }
+            case "unloadwrite" -> {
+                Inventory inv = inventory(world().getBlockAt(FAR, 200, FAR));
+                ItemStack[] before = inv.getContents();
+                int slot = before[0] == null ? 0 : 1;
+                inv.setItem(slot, new ItemStack(Material.GOLD_INGOT, 7));
+                world().getChunkAt(FAR >> 4, FAR >> 4).removePluginChunkTicket(this);
+                // Whether the server unloads the chunk at once differs (Paper keeps it a while).
+                boolean unloaded = world().unloadChunk(FAR >> 4, FAR >> 4, true);
+                getLogger().info("ct unloadwrite: unloaded " + unloaded);
+                yield "written slot " + slot;
+            }
+            case "reload" -> {
+                Block b = block(a, 0);
+                world().getChunkAt(b).removePluginChunkTicket(this);
+                // Whether the server unloads the chunk at once differs (Paper keeps it a while).
+                boolean unloaded = world().unloadChunk(b.getX() >> 4, b.getZ() >> 4, true);
+                getLogger().info("ct reload: unloaded " + unloaded);
+                world().getChunkAt(b).addPluginChunkTicket(this);
+                yield "done";
+            }
+            case "pdc" -> {
+                TileState state = (TileState) block(a, 0).getState();
+                state.getPersistentDataContainer().set(new NamespacedKey(this, a[3]), PersistentDataType.STRING, a[4]);
+                state.getPersistentDataContainer()
+                        .set(new NamespacedKey(this, a[3] + "_n"), PersistentDataType.INTEGER, a[4].length());
+                yield "update " + state.update();
+            }
+            case "pdcget" -> {
+                if (!(block(a, 0).getState() instanceof TileState state)) {
+                    yield "no block entity";
+                }
+                Map<String, Object> values = new TreeMap<>();
+                var pdc = state.getPersistentDataContainer();
+                for (NamespacedKey k : pdc.getKeys()) {
+                    Object v = pdc.has(k, PersistentDataType.STRING)
+                            ? pdc.get(k, PersistentDataType.STRING)
+                            : pdc.get(k, PersistentDataType.INTEGER);
+                    values.put(k.toString(), v);
+                }
+                yield values.toString();
+            }
+            case "top" -> {
+                int x = Integer.parseInt(a[0]);
+                int z = Integer.parseInt(a[1]);
+                StringBuilder b = new StringBuilder("default " + world().getHighestBlockYAt(x, z));
+                for (HeightMap map : HeightMap.values()) {
+                    b.append(", ").append(map).append(' ').append(world().getHighestBlockYAt(x, z, map));
+                }
+                yield b.toString();
+            }
+            case "merchant" -> {
+                Player p = Bukkit.getPlayerExact(a[0]);
+                merchant = Bukkit.createMerchant();
+                merchant.setRecipes(recipes());
+                p.openMerchant(merchant, true);
+                yield p.getOpenInventory().getTopInventory().getType() + " " + merchant.getRecipeCount();
+            }
+            case "uses" -> describe(merchant.getRecipes());
+            case "villager" -> {
+                Location at = block(a, 0).getLocation().add(0.5, 0, 0.5);
+                villager = (Villager) world().spawnEntity(at, EntityType.VILLAGER);
+                villager.setAI(false);
+                villager.setProfession(Villager.Profession.FARMER);
+                villager.setRecipes(recipes());
+                yield describe(villager.getRecipes());
+            }
+            case "vrecipes" -> describe(villager.getRecipes());
+            case "effects" -> {
+                world().spawnParticle(Particle.FLAME, 0.5, 201, 0.5, 5, 0.2, 0.2, 0.2, 0);
+                world().playSound(
+                                new Location(world(), 0.5, 201, 0.5),
+                                Sound.BLOCK_NOTE_BLOCK_PLING,
+                                SoundCategory.BLOCKS,
+                                1,
+                                1);
+                yield "ok";
+            }
+            case "offline" -> {
+                List<String> names = new ArrayList<>();
+                for (OfflinePlayer p : Bukkit.getOfflinePlayers()) {
+                    names.add(String.valueOf(p.getName()));
+                }
+                names.sort(null);
+                yield names.toString();
+            }
+            case "struct" -> {
+                Location from = block(a, 0).getLocation();
+                Location to = block(a, 3).getLocation().add(1, 1, 1);
+                Structure s = Bukkit.getStructureManager().createStructure();
+                s.fill(from, to, false);
+                Location place =
+                        from.clone().add(Integer.parseInt(a[6]), Integer.parseInt(a[7]), Integer.parseInt(a[8]));
+                s.place(place, true, StructureRotation.NONE, Mirror.NONE, 0, 1, new java.util.Random(1));
+                yield "size " + s.getSize() + ", blocks " + s.getPaletteCount();
+            }
+            default -> "unknown";
+        };
+    }
+
+    private static List<MerchantRecipe> recipes() {
+        MerchantRecipe one = new MerchantRecipe(new ItemStack(Material.DIAMOND, 2), 0, 3, true, 1, 0.05f, 0, 0);
+        one.addIngredient(new ItemStack(Material.EMERALD, 1));
+        MerchantRecipe two = new MerchantRecipe(new ItemStack(Material.GOLD_INGOT, 1), 1, 5, false, 2, 0, 0, 0);
+        two.addIngredient(new ItemStack(Material.EMERALD, 2));
+        two.addIngredient(new ItemStack(Material.STICK, 1));
+        return List.of(one, two);
+    }
+
+    private static String describe(List<MerchantRecipe> recipes) {
+        List<String> out = new ArrayList<>();
+        for (MerchantRecipe r : recipes) {
+            List<String> in = new ArrayList<>();
+            for (ItemStack i : r.getIngredients()) {
+                in.add(i.getType() + " x" + i.getAmount());
+            }
+            out.add(in + " -> " + r.getResult().getType() + " x" + r.getResult().getAmount()
+                    + " uses " + r.getUses() + "/" + r.getMaxUses() + " xp " + r.getVillagerExperience()
+                    + " reward " + r.hasExperienceReward());
+        }
+        return out.toString();
+    }
+
+    private static String describe(Inventory inv) {
+        List<String> out = new ArrayList<>();
+        ItemStack[] contents = inv.getContents();
+        for (int i = 0; i < contents.length; i++) {
+            if (contents[i] != null && !contents[i].isEmpty()) {
+                out.add(i + ":" + contents[i].getType() + " x" + contents[i].getAmount());
+            }
+        }
+        return inv.getType() + " " + inv.getSize() + " " + out;
+    }
+
+    private static int count(ItemStack[] items, Material m) {
+        int n = 0;
+        for (ItemStack i : items) {
+            if (i != null && i.getType() == m) {
+                n += i.getAmount();
+            }
+        }
+        return n;
+    }
+
+    private static String total(Material m, String[] blocks) {
+        int containers = 0;
+        for (int i = 0; i + 2 < blocks.length; i += 3) {
+            Block b = block(blocks, i);
+            // One half of a double chest counts its own slots only.
+            if (b.getState() instanceof org.bukkit.block.Chest c) {
+                containers += count(c.getBlockInventory().getContents(), m);
+            } else if (b.getState() instanceof Container c) {
+                containers += count(c.getInventory().getContents(), m);
+            }
+        }
+        int entities = 0;
+        if (blocks.length >= 3) {
+            Location at = block(blocks, 0).getLocation().add(0.5, 0.5, 0.5);
+            for (Entity e : at.getWorld().getNearbyEntities(at, 4, 4, 4)) {
+                if (e instanceof Item item && item.getItemStack().getType() == m) {
+                    entities += item.getItemStack().getAmount();
+                }
+            }
+        }
+        int players = 0;
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            players += count(p.getInventory().getContents(), m);
+            players += p.getItemOnCursor().getType() == m ? p.getItemOnCursor().getAmount() : 0;
+        }
+        return "containers " + containers + ", items " + entities + ", players " + players + ", sum "
+                + (containers + entities + players);
+    }
+
+    private String churn(Block b, int ticks) {
+        Inventory inv = inventory(b);
+        int[] left = {ticks};
+        BukkitTask[] task = new BukkitTask[1];
+        task[0] = Bukkit.getScheduler()
+                .runTaskTimer(
+                        this,
+                        () -> {
+                            if (left[0]-- <= 0) {
+                                task[0].cancel();
+                                return;
+                            }
+                            ItemStack[] contents = inv.getContents();
+                            int last = contents.length - 1;
+                            for (int i = 0; i < last; i++) {
+                                if (contents[i] != null && !contents[i].isEmpty()) {
+                                    ItemStack from = contents[i];
+                                    ItemStack to = contents[last];
+                                    if (to != null && !to.isEmpty() && !to.isSimilar(from)) {
+                                        return;
+                                    }
+                                    inv.setItem(
+                                            last, from.asQuantity(to == null || to.isEmpty() ? 1 : to.getAmount() + 1));
+                                    inv.setItem(
+                                            i, from.getAmount() == 1 ? null : from.asQuantity(from.getAmount() - 1));
+                                    return;
+                                }
+                            }
+                        },
+                        1,
+                        1);
+        return "started";
+    }
+
+    private static String breakWrite(Block b) {
+        Inventory inv = inventory(b);
+        inv.setItem(0, new ItemStack(Material.DIAMOND, 10));
+        boolean broken = b.breakNaturally();
+        String second;
+        try {
+            inv.setItem(1, new ItemStack(Material.EMERALD, 10));
+            second = "written";
+        } catch (RuntimeException e) {
+            second = "refused";
+        }
+        BlockState now = b.getState();
+        return "broken " + broken + ", second write " + second + ", block " + now.getType();
+    }
+
+    /** A plugin moving the clicked stack out of the guarded container in the click event. */
+    @EventHandler
+    public void onClick(InventoryClickEvent event) {
+        if (guarded == null
+                || event.getClickedInventory() != event.getView().getTopInventory()
+                || event.getSlot() < 0
+                || !(event.getWhoClicked() instanceof Player p)) {
+            return;
+        }
+        Location l = event.getView().getTopInventory().getLocation();
+        if (l == null || l.getWorld() != guarded.getWorld() || l.distanceSquared(guarded.getLocation()) > 2) {
+            return;
+        }
+        Inventory live = inventory(guarded);
+        ItemStack stack = live.getItem(event.getSlot());
+        if (stack == null || stack.isEmpty()) {
+            return;
+        }
+        live.setItem(event.getSlot(), null);
+        p.getInventory().addItem(stack);
+        getLogger()
+                .info("ct guard: moved " + stack.getType() + " x" + stack.getAmount() + " from slot "
+                        + event.getSlot());
+    }
+}

@@ -1035,6 +1035,14 @@ public abstract class VWorld extends VWorldActions implements VWorldMore {
      */
     @Override
     public int getHighestBlockYAt(int x, int z) {
+        if (Ctx.asyncTask()) {
+            // a plugin's async task: one read on the world instead of one per block
+            return Layer.server.scheduler.onWorldAndWait(id, () -> getHighestBlockYAt(x, z));
+        }
+        int height = NativeBatch.height(this, x, z, NativeBatch.MOTION_BLOCKING);
+        if (height != Integer.MIN_VALUE) {
+            return height - 1;
+        }
         for (int y = getMaxHeight() - 1; y >= getMinHeight(); y--) {
             int state = NativeAccess.state(this, x, y, z);
             if (state < 0) {
@@ -1062,6 +1070,10 @@ public abstract class VWorld extends VWorldActions implements VWorldMore {
 
     /** A sound at a place for the players of this world in its range (Vanilla's: 16 blocks, more when louder). */
     private void sound(String key, int source, double x, double y, double z, float volume, float pitch, long seed) {
+        if (NativeBatch.sound(this, VPlayer.soundSpec(Native.scratch(), key, source, x, y, z, volume, pitch, seed))) {
+            // one call: the server picks the players in range
+            return;
+        }
         double range = volume > 1 ? 16.0 * volume : 16.0;
         for (VPlayer p : Layer.server.joinOrder) {
             if (p.worldId() != id) {

@@ -7,14 +7,14 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import static java.lang.foreign.ValueLayout.*;
 
-/** Interface soulshale.entities 1.16: its constants, records and functions. */
+/** Interface soulshale.entities 1.17: its constants, records and functions. */
 @SuppressWarnings({"unused", "checkstyle:all"})
 public final class SoulEntities {
     private SoulEntities() {}
 
     /** The unit's version. */
     public static final int VERSION_MAJOR = 1;
-    public static final int VERSION_MINOR = 16;
+    public static final int VERSION_MINOR = 17;
 
     /** Constants prop. */
     public static final class prop {
@@ -489,7 +489,7 @@ public final class SoulEntities {
     /** The interface's name, major and minor version. */
     public static final String NAME = "soulshale.entities";
     public static final int MAJOR = 1;
-    public static final int MINOR = 16;
+    public static final int MINOR = 17;
 
     private static final class T {
         static final MemorySegment TABLE = Native.table(NAME, MAJOR, 0);
@@ -1087,6 +1087,51 @@ public final class SoulEntities {
         Native.bump();
         try {
             return (int) H_velocity_transition.H.invokeExact(ctx, entity, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_get_many {
+        static final MethodHandle H = Native.link(T.TABLE, 296, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT, SoulCore.Items.LAYOUT), false);
+    }
+    /** entities.get_many [read(entity)] (normal). */
+    public static int get_many(MemorySegment ctx, MemorySegment entity, MemorySegment props, MemorySegment out) {
+        Native.bump();
+        try {
+            return (int) H_get_many.H.invokeExact(ctx, entity, props, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_nbt_bytes {
+        static final MethodHandle H = Native.link(T.TABLE, 304, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+    }
+    /** entities.nbt_bytes [read(entity)] -> Bytes (normal). */
+    public static int nbt_bytes(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
+        Native.bump();
+        try {
+            return (int) H_nbt_bytes.H.invokeExact(ctx, entity, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_merge_nbt_bytes {
+        static final MethodHandle H = Native.link(T.TABLE, 312, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT), false);
+    }
+    /** entities.merge_nbt_bytes [write(entity)] (normal). */
+    public static int merge_nbt_bytes(MemorySegment ctx, MemorySegment entity, MemorySegment nbt) {
+        Native.bump();
+        try {
+            return (int) H_merge_nbt_bytes.H.invokeExact(ctx, entity, nbt);
         } catch (Throwable t) {
             throw Native.rethrow(t);
         } finally {

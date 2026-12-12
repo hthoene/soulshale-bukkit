@@ -72,6 +72,43 @@ public final class NativeAccess {
         return deferred(world, status, write);
     }
 
+    /** {@link #deferred} of a write to a block's container or block entity; the event running now learns of it. */
+    static boolean deferBlock(World world, int x, int y, int z, int status, Runnable write) {
+        boolean queued = deferred(world, status, write);
+        if (queued && Events.depth > 0) {
+            EVENT_WRITES.get().add(new org.bukkit.Location(world, x, y, z));
+        }
+        return queued;
+    }
+
+    /** The blocks whose container or block entity a plugin wrote in the event running on this thread, the writes queued after it. */
+    private static final ThreadLocal<List<org.bukkit.Location>> EVENT_WRITES = ThreadLocal.withInitial(ArrayList::new);
+
+    /** An event that moves items starts: the writes queued by an earlier one concern it no more. */
+    static void eventStarts() {
+        EVENT_WRITES.get().clear();
+    }
+
+    /**
+     * Whether a plugin wrote the container at {@code at} (a double chest's other half counts) in
+     * the running event, queued after it: an event that moves its items (a click, a hopper's
+     * move) must not happen then, else it moves the stacks as they were and the write undoes or
+     * doubles them.
+     */
+    static boolean eventWrote(org.bukkit.Location at) {
+        if (at == null) {
+            return false;
+        }
+        for (org.bukkit.Location w : EVENT_WRITES.get()) {
+            if (w.getWorld() == at.getWorld()
+                    && w.getBlockY() == at.getBlockY()
+                    && Math.abs(w.getBlockX() - at.getBlockX()) + Math.abs(w.getBlockZ() - at.getBlockZ()) <= 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Loads a chunk now, as Bukkit's block and chunk access does (the owner waits); false when it
      * cannot (outside a callback, another owner's world).
@@ -314,7 +351,43 @@ public final class NativeAccess {
     /** Merges SNBT into the block entity at a position ({@code /data merge block}); false without one. */
     public static boolean mergeBlockEntity(World world, int x, int y, int z, String snbt) {
         int status = mergeBlockEntityNow(world, x, y, z, snbt);
-        return status == SoulCore.status.OK || deferred(world, status, () -> mergeBlockEntityNow(world, x, y, z, snbt));
+        return status == SoulCore.status.OK
+                || deferBlock(world, x, y, z, status, () -> mergeBlockEntityNow(world, x, y, z, snbt));
+    }
+
+    /** The block entity at a position as binary NBT (a named root compound), null without one. */
+    public static byte[] blockEntityNbt(World world, int x, int y, int z) {
+        Map<String, Object> data = blockEntityData(world, x, y, z);
+        return data.isEmpty() ? null : BinaryNbt.write(data);
+    }
+
+    /**
+     * SNBT as binary NBT (a named root compound), for adapters whose own SNBT reader refuses
+     * some of the server's text (WorldEdit's: empty compounds and lists); null when unreadable.
+     */
+    public static byte[] snbtToNbt(String snbt) {
+        Map<String, Object> data = Snbt.compound(snbt);
+        try {
+            return data.isEmpty() ? null : BinaryNbt.write(data);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** The block entity at a position as a compound (binary NBT where the server has it), empty without one. */
+    static Map<String, Object> blockEntityData(World world, int x, int y, int z) {
+        Map<String, Object> data = NativeBatch.blockEntity(world, x, y, z);
+        return data != null ? data : Snbt.compound(blockEntity(world, x, y, z));
+    }
+
+    /** {@link #mergeBlockEntity} of a compound, as binary NBT where the server has it. */
+    static boolean mergeBlockEntityData(World world, int x, int y, int z, Map<String, Object> data) {
+        int status = NativeBatch.mergeBlockEntity(world, x, y, z, data);
+        if (status == NativeBatch.MISSING) {
+            return mergeBlockEntity(world, x, y, z, Snbt.write(data));
+        }
+        return status == SoulCore.status.OK
+                || deferBlock(world, x, y, z, status, () -> NativeBatch.mergeBlockEntity(world, x, y, z, data));
     }
 
     private static int mergeBlockEntityNow(World world, int x, int y, int z, String snbt) {

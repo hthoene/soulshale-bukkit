@@ -370,6 +370,10 @@ final class VEntityMobsMore {
 
         @Override
         default List<MerchantRecipe> getRecipes() {
+            List<MerchantRecipe> read = NativeBatch.offers(NativeBatch.Holder.entity(getUniqueId()));
+            if (read != null) {
+                return read;
+            }
             List<MerchantRecipe> out = new ArrayList<>();
             if (nbt(this).get("Offers") instanceof Map<?, ?> offers && offers.get("Recipes") instanceof List<?> list) {
                 for (Object o : list) {
@@ -383,6 +387,11 @@ final class VEntityMobsMore {
 
         @Override
         default void setRecipes(List<MerchantRecipe> recipes) {
+            // A trading player's menu gets the new offers at once, its result slot empties.
+            if (NativeBatch.setOffers(NativeBatch.Holder.entity(getUniqueId()), recipes)
+                    == org.openbukkit.abi.SoulCore.status.OK) {
+                return;
+            }
             List<Object> list = new ArrayList<>();
             for (MerchantRecipe r : recipes) {
                 list.add(offerNbt(r));

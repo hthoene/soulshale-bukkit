@@ -311,6 +311,20 @@ public abstract class VPlayerDisplay extends VPlayerMenus {
     /** Plays a sound (key such as {@code minecraft:entity.experience_orb.pickup}) to this player. */
     void sound(String key, int source, double x, double y, double z, float volume, float pitch, long seed) {
         var s = Native.scratch();
+        SoulPlayers.play_sound(Native.plugin, s.uuid(uuid), soundSpec(s, key, source, x, y, z, volume, pitch, seed));
+    }
+
+    /** A {@code SoundSpec} record. */
+    static MemorySegment soundSpec(
+            Native.Scratch s,
+            String key,
+            int source,
+            double x,
+            double y,
+            double z,
+            float volume,
+            float pitch,
+            long seed) {
         MemorySegment spec = s.alloc(SoulPlayers.SoundSpec.SIZE);
         spec.fill((byte) 0);
         spec.set(JAVA_INT, SoulPlayers.SoundSpec.size, (int) SoulPlayers.SoundSpec.SIZE);
@@ -322,7 +336,7 @@ public abstract class VPlayerDisplay extends VPlayerMenus {
         spec.set(java.lang.foreign.ValueLayout.JAVA_FLOAT, SoulPlayers.SoundSpec.volume, volume);
         spec.set(java.lang.foreign.ValueLayout.JAVA_FLOAT, SoulPlayers.SoundSpec.pitch, pitch);
         spec.set(java.lang.foreign.ValueLayout.JAVA_LONG, SoulPlayers.SoundSpec.seed, seed);
-        SoulPlayers.play_sound(Native.plugin, s.uuid(uuid), spec);
+        return spec;
     }
 
     static String soundKey(org.bukkit.Sound sound) {

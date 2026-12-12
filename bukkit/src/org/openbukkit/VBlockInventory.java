@@ -101,20 +101,57 @@ public abstract class VBlockInventory extends VInventory {
     }
 
     private Map<String, Object> data() {
-        return snapshot != null ? snapshot.nbt() : Snbt.compound(NativeAccess.blockEntity(world, x, y, z));
+        return snapshot != null ? snapshot.nbt() : NativeAccess.blockEntityData(world, x, y, z);
     }
 
     private void write(String key, Object value) {
         if (snapshot != null) {
             snapshot.put(key, value);
         } else {
-            NativeAccess.mergeBlockEntity(world, x, y, z, Snbt.write(Map.of(key, value)));
+            NativeAccess.mergeBlockEntityData(world, x, y, z, Map.of(key, value));
         }
+    }
+
+    /**
+     * The live slots as the server holds them (a lectern's book has no slot there), null for the
+     * snapshot's inventory.
+     */
+    private NativeBatch.Holder holder() {
+        return snapshot == null && !"Book".equals(single) ? NativeBatch.Holder.blockEntity(world, x, y, z) : null;
+    }
+
+    /**
+     * Writes live slots through the server's container path, as a hopper does (comparators see
+     * the change); false when the server has no such call, so that the block entity's data is
+     * merged instead.
+     */
+    private boolean setSlots(int first, ItemStack[] stacks) {
+        NativeBatch.Holder h = holder();
+        if (h == null) {
+            return false;
+        }
+        int status = NativeBatch.setSlots(h, first, stacks);
+        if (status == org.openbukkit.abi.SoulCore.status.WRONG_OWNER) {
+            ItemStack[] copy = new ItemStack[stacks.length];
+            for (int i = 0; i < stacks.length; i++) {
+                copy[i] = stacks[i] == null ? null : stacks[i].clone();
+            }
+            return NativeAccess.deferBlock(world, x, y, z, status, () -> NativeBatch.setSlots(h, first, copy));
+        }
+        return status == org.openbukkit.abi.SoulCore.status.OK;
     }
 
     /** All slots at once (one read of the block entity). */
     private VItemStack[] all() {
         VItemStack[] out = new VItemStack[size];
+        NativeBatch.Holder h = holder();
+        String[] slots = h == null ? null : NativeBatch.slots(h, size);
+        if (slots != null) {
+            for (int i = 0; i < size; i++) {
+                out[i] = slots[i].isEmpty() ? null : VItemStack.fromSnbt(slots[i]);
+            }
+            return out;
+        }
         Map<String, Object> d = data();
         if (single != null) {
             if (d.get(single) instanceof Map<?, ?> m && !m.isEmpty()) {
@@ -136,6 +173,9 @@ public abstract class VBlockInventory extends VInventory {
     }
 
     private void writeAll(VItemStack[] items) {
+        if (setSlots(0, items)) {
+            return;
+        }
         if (single != null) {
             write(single, VTileState.itemNbt(items[0]));
             return;
@@ -165,6 +205,9 @@ public abstract class VBlockInventory extends VInventory {
     void put(int index, VItemStack stack) {
         if (index < 0 || index >= size) {
             throw new ArrayIndexOutOfBoundsException(index);
+        }
+        if (setSlots(index, new ItemStack[] {stack})) {
+            return;
         }
         if (single != null) {
             write(single, VTileState.itemNbt(stack));

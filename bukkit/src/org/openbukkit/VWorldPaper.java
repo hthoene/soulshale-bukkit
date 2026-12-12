@@ -207,6 +207,22 @@ interface VWorldPaper extends World {
     @Override
     default int getHighestBlockYAt(int x, int z, HeightMap heightMap) {
         java.util.Objects.requireNonNull(heightMap, "heightMap");
+        if (Ctx.asyncTask() && this instanceof VWorld w) {
+            // a plugin's async task: one read on the world instead of one per block
+            return Layer.server.scheduler.onWorldAndWait(w.id, () -> getHighestBlockYAt(x, z, heightMap));
+        }
+        int map = switch (heightMap) {
+            case WORLD_SURFACE -> org.openbukkit.abi.SoulBlocks.heightmap.WORLD_SURFACE;
+            case OCEAN_FLOOR -> org.openbukkit.abi.SoulBlocks.heightmap.OCEAN_FLOOR;
+            case MOTION_BLOCKING -> org.openbukkit.abi.SoulBlocks.heightmap.MOTION_BLOCKING;
+            case MOTION_BLOCKING_NO_LEAVES -> org.openbukkit.abi.SoulBlocks.heightmap.MOTION_BLOCKING_NO_LEAVES;
+            // the worldgen maps are no live ones: found by their rule below
+            default -> -1;
+        };
+        int height = map < 0 ? Integer.MIN_VALUE : NativeBatch.height(this, x, z, map);
+        if (height != Integer.MIN_VALUE) {
+            return height - 1;
+        }
         for (int y = getMaxHeight() - 1; y >= getMinHeight(); y--) {
             int state = NativeAccess.state(this, x, y, z);
             if (state < 0) {

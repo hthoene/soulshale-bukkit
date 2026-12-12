@@ -940,9 +940,19 @@ public abstract class VServer extends VServerWorlds {
 
     @Override
     public OfflinePlayer[] getOfflinePlayers() {
+        // Everyone who played here (their saved data), as Paper lists them; else who joined since the start.
+        Map<UUID, String> known = NativeBatch.known();
+        Map<UUID, OfflinePlayer> out = new java.util.LinkedHashMap<>();
         synchronized (offline) {
-            return offline.values().toArray(OfflinePlayer[]::new);
+            if (known != null) {
+                known.forEach((id, name) -> {
+                    VOfflinePlayer o = offline.get(id);
+                    out.put(id, o != null ? o : VOfflinePlayer.create(id, name));
+                });
+            }
+            offline.forEach(out::putIfAbsent);
         }
+        return out.values().toArray(OfflinePlayer[]::new);
     }
 
     @Override

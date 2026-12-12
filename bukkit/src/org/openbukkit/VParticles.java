@@ -133,6 +133,22 @@ final class VParticles {
             double speed,
             boolean force) {
         var s = Native.scratch();
+        MemorySegment spec = spec(s, particle, x, y, z, count, dx, dy, dz, speed, force);
+        SoulPlayers.spawn_particle(Native.plugin, s.uuid(player), spec);
+    }
+
+    private static MemorySegment spec(
+            Native.Scratch s,
+            String particle,
+            double x,
+            double y,
+            double z,
+            int count,
+            double dx,
+            double dy,
+            double dz,
+            double speed,
+            boolean force) {
         MemorySegment spec = s.alloc(SoulPlayers.ParticleSpec.SIZE);
         spec.set(JAVA_INT, SoulPlayers.ParticleSpec.size, (int) SoulPlayers.ParticleSpec.SIZE);
         spec.asSlice(SoulPlayers.ParticleSpec.particle, SoulCore.Str.SIZE).copyFrom(s.str(particle));
@@ -145,7 +161,7 @@ final class VParticles {
         spec.set(JAVA_FLOAT, SoulPlayers.ParticleSpec.speed, (float) speed);
         spec.set(JAVA_INT, SoulPlayers.ParticleSpec.count, count);
         spec.set(JAVA_INT, SoulPlayers.ParticleSpec.force, force ? 1 : 0);
-        SoulPlayers.spawn_particle(Native.plugin, s.uuid(player), spec);
+        return spec;
     }
 
     /** Bukkit's particle call: only the default spread can be sent (Vanilla's particle packet has no other). */
@@ -176,6 +192,13 @@ final class VParticles {
             Object data,
             boolean force) {
         String text = text(particle, data);
+        if (receivers == null
+                && source == null
+                && NativeBatch.particles(
+                        world, spec(Native.scratch(), text, x, y, z, count, dx, dy, dz, speed, force))) {
+            // one call: the server picks the players in range
+            return;
+        }
         double range = force ? FORCED_RANGE : RANGE;
         Iterable<? extends Player> to = receivers != null ? receivers : world.getPlayers();
         for (Player p : to) {

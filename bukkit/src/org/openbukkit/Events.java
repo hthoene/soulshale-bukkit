@@ -356,6 +356,10 @@ final class Events {
             Native.log(SoulCore.log_level.ERROR, "Event dispatch failed: " + Native.trace(t));
         } finally {
             depth--;
+            if (depth == 0) {
+                // the queued writes of this event were checked within its stages
+                NativeAccess.eventStarts();
+            }
             Ctx.set(previous);
             Native.epoch++;
         }

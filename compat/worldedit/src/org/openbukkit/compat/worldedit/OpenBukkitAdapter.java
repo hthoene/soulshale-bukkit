@@ -255,19 +255,25 @@ public final class OpenBukkitAdapter implements BukkitImplAdapter {
         if (!hasBlockEntity(state.getBlockType())) {
             return state.toBaseBlock();
         }
-        String snbt = NativeAccess.blockEntity(
+        byte[] nbt = NativeAccess.blockEntityNbt(
                 location.getWorld(), location.getBlockX(), location.getBlockY(), location.getBlockZ());
-        if (snbt == null) {
-            return state.toBaseBlock();
-        }
-        LinCompoundTag tag = tag(snbt);
+        LinCompoundTag tag = nbt == null ? null : tag(nbt);
         return tag == null ? state.toBaseBlock() : state.toBaseBlock(LazyReference.computed(tag));
     }
 
+    /** The server's SNBT as a tag (read as binary NBT: WorldEdit's SNBT reader refuses empty compounds and lists). */
     static LinCompoundTag tag(String snbt) {
+        byte[] nbt = NativeAccess.snbtToNbt(snbt);
+        return nbt == null ? null : tag(nbt);
+    }
+
+    static LinCompoundTag tag(byte[] nbt) {
         try {
-            return LinStringIO.readFromStringUsing(snbt, LinCompoundTag::readFrom);
-        } catch (RuntimeException e) {
+            return org.enginehub.linbus.stream.LinBinaryIO.readUsing(
+                            new java.io.DataInputStream(new java.io.ByteArrayInputStream(nbt)),
+                            org.enginehub.linbus.tree.LinRootEntry::readFrom)
+                    .value();
+        } catch (java.io.IOException | RuntimeException e) {
             return null;
         }
     }

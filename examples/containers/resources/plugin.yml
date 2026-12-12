@@ -1,0 +1,8 @@
+name: OpenBukkitContainers
+version: 1.0.0
+main: org.openbukkit.examples.containers.ContainersPlugin
+api-version: '26.3'
+description: Test helper of scripts/scenario-test.sh. Reads and writes block containers, merchant offers, block entity data and height maps the way plugins do, and prints what it sees (console command ct).
+commands:
+  ct:
+    description: "ct <action> ...: container, merchant, block data and world calls of the scenario Containers (see ContainersPlugin)."

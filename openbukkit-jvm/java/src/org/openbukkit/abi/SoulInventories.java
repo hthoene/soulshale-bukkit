@@ -7,14 +7,73 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import static java.lang.foreign.ValueLayout.*;
 
-/** Interface soulshale.inventories 1.5: its constants, records and functions. */
+/** Interface soulshale.inventories 1.6: its constants, records and functions. */
 @SuppressWarnings({"unused", "checkstyle:all"})
 public final class SoulInventories {
     private SoulInventories() {}
 
     /** The unit's version. */
     public static final int VERSION_MAJOR = 1;
-    public static final int VERSION_MINOR = 5;
+    public static final int VERSION_MINOR = 6;
+
+    /** Constants holder. */
+    public static final class holder {
+        private holder() {}
+        public static final int ENTITY = 1;
+        public static final int BLOCK = 2;
+        public static final int BLOCK_ENTITY = 3;
+        public static final int CONTAINER = 4;
+        public static final int MENU = 5;
+    }
+
+    /** Record Holder: layout, size and field offsets. */
+    public static final class Holder {
+        private Holder() {}
+        public static final long SIZE = 56;
+        public static final long size = 0;
+        public static final long kind = 4;
+        public static final long entity = 8;
+        public static final long pos = 24;
+        public static final long world = 36;
+        public static final long container = 48;
+        public static final StructLayout LAYOUT = MemoryLayout.structLayout(
+            JAVA_INT.withName("size"),
+            JAVA_INT.withName("kind"),
+            SoulCore.Uuid.LAYOUT.withName("entity"),
+            SoulCore.BlockPos.LAYOUT.withName("pos"),
+            SoulCore.WorldHandle.LAYOUT.withName("world"),
+            MemoryLayout.paddingLayout(4),
+            JAVA_LONG.withName("container")).withName("Holder");
+    }
+
+    /** Record MerchantOffer: layout, size and field offsets. */
+    public static final class MerchantOffer {
+        private MerchantOffer() {}
+        public static final long SIZE = 56;
+        public static final long size = 0;
+        public static final long uses = 4;
+        public static final long buy = 8;
+        public static final long buy_b = 16;
+        public static final long sell = 24;
+        public static final long max_uses = 32;
+        public static final long xp = 36;
+        public static final long price_multiplier = 40;
+        public static final long demand = 44;
+        public static final long special_price = 48;
+        public static final long reward_exp = 52;
+        public static final StructLayout LAYOUT = MemoryLayout.structLayout(
+            JAVA_INT.withName("size"),
+            JAVA_INT.withName("uses"),
+            JAVA_LONG.withName("buy"),
+            JAVA_LONG.withName("buy_b"),
+            JAVA_LONG.withName("sell"),
+            JAVA_INT.withName("max_uses"),
+            JAVA_INT.withName("xp"),
+            JAVA_FLOAT.withName("price_multiplier"),
+            JAVA_INT.withName("demand"),
+            JAVA_INT.withName("special_price"),
+            JAVA_INT.withName("reward_exp")).withName("MerchantOffer");
+    }
 
     /** Record SlotItem: layout, size and field offsets. */
     public static final class SlotItem {
@@ -85,7 +144,7 @@ public final class SoulInventories {
     /** The interface's name, major and minor version. */
     public static final String NAME = "soulshale.inventories";
     public static final int MAJOR = 1;
-    public static final int MINOR = 5;
+    public static final int MINOR = 6;
 
     private static final class T {
         static final MemorySegment TABLE = Native.table(NAME, MAJOR, 0);
@@ -500,6 +559,81 @@ public final class SoulInventories {
         Native.bump();
         try {
             return (int) H_take_into.H.invokeExact(ctx, holder, slot, container, container_slot, count, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_holder_size {
+        static final MethodHandle H = Native.link(T.TABLE, 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS), false);
+    }
+    /** inventories.holder_size [read(holder)] -> u32 (normal). */
+    public static int holder_size(MemorySegment ctx, MemorySegment holder, MemorySegment out) {
+        Native.bump();
+        try {
+            return (int) H_holder_size.H.invokeExact(ctx, holder, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_slots {
+        static final MethodHandle H = Native.link(T.TABLE, 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, SoulCore.Items.LAYOUT), false);
+    }
+    /** inventories.slots [read(holder)] (normal). */
+    public static int slots(MemorySegment ctx, MemorySegment holder, int first, MemorySegment out) {
+        Native.bump();
+        try {
+            return (int) H_slots.H.invokeExact(ctx, holder, first, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_set_slots {
+        static final MethodHandle H = Native.link(T.TABLE, 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, SoulCore.Items.LAYOUT), false);
+    }
+    /** inventories.set_slots [write(holder)] (normal). */
+    public static int set_slots(MemorySegment ctx, MemorySegment holder, int first, MemorySegment stacks) {
+        Native.bump();
+        try {
+            return (int) H_set_slots.H.invokeExact(ctx, holder, first, stacks);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_offers {
+        static final MethodHandle H = Native.link(T.TABLE, 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS), false);
+    }
+    /** inventories.offers [read(holder)] -> Each<MerchantOffer> (normal). */
+    public static int offers(MemorySegment ctx, MemorySegment holder, MemorySegment out) {
+        Native.bump();
+        try {
+            return (int) H_offers.H.invokeExact(ctx, holder, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_set_offers {
+        static final MethodHandle H = Native.link(T.TABLE, 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, SoulCore.Items.LAYOUT), false);
+    }
+    /** inventories.set_offers [write(holder)] (normal). */
+    public static int set_offers(MemorySegment ctx, MemorySegment holder, MemorySegment offers) {
+        Native.bump();
+        try {
+            return (int) H_set_offers.H.invokeExact(ctx, holder, offers);
         } catch (Throwable t) {
             throw Native.rethrow(t);
         } finally {

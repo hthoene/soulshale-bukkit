@@ -131,7 +131,7 @@ final class VTileKinds {
 
     /** The state of a block with a block entity: the kind of its block entity type, with its data as the snapshot. */
     static VTileState create(VWorld world, int x, int y, int z, int state) {
-        return of(world, x, y, z, state, Snbt.compound(NativeAccess.blockEntity(world, x, y, z)));
+        return of(world, x, y, z, state, NativeAccess.blockEntityData(world, x, y, z));
     }
 
     /** The state of a block whose block entity data is {@code nbt} (with its {@code id}). */

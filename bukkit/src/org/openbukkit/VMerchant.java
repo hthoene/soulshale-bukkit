@@ -36,7 +36,9 @@ final class VMerchant implements Merchant {
         VMerchant m = merchant != null ? (VMerchant) merchant : new VMerchant(title);
         VMenuInventory inv = VMenuInventory.create(player, "minecraft:merchant");
         inv.merchant = m;
-        Component t = title != null ? title : m.title != null ? m.title : Component.translatable("merchant.trades");
+        // Without a title, a plugin's merchant is named as a villager (as on Paper).
+        Component t =
+                title != null ? title : m.title != null ? m.title : Component.translatable("entity.minecraft.villager");
         InventoryView view = VInventoryView.create(player, inv, t);
         if (view instanceof VMenuViews.Merchants v) {
             v.merchant = m;
@@ -63,6 +65,13 @@ final class VMerchant implements Merchant {
     synchronized void refresh() {
         VPlayer p = trader;
         if (p == null || !(p.openView != null && p.openView.top instanceof VMenuInventory m && m.merchant == this)) {
+            return;
+        }
+        int[] counted = NativeBatch.offerUses(NativeBatch.Holder.menu(p.getUniqueId()));
+        if (counted != null) {
+            for (int i = 0; i < Math.min(counted.length, recipes.size()); i++) {
+                recipes.get(i).setUses(counted[i]);
+            }
             return;
         }
         String text = Native.readString(buf ->

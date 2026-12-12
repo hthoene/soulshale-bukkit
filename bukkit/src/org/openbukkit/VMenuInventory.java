@@ -18,6 +18,8 @@ public abstract class VMenuInventory extends VInventory {
     Location bound;
     /** The plugin merchant a merchant menu trades with, null for none. */
     VMerchant merchant;
+    /** The block the server opened this menu for (a chest, a furnace, a crafting table, ...), null for none. */
+    Location opener;
 
     private final InventoryType type;
     private final int size;
@@ -182,8 +184,28 @@ public abstract class VMenuInventory extends VInventory {
         return type;
     }
 
+    /**
+     * As on Paper: the container block's state (a double chest's {@code DoubleChest}) for a
+     * container's menu, the player for its own inventory, else none.
+     */
     @Override
     public InventoryHolder getHolder() {
-        return type == InventoryType.CRAFTING ? player : null;
+        if (type == InventoryType.CRAFTING) {
+            return player;
+        }
+        return opener != null && opener.getBlock().getState() instanceof org.bukkit.block.Container c
+                ? c.getInventory().getHolder()
+                : null;
+    }
+
+    /** The block the menu belongs to (a double chest's middle, as its inventory's), null for none. */
+    @Override
+    public Location getLocation() {
+        if (opener == null) {
+            return super.getLocation();
+        }
+        return opener.getBlock().getState() instanceof org.bukkit.block.Container c
+                ? c.getInventory().getLocation()
+                : opener.clone();
     }
 }

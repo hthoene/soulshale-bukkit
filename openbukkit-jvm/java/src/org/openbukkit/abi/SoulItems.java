@@ -7,19 +7,19 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import static java.lang.foreign.ValueLayout.*;
 
-/** Interface soulshale.items 1.1: its constants, records and functions. */
+/** Interface soulshale.items 1.2: its constants, records and functions. */
 @SuppressWarnings({"unused", "checkstyle:all"})
 public final class SoulItems {
     private SoulItems() {}
 
     /** The unit's version. */
     public static final int VERSION_MAJOR = 1;
-    public static final int VERSION_MINOR = 1;
+    public static final int VERSION_MINOR = 2;
 
     /** The interface's name, major and minor version. */
     public static final String NAME = "soulshale.items";
     public static final int MAJOR = 1;
-    public static final int MINOR = 1;
+    public static final int MINOR = 2;
 
     private static final class T {
         static final MemorySegment TABLE = Native.table(NAME, MAJOR, 0);
@@ -329,6 +329,51 @@ public final class SoulItems {
         Native.bump();
         try {
             return (int) H_fuel_ticks.H.invokeExact(plugin, stack, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_components {
+        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+    }
+    /** items.components [global] -> Bytes (normal). */
+    public static int components(int plugin, long stack, MemorySegment out) {
+        Native.bump();
+        try {
+            return (int) H_components.H.invokeExact(plugin, stack, out);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_set_components {
+        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT), false);
+    }
+    /** items.set_components [global] (normal). */
+    public static int set_components(int plugin, long stack, MemorySegment nbt) {
+        Native.bump();
+        try {
+            return (int) H_set_components.H.invokeExact(plugin, stack, nbt);
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        } finally {
+            Native.bump();
+        }
+    }
+
+    private static final class H_reset_component {
+        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
+    }
+    /** items.reset_component [global] (normal). */
+    public static int reset_component(int plugin, long stack, MemorySegment name) {
+        Native.bump();
+        try {
+            return (int) H_reset_component.H.invokeExact(plugin, stack, name);
         } catch (Throwable t) {
             throw Native.rethrow(t);
         } finally {
