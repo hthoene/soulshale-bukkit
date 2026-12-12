@@ -16,6 +16,9 @@ but does something wrong).
 "unsupported": {"why", "log"}: the plugin refuses this Minecraft version on every server (its own
 version check). While both servers leave it disabled and both logs match "log", nothing can be
 compared: status unsupported.
+"deviations": {<label>: {"why", "expect": [<regex>, ...]}}: results where Soulshale deliberately
+differs from Paper (Paper's behaviour is a bug there): the label is not compared with Paper, its
+Soulshale result (as JSON) must match every regex instead.
 The suite re-tests every scenario with a reference_gap or unsupported against the newest Paper
 build and plugin versions when they are newer than the pins (scenario_test.py --suite; only the
 hangar and modrinth pins are looked up, url and build pins are renewed by hand); it fails once the
@@ -181,7 +184,7 @@ SCENARIOS = [
     ]},
     # The default header animates (a typed greeting, time and date in turn): those parts are masked.
     {"name": "TAB", "plugins": ["TAB"], "mask": NUMBERS + [r">>.*<<", r"\|\| .*"], "steps": [
-        "con tab reload", "wait 5", "chat tab", "probe list player pt00000",
+        "con tab reload", "wait 5", "chat tab", "view tab", "probe list player pt00000",
     ]},
     {"name": "GriefPrevention", "plugins": ["GriefPrevention"], "steps": [
         "con fill 15 199 -6 27 199 6 stone", "con acb pt00000 2000",
@@ -410,6 +413,55 @@ SCENARIOS = [
         "a /sort on", "wait 1", "chat toggle", "a !use -2 200 2 2", "wait 2", "a !close", "wait 1",
         "run sorted ct get -2 200 2",
     ]},
+    # The per-player views plugins show through the Bukkit API (a boss bar, a plugin scoreboard
+    # with teams, an own world border, one-shot effects) as bot b's client keeps them: after
+    # changes, a respawn, a world change and back, hidden again, and after b quits. "view _prelude"
+    # forgets what the join brought; the dropped lines are Vanilla's own (bat sounds, block
+    # breaking, health and permission updates of the join, respawn and world change).
+    {"name": "Client views", "plugins": ["local:clientviews"],
+     "drop": [r"view: got level_event (1025|2001) ", r"view: got health 20\.0 food=20 ",
+              r"view: got (entity_event (self|other) (3|15|19|22|23|24|28)|experience 0\.00 level=0 total=0)$",
+              r"view: got effect( removed)? self 22"],
+     "deviations": {
+         **{label: {"why": "Paper shows the world's border again after a respawn or a world change while"
+                           " getWorldBorder still answers the player's own border; Soulshale keeps showing it",
+                    "expect": [r'"pt00001": \[[^]]*view: border center=-20\.0,5\.0 size=80\.0 warning=3 blocks 400',
+                               r"view: bar 'Scenario Bar 2' p=0\.25", r"view: objective side 'Side 2'",
+                               r"view: team red display='red' prefix='\[R\] ' suffix=' !'", r"^(?!.*violation)"]}
+            for label in ("view:respawn", "view:nether", "view:back")},
+         "console:players_quit": {"why": "Paper's BossBar.getPlayers still lists a player that quit; Soulshale"
+                                          " drops it with the quit",
+                                   "expect": [r"bar players: \[\], b online: false"]},
+         "view:swing": {"why": "Paper 26.4 sends no animate packet for swingMainHand of a player;"
+                               " Soulshale sends Vanilla's swing to the trackers and the player itself",
+                        "expect": [r'"pt00000": \[[^]]*view: got animate self action=0',
+                                   r'"pt00001": \[[^]]*view: got animate other action=0', r"^(?!.*violation)"]},
+     },
+     "steps": [
+        "view _prelude",
+        "con cv bar", "con cv board", "con cv border", "wait 1", "view setup",
+        "con cv bar2", "con cv board2", "con cv border2", "wait 1", "view changed",
+        "con cv shots", "wait 2", "view shots",
+        "con cv swing", "wait 1", "view swing",
+        "con kill pt00001", "wait 4", "view respawn",
+        "con execute in minecraft:the_nether run tp pt00001 0.5 120 0.5", "wait 4", "view nether",
+        "con execute in minecraft:overworld run tp pt00001 3.5 200 0.5", "wait 4", "view back",
+        "run players cv players",
+        "con cv bordernull", "con cv boardmain", "con cv barhide", "wait 1", "view hidden",
+        "con cv bar", "con cv board", "con cv border", "wait 1", "con kick pt00001", "wait 3", "view quit",
+        "run players_quit cv players",
+    ]},
+    # Plugins of their own kind that show per-player views on 26.x: a sidebar, tab list teams and
+    # boss bar announcements, as the bots' clients keep them.
+    {"name": "DonutScoreboard", "plugins": ["DonutScoreboard"], "mask": NUMBERS,
+     "drop": [r"view: got "], "steps": ["view _prelude", "wait 6", "view board", "con kill pt00001", "wait 4", "view respawn"]},
+    {"name": "LuckTAB", "plugins": ["LuckTAB"], "mask": NUMBERS + [r"Discord: dc\.gg/paperstream|Vote for rewards: /vote"],
+     "drop": [r"view: got "], "steps": ["view _prelude", "wait 6", "view tab", "chat tab"]},
+    {"name": "AnnounceBossBarZ", "plugins": ["AnnounceBossBarZ"], "mask": NUMBERS, "files": {
+        "plugins/AnnounceBossBarZ/config.yml":
+            "announcements:\n  interval: 2\n  display-time: 600\n  random-order: false\n  progress: 0.5\n"
+            "  colors:\n    - \"GREEN\"\n  styles:\n    - \"SEGMENTED_10\"\n  messages:\n    - \"&aScenario announcement\"\n"},
+     "drop": [r"view: got "], "steps": ["view _prelude", "wait 8", "view bars"]},
     # The fixed set (SUITE) beyond the scenarios above: plot worlds, skins, packets, NPCs and
     # block logs.
     {"name": "PlotSquared", "plugins": ["PlotSquared", "WorldEdit", "Multiverse-Core"], "mask": NUMBERS,
@@ -477,5 +529,5 @@ SUITE = [
     "Baseline (no plugins)", "Player.loadData", "WorldEdit", "PlotSquared", "Multiverse-Core", "LuckPerms",
     "EssentialsX", "EssentialsX Chat", "SkinsRestorer", "ProtocolLib", "Citizens", "CoreProtect", "WorldGuard",
     "DecentHolograms", "CommandPanels", "PlaceholderAPI", "floodgate", "StructuresLocateEvent",
-    "World creation reentrancy",
+    "World creation reentrancy", "Client views",
 ]

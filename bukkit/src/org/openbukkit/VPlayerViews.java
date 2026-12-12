@@ -174,6 +174,10 @@ public interface VPlayerViews extends Player {
 
     /** {@code player_info_update} with only {@code UPDATE_LISTED} (action 3 of 8: one bit set byte). */
     private void sendListed(UUID other, boolean listed) {
+        if (ClientApi.on()) {
+            ClientApi.tabListed(getUniqueId(), other, listed);
+            return;
+        }
         ClientPackets.send(
                 getUniqueId(),
                 ClientPackets.of(

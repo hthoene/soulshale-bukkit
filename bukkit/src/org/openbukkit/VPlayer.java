@@ -679,6 +679,12 @@ public abstract class VPlayer extends VPlayerDisplay
         if (next == scoreboard) {
             return;
         }
+        if (ClientApi.on()) {
+            // The host takes the old board from the player and keeps the new one.
+            ClientApi.boardShow(getUniqueId(), next == null ? 0 : next.handle);
+            scoreboard = next;
+            return;
+        }
         if (scoreboard != null) {
             scoreboard.hide(getUniqueId(), true);
         }
@@ -691,7 +697,9 @@ public abstract class VPlayer extends VPlayerDisplay
     /** The player left: its plugin scoreboard no longer sends to it. */
     synchronized void leaveScoreboard() {
         if (scoreboard != null) {
-            scoreboard.hide(getUniqueId(), false);
+            if (!ClientApi.on()) {
+                scoreboard.hide(getUniqueId(), false);
+            }
             scoreboard = null;
         }
     }
@@ -782,12 +790,12 @@ public abstract class VPlayer extends VPlayerDisplay
     /** A level event (Vanilla's sounds and particles of blocks and mobs) for this player only. */
     @Override
     public void playEffect(org.bukkit.Location location, org.bukkit.Effect effect, int data) {
-        ClientPackets.send(uuid, VParticles.levelEvent(effect, location, VParticles.effectData(effect, data)));
+        VParticles.send(location, effect, VParticles.effectData(effect, data), java.util.List.of(uuid));
     }
 
     @Override
     public <T> void playEffect(org.bukkit.Location location, org.bukkit.Effect effect, T data) {
-        ClientPackets.send(uuid, VParticles.levelEvent(effect, location, VParticles.effectData(effect, data)));
+        VParticles.send(location, effect, VParticles.effectData(effect, data), java.util.List.of(uuid));
     }
 
     /** Particles for this player only. */

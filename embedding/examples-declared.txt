@@ -29,3 +29,4 @@ soulshale.loot.*
 soulshale.raids.*
 soulshale.maps.*
 soulshale.worldgen.*
+soulshale.client.*

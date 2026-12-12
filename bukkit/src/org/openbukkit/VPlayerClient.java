@@ -18,7 +18,8 @@ import org.openbukkit.jvm.Native;
 /**
  * What a player's client shows without the server's world changing: titles, the tab list's
  * header and footer, fake blocks and block damage, experience and health bars, screens, looking
- * at, chat completions, server links. Each is Vanilla's clientbound packet for this player only.
+ * at, chat completions, server links. Each goes to this player only: through {@code
+ * soulshale.client} where the server has it, else as Vanilla's clientbound packet.
  */
 public interface VPlayerClient extends Player, VPlayerProgress {
     /** The tab list header and footer of each player as Adventure last set them. */
@@ -79,6 +80,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
 
     @Override
     default void clearTitle() {
+        if (ClientApi.on()) {
+            ClientApi.clearTitle(getUniqueId(), false);
+            return;
+        }
         packet("minecraft:clear_titles", buf().bool(false));
     }
 
@@ -89,6 +94,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
 
     @Override
     default void resetTitle() {
+        if (ClientApi.on()) {
+            ClientApi.clearTitle(getUniqueId(), true);
+            return;
+        }
         packet("minecraft:clear_titles", buf().bool(true));
     }
 
@@ -215,6 +224,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
             throw new IllegalArgumentException("progress must be between 0 and 1, was " + progress);
         }
         int stage = progress == 0 ? -1 : Math.min(9, (int) (progress * 9));
+        if (ClientApi.on() && at.getWorld() instanceof VWorld) {
+            ClientApi.blockDamage(getUniqueId(), at, sourceId, stage);
+            return;
+        }
         packet(
                 "minecraft:block_destruction",
                 buf().varInt(sourceId)
@@ -234,6 +247,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
         if (progress < 0 || progress > 1 || level < 0) {
             throw new IllegalArgumentException("progress must be between 0 and 1 and level non-negative");
         }
+        if (ClientApi.on()) {
+            ClientApi.showExperience(getUniqueId(), progress, level, getTotalExperience());
+            return;
+        }
         packet("minecraft:set_experience", buf().f32(progress).varInt(level).varInt(getTotalExperience()));
     }
 
@@ -244,6 +261,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
 
     @Override
     default void sendHealthUpdate(double health, int food, float saturation) {
+        if (ClientApi.on()) {
+            ClientApi.showHealth(getUniqueId(), (float) health, food, saturation);
+            return;
+        }
         packet("minecraft:set_health", buf().f32((float) health).varInt(food).f32(saturation));
     }
 
@@ -252,28 +273,38 @@ public interface VPlayerClient extends Player, VPlayerProgress {
         sendHealthUpdate(getHealth(), getFoodLevel(), getSaturation());
     }
 
-    private void gameEvent(int event, float value) {
+    /** A screen of {@code soulshale.client}, else Vanilla's game event of it. */
+    private void screen(int screen, int event, float value) {
+        if (ClientApi.on()) {
+            ClientApi.showScreen(getUniqueId(), screen);
+            return;
+        }
         packet("minecraft:game_event", buf().u8(event).f32(value));
     }
 
     @Override
     default void showWinScreen() {
-        gameEvent(4, 1);
+        screen(org.openbukkit.abi.SoulClient.screen.CREDITS, 4, 1);
     }
 
     @Override
     default void showDemoScreen() {
-        gameEvent(5, 0);
+        screen(org.openbukkit.abi.SoulClient.screen.DEMO, 5, 0);
     }
 
     @Override
     default void showElderGuardian(boolean silent) {
-        gameEvent(10, silent ? 0 : 1);
+        screen(
+                silent
+                        ? org.openbukkit.abi.SoulClient.screen.ELDER_GUARDIAN_SILENT
+                        : org.openbukkit.abi.SoulClient.screen.ELDER_GUARDIAN,
+                10,
+                silent ? 0 : 1);
     }
 
     @Override
     default void sendHurtAnimation(float yaw) {
-        packet("minecraft:hurt_animation", buf().varInt(getEntityId()).f32(yaw + 90));
+        ClientApi.animate(getEntityId(), ClientApi.Animation.hurt(yaw + 90), java.util.List.of(getUniqueId()));
     }
 
     @Override
@@ -281,7 +312,8 @@ public interface VPlayerClient extends Player, VPlayerProgress {
         if (!effect.isApplicableTo(target)) {
             throw new IllegalArgumentException(effect + " does not apply to " + target.getType());
         }
-        packet("minecraft:entity_event", buf().i32(target.getEntityId()).u8(effect.getData() & 0xFF));
+        ClientApi.animate(
+                target.getEntityId(), ClientApi.Animation.event(effect.getData()), java.util.List.of(getUniqueId()));
     }
 
     /** The permission level the client knows (0 to 4): what its command screen offers. */
@@ -289,6 +321,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
     default void sendOpLevel(byte level) {
         if (level < 0 || level > 4) {
             throw new IllegalArgumentException("level must be between 0 and 4, was " + level);
+        }
+        if (ClientApi.on()) {
+            ClientApi.showOpLevel(getUniqueId(), level);
+            return;
         }
         packet("minecraft:entity_event", buf().i32(getEntityId()).u8(24 + level));
     }
@@ -300,15 +336,26 @@ public interface VPlayerClient extends Player, VPlayerProgress {
                         && entity instanceof org.bukkit.entity.LivingEntity l
                 ? l.getEyeLocation()
                 : entity.getLocation();
-        packet(
-                "minecraft:player_look_at",
-                buf().varInt(anchor.ordinal())
-                        .f64(at.getX())
-                        .f64(at.getY())
-                        .f64(at.getZ())
-                        .bool(true)
-                        .varInt(entity.getEntityId())
-                        .varInt(entityAnchor.ordinal()));
+        if (ClientApi.on()) {
+            ClientApi.lookAt(
+                    getUniqueId(),
+                    anchor.ordinal(),
+                    at.getX(),
+                    at.getY(),
+                    at.getZ(),
+                    entity.getEntityId(),
+                    entityAnchor.ordinal());
+        } else {
+            packet(
+                    "minecraft:player_look_at",
+                    buf().varInt(anchor.ordinal())
+                            .f64(at.getX())
+                            .f64(at.getY())
+                            .f64(at.getZ())
+                            .bool(true)
+                            .varInt(entity.getEntityId())
+                            .varInt(entityAnchor.ordinal()));
+        }
         if (this instanceof VPlayer p) {
             VEntityMore.turn(p, at.getX(), at.getY(), at.getZ(), anchor);
         }
@@ -317,6 +364,10 @@ public interface VPlayerClient extends Player, VPlayerProgress {
     // ----- Chat completions and links
 
     private void completions(int action, Collection<String> entries) {
+        if (ClientApi.on()) {
+            ClientApi.chatCompletions(getUniqueId(), action, entries);
+            return;
+        }
         packet("minecraft:custom_chat_completions", buf().varInt(action).strings(entries));
     }
 
@@ -349,6 +400,19 @@ public interface VPlayerClient extends Player, VPlayerProgress {
 
     @Override
     default void sendLinks(org.bukkit.ServerLinks links) {
+        if (ClientApi.on()) {
+            java.util.List<ClientApi.Link> all = new java.util.ArrayList<>();
+            for (org.bukkit.ServerLinks.ServerLink link : links.getLinks()) {
+                all.add(new ClientApi.Link(
+                        link.getType() != null
+                                ? link.getType().ordinal()
+                                : org.openbukkit.abi.SoulClient.server_link.CUSTOM,
+                        link.displayName(),
+                        link.getUrl().toString()));
+            }
+            ClientApi.serverLinks(getUniqueId(), all);
+            return;
+        }
         ClientPackets.Buf b = buf().varInt(links.getLinks().size());
         for (org.bukkit.ServerLinks.ServerLink link : links.getLinks()) {
             if (link.getType() != null) {

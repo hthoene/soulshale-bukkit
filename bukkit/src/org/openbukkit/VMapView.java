@@ -307,10 +307,7 @@ public abstract class VMapView extends org.bukkit.craftbukkit.map.CraftMapView {
             }
             byte[] image = draw(player);
             byte[] last = sent.put(uuid, image);
-            ClientPackets.Packet packet = patch(last, image, scale, locked);
-            if (packet != null) {
-                ClientPackets.send(uuid, packet);
-            }
+            sendPatch(uuid, last, image, scale, locked);
         }
     }
 
@@ -326,10 +323,7 @@ public abstract class VMapView extends org.bukkit.craftbukkit.map.CraftMapView {
         worldColors = null;
         byte[] image = draw(player);
         sent.put(player.getUniqueId(), image);
-        ClientPackets.Packet packet = patch(null, image, scale, locked);
-        if (packet != null) {
-            ClientPackets.send(player.getUniqueId(), packet);
-        }
+        sendPatch(player.getUniqueId(), null, image, scale, locked);
     }
 
     /** Every renderer in order on its canvas for {@code player}, composed: a later one draws over. */
@@ -368,8 +362,11 @@ public abstract class VMapView extends org.bukkit.craftbukkit.map.CraftMapView {
         return data;
     }
 
-    /** {@code map_item_data} with the box of pixels that differ from {@code last} (all without it); null without a change. */
-    private ClientPackets.Packet patch(byte[] last, byte[] image, byte scale, boolean locked) {
+    /**
+     * The box of pixels that differ from {@code last} (all without it) to a player: through {@code
+     * soulshale.client}, else as {@code map_item_data}; nothing without a change.
+     */
+    private void sendPatch(UUID player, byte[] last, byte[] image, byte scale, boolean locked) {
         int size = VMapCanvas.SIZE;
         int minX = size;
         int minY = size;
@@ -387,13 +384,17 @@ public abstract class VMapView extends org.bukkit.craftbukkit.map.CraftMapView {
             }
         }
         if (maxX < 0) {
-            return null;
+            return;
         }
         int width = maxX - minX + 1;
         int height = maxY - minY + 1;
         byte[] colors = new byte[width * height];
         for (int y = 0; y < height; y++) {
             System.arraycopy(image, (minY + y) * size + minX, colors, y * width, width);
+        }
+        if (ClientApi.on()) {
+            ClientApi.mapColors(player, id, scale, locked, minX, minY, width, height, colors);
+            return;
         }
         ClientPackets.Buf b = new ClientPackets.Buf()
                 .varInt(id)
@@ -406,7 +407,7 @@ public abstract class VMapView extends org.bukkit.craftbukkit.map.CraftMapView {
                 .u8(minY)
                 .varInt(colors.length);
         b.out.writeBytes(colors);
-        return ClientPackets.of("minecraft:map_item_data", b);
+        ClientPackets.send(player, ClientPackets.of("minecraft:map_item_data", b));
     }
 
     /** The server's colours of the map, read once per render pass. */

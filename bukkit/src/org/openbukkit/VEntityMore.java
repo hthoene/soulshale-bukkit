@@ -35,23 +35,25 @@ import org.openbukkit.jvm.Native;
 public interface VEntityMore extends Entity, VEntityBody.KEntity {
     // ----- Packets for the entity's viewers
 
-    /** Sends a packet to the players that see the entity, and to the entity itself when it is a player. */
-    static void broadcast(Entity e, ClientPackets.Packet packet, boolean self) {
-        if (packet == null) {
-            return;
-        }
+    /** An animation of the entity for the players that see it, and for itself when it is a player. */
+    static void animate(Entity e, ClientApi.Animation a, boolean self) {
+        java.util.List<java.util.UUID> viewers = new java.util.ArrayList<>();
         for (Player p : e.getTrackedBy()) {
-            ClientPackets.send(p.getUniqueId(), packet);
+            viewers.add(p.getUniqueId());
         }
         if (self && e instanceof Player) {
-            ClientPackets.send(e.getUniqueId(), packet);
+            viewers.add(e.getUniqueId());
         }
+        ClientApi.animate(e.getEntityId(), a, viewers);
     }
 
-    static ClientPackets.Packet entityEvent(Entity e, int event) {
-        return ClientPackets.of(
-                "minecraft:entity_event",
-                new ClientPackets.Buf().i32(e.getEntityId()).u8(event & 0xFF));
+    /** An animation of the entity for some players. */
+    static void animate(Entity e, ClientApi.Animation a, Collection<Player> players) {
+        java.util.List<java.util.UUID> viewers = new java.util.ArrayList<>();
+        for (Player p : players) {
+            viewers.add(p.getUniqueId());
+        }
+        ClientApi.animate(e.getEntityId(), a, viewers);
     }
 
     @Override
@@ -59,18 +61,13 @@ public interface VEntityMore extends Entity, VEntityBody.KEntity {
         if (!effect.isApplicableTo(this)) {
             throw new IllegalArgumentException(effect + " does not apply to " + getType());
         }
-        broadcast(this, entityEvent(this, effect.getData()), true);
+        animate(this, ClientApi.Animation.event(effect.getData()), true);
     }
 
     @Override
     default void broadcastHurtAnimation(Collection<Player> players) {
         // Vanilla's hurt direction of the entity is not known to the layer: straight ahead.
-        ClientPackets.Packet packet = ClientPackets.of(
-                "minecraft:hurt_animation",
-                new ClientPackets.Buf().varInt(getEntityId()).f32(0));
-        for (Player p : players) {
-            ClientPackets.send(p.getUniqueId(), packet);
-        }
+        animate(this, ClientApi.Animation.hurt(0), players);
     }
 
     @Override
@@ -442,6 +439,11 @@ public interface VEntityMore extends Entity, VEntityBody.KEntity {
 
     @Override
     default void lookAt(double x, double y, double z, io.papermc.paper.entity.LookAnchor anchor) {
+        if (this instanceof VPlayer p && ClientApi.on()) {
+            ClientApi.lookAt(p.getUniqueId(), anchor.ordinal(), x, y, z, -1, 0);
+            turn(p, x, y, z, anchor);
+            return;
+        }
         if (this instanceof VPlayer p) {
             ClientPackets.send(
                     p.getUniqueId(),

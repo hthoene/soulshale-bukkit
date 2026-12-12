@@ -21,8 +21,9 @@ import org.bukkit.entity.Player;
 /**
  * Boss bars the server does not know: Adventure's boss bars shown to players ({@code
  * Audience.showBossBar}) and Bukkit's boss bars without a key ({@code Server.createBossBar(title,
- * ...)}). Each is sent to its viewers as Vanilla's boss event packets; changes reach them as they
- * happen.
+ * ...)}). With {@code soulshale.client} the host keeps each bar per viewer (also over a
+ * reconfiguration); otherwise each is sent to its viewers as Vanilla's boss event packets. Changes
+ * reach the viewers as they happen.
  */
 final class VBossBars {
     private VBossBars() {}
@@ -71,9 +72,12 @@ final class VBossBars {
         final UUID id = UUID.randomUUID();
         final Set<UUID> viewers = ConcurrentHashMap.newKeySet();
         final BossBar bar;
+        /** The host's bar ({@code soulshale.client}), 0 without it. */
+        final long handle;
 
         Shown(BossBar bar) {
             this.bar = bar;
+            this.handle = ClientApi.on() ? ClientApi.barCreate(this, look()) : 0;
         }
 
         Look look() {
@@ -94,6 +98,10 @@ final class VBossBars {
         }
 
         void send(int op) {
+            if (handle != 0) {
+                ClientApi.barSet(handle, look());
+                return;
+            }
             if (viewers.isEmpty()) {
                 return;
             }
@@ -141,7 +149,11 @@ final class VBossBars {
             return n;
         });
         if (s.viewers.add(player)) {
-            ClientPackets.send(player, packet(s.id, ADD, s.look()));
+            if (s.handle != 0) {
+                ClientApi.barShow(s.handle, List.of(player), true);
+            } else {
+                ClientPackets.send(player, packet(s.id, ADD, s.look()));
+            }
         }
     }
 
@@ -151,7 +163,11 @@ final class VBossBars {
         if (s == null || !s.viewers.remove(player)) {
             return;
         }
-        ClientPackets.send(player, packet(s.id, REMOVE, null));
+        if (s.handle != 0) {
+            ClientApi.barShow(s.handle, List.of(player), false);
+        } else {
+            ClientPackets.send(player, packet(s.id, REMOVE, null));
+        }
         if (s.viewers.isEmpty()) {
             SHOWN.remove(bar, s);
             bar.removeListener(s);
@@ -181,12 +197,27 @@ final class VBossBars {
         private volatile BarStyle style;
         private volatile double progress = 1;
         private volatile boolean visible = true;
+        /** The host's bar ({@code soulshale.client}), 0 without it. */
+        private final long handle;
 
         PluginBar(String title, BarColor color, BarStyle style, BarFlag... flags) {
             this.title = title == null ? "" : title;
             this.color = java.util.Objects.requireNonNull(color, "color");
             this.style = VEntityKinds.notNull(style, "Style");
             this.flags.addAll(List.of(flags));
+            this.handle = ClientApi.on() ? ClientApi.barCreate(this, look()) : 0;
+        }
+
+        /** Shows the bar to players or takes it from them. */
+        private void show(java.util.Collection<UUID> to, boolean shown) {
+            if (handle != 0) {
+                ClientApi.barShow(handle, to, shown);
+                return;
+            }
+            ClientPackets.Packet p = packet(id, shown ? ADD : REMOVE, look());
+            for (UUID v : to) {
+                ClientPackets.send(v, p);
+            }
         }
 
         Look look() {
@@ -204,6 +235,10 @@ final class VBossBars {
         }
 
         private void send(int op) {
+            if (handle != 0) {
+                ClientApi.barSet(handle, look());
+                return;
+            }
             if (!visible || players.isEmpty()) {
                 return;
             }
@@ -283,7 +318,7 @@ final class VBossBars {
         public void addPlayer(Player player) {
             VEntityKinds.notNull(player, "Player");
             if (players.add(player.getUniqueId()) && visible) {
-                ClientPackets.send(player.getUniqueId(), packet(id, ADD, look()));
+                show(List.of(player.getUniqueId()), true);
             }
         }
 
@@ -291,17 +326,16 @@ final class VBossBars {
         public void removePlayer(Player player) {
             VEntityKinds.notNull(player, "Player");
             if (players.remove(player.getUniqueId()) && visible) {
-                ClientPackets.send(player.getUniqueId(), packet(id, REMOVE, null));
+                show(List.of(player.getUniqueId()), false);
             }
         }
 
         @Override
         public void removeAll() {
-            for (UUID v : List.copyOf(players)) {
-                players.remove(v);
-                if (visible) {
-                    ClientPackets.send(v, packet(id, REMOVE, null));
-                }
+            List<UUID> all = List.copyOf(players);
+            players.removeAll(all);
+            if (visible) {
+                show(all, false);
             }
         }
 
@@ -324,10 +358,7 @@ final class VBossBars {
                 return;
             }
             this.visible = visible;
-            ClientPackets.Packet p = packet(id, visible ? ADD : REMOVE, look());
-            for (UUID v : List.copyOf(players)) {
-                ClientPackets.send(v, p);
-            }
+            show(List.copyOf(players), visible);
         }
 
         @Override

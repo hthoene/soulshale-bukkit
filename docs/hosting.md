@@ -116,6 +116,10 @@ The JVM's heap counts against your process. The layer sizes it from the process'
 (cgroup `memory.max`) and what the process already uses, and returns unused heap; set it by hand
 with `options` under `[jvm]` in `plugins/openbukkit/config.toml` or `OPENBUKKIT_JVM_OPTIONS`.
 
+Boss bars, plugin scoreboards, per-player borders and the other per-player views go through the
+host's `soulshale.client` interface when it offers one; the JVM option
+`-Dopenbukkit.client-views=packets` makes the layer write their packets itself instead.
+
 ## Files
 
 The layer reads `server.properties` and writes `bukkit.yml`, `commands.yml` and `config/` in the

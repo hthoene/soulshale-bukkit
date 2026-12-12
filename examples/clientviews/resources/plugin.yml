@@ -1,0 +1,13 @@
+name: OpenBukkitClientViews
+version: 1.0.0
+main: org.openbukkit.examples.clientviews.ClientViewsPlugin
+api-version: '26.3'
+description: Test helper of scripts/scenario-test.sh. /cv <step> shows players boss bars, a plugin scoreboard, an own world border and one-shot effects through the Bukkit API.
+commands:
+  cv:
+    description: Runs a client view step (console).
+    usage: /cv <step>
+    permission: openbukkit.clientviews
+permissions:
+  openbukkit.clientviews:
+    default: op

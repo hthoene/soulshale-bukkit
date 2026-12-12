@@ -454,6 +454,7 @@ public final class SelfTest {
         SelfTest844.run();
         SelfTestWorldNames.run();
         SelfTest1030.run();
+        SelfTest1134.run((VWorld) world);
         SelfTestKinds.worldParts();
         SelfTestKinds.worldServerAccess(world);
         legacyMaterials(args.length > 1 ? args[1] : null);

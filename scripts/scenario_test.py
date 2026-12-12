@@ -26,6 +26,10 @@ Step syntax (strings):
   until <a|b> <regex> [s]  waits until the bot got a matching chat line (at most s seconds, 20)
   chat <label>             records the chat the bots got since the last chat step (and the
                            titles of the menus they opened: "screen: <title>")
+  view <label>             like chat, after the bots printed what they see of the per-player
+                           views (boss bars, scoreboard, teams, own border), the one-shot effects
+                           they got since the last view step and what the vanilla client would
+                           refuse ("view: violation ...")
   probe <label> <query>    records a probe answer (ssprobe queries: player, perm, blocks, ...)
   run <label> <command>    records what a console command prints to the log
   motd <label>             records the server list entries of 8 requests (description, players)
@@ -356,7 +360,10 @@ def step(side, s, masks, drop=()):
                 if any(l["bot"] == BOTS[who] and rx.search(chat_text(l)) for l in side.bots.lines):
                     break
             time.sleep(0.3)
-    elif word == "chat":
+    elif word in ("chat", "view"):
+        if word == "view":
+            side.bots.send("say !view")
+            time.sleep(STEP_PAUSE)
         lines = side.bots.take()
         got = {}
         for l in lines:
@@ -370,7 +377,7 @@ def step(side, s, masks, drop=()):
                 # An action bar a plugin refreshes every few ticks: how often is timing.
                 if not (text.startswith("actionbar:") and seen and seen[-1] == text):
                     seen.append(text)
-        return "chat:" + rest, got
+        return word + ":" + rest, got
     elif word == "probe":
         label, _, query = rest.partition(" ")
         return label, side.probe(query)
@@ -467,11 +474,19 @@ def new_errors(paper, soul, masks):
 
 
 def compare(paper, soul):
-    """Labels whose results differ: {label: (paper, soulshale)}."""
+    """Labels whose results differ: {label: (paper, soulshale)}. A label the scenario names in
+    "deviations" is not compared with Paper: Soulshale's result (as JSON) must match every regex
+    of its "expect" instead."""
     diffs = {}
+    deviations = soul.scenario.get("deviations", {})
     for label in paper.results.keys() | soul.results.keys():
         a, b = paper.results.get(label), soul.results.get(label)
-        if a != b:
+        if label in deviations:
+            got = json.dumps(b, sort_keys=True)
+            missing = [rx for rx in deviations[label]["expect"] if not re.search(rx, got)]
+            if missing:
+                diffs[label] = ({"expected": missing}, b)
+        elif a != b:
             diffs[label] = (a, b)
     return diffs
 

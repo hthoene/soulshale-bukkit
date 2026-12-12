@@ -392,6 +392,10 @@ public interface VPlayerMore extends Player, VEntityLiving, VPlayerStations, VEn
         if (value.length > 5120) {
             throw new IllegalArgumentException("Cookie value too large, must be smaller than 5120 bytes");
         }
+        if (ClientApi.on()) {
+            ClientApi.storeCookie(getUniqueId(), key.toString(), value);
+            return;
+        }
         ClientPackets.Buf b = new ClientPackets.Buf().string(key.toString()).varInt(value.length);
         b.out.writeBytes(value);
         ClientPackets.send(getUniqueId(), ClientPackets.of("minecraft:store_cookie", b));

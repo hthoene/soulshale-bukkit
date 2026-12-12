@@ -35,8 +35,10 @@ import org.bukkit.scoreboard.Team;
 
 /**
  * A scoreboard a plugin made ({@code ScoreboardManager.getNewScoreboard}): its objectives, scores
- * and teams live here, and the players who see it ({@code Player.setScoreboard}) get every change
- * as Vanilla's scoreboard packets. Criteria other than dummy and trigger are not tracked on it.
+ * and teams live here, and the players who see it ({@code Player.setScoreboard}) get every change.
+ * With {@code soulshale.client} the host keeps a copy (a board) and shows it to its viewers, also
+ * after a reconfiguration; otherwise the viewers get Vanilla's scoreboard packets from here.
+ * Criteria other than dummy and trigger are not tracked on it.
  */
 public final class VPluginScoreboard implements Scoreboard {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
@@ -72,6 +74,8 @@ public final class VPluginScoreboard implements Scoreboard {
     private final Map<String, PTeam> teams = new LinkedHashMap<>();
     private final Map<String, PTeam> entryTeams = new LinkedHashMap<>();
     private final Set<UUID> viewers = new LinkedHashSet<>();
+    /** The host's board ({@code soulshale.client}), 0 without it. */
+    final long handle = ClientApi.on() ? ClientApi.boardCreate(this) : 0;
 
     // ----- Viewers
 
@@ -106,6 +110,36 @@ public final class VPluginScoreboard implements Scoreboard {
             ClientPackets.send(player, t.packet(1, List.of()));
         }
     }
+
+    /** A change: the host's board gets it, else every viewer its packet. */
+    private void emit(Runnable host, java.util.function.Supplier<ClientPackets.Packet> packet) {
+        if (handle != 0) {
+            host.run();
+        } else {
+            broadcast(packet);
+        }
+    }
+
+    /** A number format as {@code soulshale.client} takes it. */
+    static ClientApi.Format format(NumberFormat f) {
+        if (f == null) {
+            return new ClientApi.Format(org.openbukkit.abi.SoulScoreboard.number_format.NONE, Component.empty());
+        }
+        if (f instanceof StyledFormat st) {
+            return new ClientApi.Format(
+                    org.openbukkit.abi.SoulScoreboard.number_format.STYLED,
+                    Component.empty().style(st.style()));
+        }
+        if (f instanceof FixedFormat x) {
+            return new ClientApi.Format(org.openbukkit.abi.SoulScoreboard.number_format.FIXED, x.component());
+        }
+        return new ClientApi.Format(org.openbukkit.abi.SoulScoreboard.number_format.BLANK, Component.empty());
+    }
+
+    /** Vanilla's {@code Team.Visibility} names by id. */
+    private static final String[] VISIBILITY_NAMES = {"always", "never", "hideForOtherTeams", "hideForOwnTeam"};
+    /** Vanilla's {@code Team.CollisionRule} names in {@link Team.OptionStatus} order. */
+    private static final String[] COLLISION_NAMES = {"always", "never", "pushOtherTeams", "pushOwnTeam"};
 
     /** Sends a packet to every viewer; it is only built when there is one. */
     private void broadcast(java.util.function.Supplier<ClientPackets.Packet> packet) {
@@ -180,7 +214,7 @@ public final class VPluginScoreboard implements Scoreboard {
         }
         Obj o = new Obj(name, criteria, displayName == null ? Component.empty() : displayName, renderType);
         objectives.put(name, o);
-        broadcast(() -> o.packet(0));
+        emit(o::sync, () -> o.packet(0));
         return o;
     }
 
@@ -248,7 +282,7 @@ public final class VPluginScoreboard implements Scoreboard {
             throw new IllegalArgumentException("Display slot cannot be null");
         }
         if (slots.remove(slot) != null) {
-            broadcast(() -> slotPacket(slot, ""));
+            emit(() -> ClientApi.boardDisplay(handle, slotId(slot), ""), () -> slotPacket(slot, ""));
         }
     }
 
@@ -296,9 +330,11 @@ public final class VPluginScoreboard implements Scoreboard {
             any |= o.scores.remove(entry) != null;
         }
         if (any) {
-            broadcast(() -> ClientPackets.of(
-                    "minecraft:reset_score",
-                    new ClientPackets.Buf().string(entry).bool(false)));
+            emit(
+                    () -> ClientApi.boardScoreReset(handle, "", entry),
+                    () -> ClientPackets.of(
+                            "minecraft:reset_score",
+                            new ClientPackets.Buf().string(entry).bool(false)));
         }
     }
 
@@ -363,7 +399,7 @@ public final class VPluginScoreboard implements Scoreboard {
         }
         PTeam t = new PTeam(name);
         teams.put(name, t);
-        broadcast(() -> t.packet(0, t.entries));
+        emit(t::sync, () -> t.packet(0, t.entries));
         return t;
     }
 
@@ -450,7 +486,14 @@ public final class VPluginScoreboard implements Scoreboard {
         }
 
         private void changed() {
-            broadcast(() -> packet(2));
+            emit(this::sync, () -> packet(2));
+        }
+
+        /** The objective to the host's board (an objective without a name stays here). */
+        void sync() {
+            if (!name.isEmpty()) {
+                ClientApi.boardObjective(handle, name, displayName, renderType == RenderType.HEARTS, format(format));
+            }
         }
 
         @Override
@@ -527,7 +570,13 @@ public final class VPluginScoreboard implements Scoreboard {
                 registered = false;
                 objectives.remove(name);
                 slots.values().removeIf(o -> o == this);
-                broadcast(() -> packet(1));
+                emit(
+                        () -> {
+                            if (!name.isEmpty()) {
+                                ClientApi.boardObjectiveRemove(handle, name);
+                            }
+                        },
+                        () -> packet(1));
             }
         }
 
@@ -538,11 +587,11 @@ public final class VPluginScoreboard implements Scoreboard {
                 for (DisplaySlot s : DisplaySlot.values()) {
                     if (slots.get(s) == this && s != slot) {
                         slots.remove(s);
-                        broadcast(() -> slotPacket(s, ""));
+                        emit(() -> ClientApi.boardDisplay(handle, slotId(s), ""), () -> slotPacket(s, ""));
                     }
                 }
                 if (slot != null && slots.put(slot, this) != this) {
-                    broadcast(() -> slotPacket(slot, name));
+                    emit(() -> ClientApi.boardDisplay(handle, slotId(slot), name), () -> slotPacket(slot, name));
                 }
             }
         }
@@ -676,7 +725,13 @@ public final class VPluginScoreboard implements Scoreboard {
         }
 
         private void changed(Data d) {
-            broadcast(() -> objective.scorePacket(entry, d));
+            emit(
+                    () -> {
+                        if (!objective.name.isEmpty()) {
+                            ClientApi.boardScore(handle, objective.name, entry, d.value, d.display, format(d.format));
+                        }
+                    },
+                    () -> objective.scorePacket(entry, d));
         }
 
         @Override
@@ -728,9 +783,18 @@ public final class VPluginScoreboard implements Scoreboard {
             synchronized (VPluginScoreboard.this) {
                 if (data() != null) {
                     objective.scores.remove(entry);
-                    broadcast(() -> ClientPackets.of(
-                            "minecraft:reset_score",
-                            new ClientPackets.Buf().string(entry).bool(true).string(objective.name)));
+                    emit(
+                            () -> {
+                                if (!objective.name.isEmpty()) {
+                                    ClientApi.boardScoreReset(handle, objective.name, entry);
+                                }
+                            },
+                            () -> ClientPackets.of(
+                                    "minecraft:reset_score",
+                                    new ClientPackets.Buf()
+                                            .string(entry)
+                                            .bool(true)
+                                            .string(objective.name)));
                 }
             }
         }
@@ -851,7 +915,24 @@ public final class VPluginScoreboard implements Scoreboard {
         }
 
         private void changed() {
-            broadcast(() -> packet(2, List.of()));
+            emit(this::sync, () -> packet(2, List.of()));
+        }
+
+        /** The team's state to the host's board. */
+        void sync() {
+            ClientApi.boardTeam(
+                    handle,
+                    new ClientApi.Team(
+                            name,
+                            displayName,
+                            prefix,
+                            suffix,
+                            color == null ? "reset" : NamedTextColor.NAMES.key(color),
+                            friendlyFire,
+                            seeInvisibles,
+                            VISIBILITY_NAMES[VISIBILITY_ID[nameTags.ordinal()]],
+                            VISIBILITY_NAMES[VISIBILITY_ID[deathMessages.ordinal()]],
+                            COLLISION_NAMES[collision.ordinal()]));
         }
 
         @Override
@@ -1128,7 +1209,7 @@ public final class VPluginScoreboard implements Scoreboard {
                     }
                 }
                 if (!added.isEmpty()) {
-                    broadcast(() -> packet(3, added));
+                    emit(() -> ClientApi.boardTeamMembers(handle, name, added, true), () -> packet(3, added));
                 }
             }
         }
@@ -1179,7 +1260,7 @@ public final class VPluginScoreboard implements Scoreboard {
                     }
                 }
                 if (!removed.isEmpty()) {
-                    broadcast(() -> packet(4, removed));
+                    emit(() -> ClientApi.boardTeamMembers(handle, name, removed, false), () -> packet(4, removed));
                 }
                 return !removed.isEmpty();
             }
@@ -1220,7 +1301,7 @@ public final class VPluginScoreboard implements Scoreboard {
                 for (String e : entries) {
                     entryTeams.remove(e);
                 }
-                broadcast(() -> packet(1, List.of()));
+                emit(() -> ClientApi.boardTeamRemove(handle, name), () -> packet(1, List.of()));
             }
         }
 

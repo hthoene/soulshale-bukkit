@@ -19,9 +19,10 @@ import org.openbukkit.jvm.Native;
 
 /**
  * Borders of single players ({@link Player#setWorldBorder}): a border of no world, made by
- * {@link org.bukkit.Server#createWorldBorder}, that only its players' clients see. While a player
- * has one, the server's own border packets to that player are dropped, so it stays across world
- * changes until it is removed or the player leaves.
+ * {@link org.bukkit.Server#createWorldBorder}, that only its players' clients see. It stays across
+ * world changes and respawns until it is removed or the player leaves: with {@code soulshale.client}
+ * the host keeps it and its world's border changes skip the player; otherwise the server's own
+ * border packets to that player are dropped here.
  */
 public interface VPlayerBorders extends Player {
     /** The players with their own border. */
@@ -39,6 +40,10 @@ public interface VPlayerBorders extends Player {
             Virtual old = BORDERS.remove(id);
             if (old != null) {
                 old.viewers.remove(id);
+                if (ClientApi.on()) {
+                    ClientApi.setBorder(id, null, 0, 0, 0);
+                    return;
+                }
                 ClientPackets.send(
                         id,
                         ((VWorldBorder) getWorld().getWorldBorder()).initializePacket(),
@@ -53,7 +58,9 @@ public interface VPlayerBorders extends Player {
             setWorldBorder(null);
             return;
         }
-        Listener.start();
+        if (!ClientApi.on()) {
+            Listener.start();
+        }
         Virtual old = BORDERS.put(id, v);
         if (old != null && old != v) {
             old.viewers.remove(id);
@@ -164,6 +171,11 @@ public interface VPlayerBorders extends Player {
 
         private synchronized void sendTo(UUID player) {
             long left = remaining();
+            if (ClientApi.on()) {
+                ClientApi.setBorder(
+                        player, new double[] {centerX, centerZ, getSize(), to}, left, warningBlocks, warningTicks / 20);
+                return;
+            }
             ClientPackets.send(
                     player,
                     ClientPackets.of(

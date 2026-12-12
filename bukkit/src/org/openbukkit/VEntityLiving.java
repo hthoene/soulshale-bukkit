@@ -771,44 +771,22 @@ public interface VEntityLiving extends LivingEntity, VEntityLaunch {
 
     @Override
     default void playHurtAnimation(float yaw) {
-        VEntityMore.broadcast(
-                this,
-                ClientPackets.of(
-                        "minecraft:hurt_animation",
-                        new ClientPackets.Buf().varInt(getEntityId()).f32(yaw + 90)),
-                true);
+        VEntityMore.animate(this, ClientApi.Animation.hurt(yaw + 90), true);
     }
 
     @Override
     default void playPickupItemAnimation(org.bukkit.entity.Item item, int quantity) {
-        VEntityMore.broadcast(
-                this,
-                ClientPackets.of(
-                        "minecraft:take_item_entity",
-                        new ClientPackets.Buf()
-                                .varInt(item.getEntityId())
-                                .varInt(getEntityId())
-                                .varInt(quantity)),
-                true);
-    }
-
-    private void swing(int animation) {
-        VEntityMore.broadcast(
-                this,
-                ClientPackets.of(
-                        "minecraft:animate",
-                        new ClientPackets.Buf().varInt(getEntityId()).u8(animation)),
-                true);
+        VEntityMore.animate(this, ClientApi.Animation.pickup(item.getEntityId(), quantity), true);
     }
 
     @Override
     default void swingMainHand() {
-        swing(0);
+        VEntityMore.animate(this, ClientApi.Animation.swing(true), true);
     }
 
     @Override
     default void swingOffHand() {
-        swing(3);
+        VEntityMore.animate(this, ClientApi.Animation.swing(false), true);
     }
 
     @Override
@@ -836,15 +814,12 @@ public interface VEntityLiving extends LivingEntity, VEntityLaunch {
 
     @Override
     default void broadcastSlotBreak(EquipmentSlot slot) {
-        VEntityMore.broadcast(this, VEntityMore.entityEvent(this, slotBreak(slot)), true);
+        VEntityMore.animate(this, ClientApi.Animation.event(slotBreak(slot)), true);
     }
 
     @Override
     default void broadcastSlotBreak(EquipmentSlot slot, Collection<Player> players) {
-        ClientPackets.Packet packet = VEntityMore.entityEvent(this, slotBreak(slot));
-        for (Player p : players) {
-            ClientPackets.send(p.getUniqueId(), packet);
-        }
+        VEntityMore.animate(this, ClientApi.Animation.event(slotBreak(slot)), players);
     }
 
     // ----- Sounds (the type's own sound events, else the generic ones, as Vanilla names them)

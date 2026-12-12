@@ -263,16 +263,32 @@ final class VParticles {
 
     /** A level event with its raw data, as Paper's int overloads send it whatever data the effect takes. */
     static void effectRaw(VWorld world, Location at, Effect effect, int data, int radius) {
-        ClientPackets.Packet packet = levelEvent(effect, at, data);
         double r2 = (double) radius * radius;
+        java.util.List<java.util.UUID> near = new java.util.ArrayList<>();
         for (Player p : world.getPlayers()) {
             Location l = p.getLocation();
             double dx = l.getX() - at.getX();
             double dy = l.getY() - at.getY();
             double dz = l.getZ() - at.getZ();
             if (dx * dx + dy * dy + dz * dz <= r2) {
-                ClientPackets.send(p.getUniqueId(), packet);
+                near.add(p.getUniqueId());
             }
+        }
+        send(at, effect, data, near);
+    }
+
+    /** A level event for players: through {@code soulshale.client}, else as Vanilla's packet. */
+    static void send(Location at, Effect effect, int data, java.util.Collection<java.util.UUID> players) {
+        if (players.isEmpty()) {
+            return;
+        }
+        if (ClientApi.on() && at.getWorld() instanceof VWorld) {
+            ClientApi.levelEvent(at, effect.getId(), data, players);
+            return;
+        }
+        ClientPackets.Packet packet = levelEvent(effect, at, data);
+        for (java.util.UUID p : players) {
+            ClientPackets.send(p, packet);
         }
     }
 }
