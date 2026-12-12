@@ -88,12 +88,12 @@ final class WorldStateEvents {
             if (generated && Events.listens(org.bukkit.event.world.ChunkPopulateEvent.class)) {
                 events.add(new org.bukkit.event.world.ChunkPopulateEvent(chunk));
             }
-            // The chunk's entities load with it.
-            if (Events.listens(org.bukkit.event.world.EntitiesLoadEvent.class)) {
+            // The chunk's entities load with it (where the server has no event of its own).
+            if (!ServerStateEvents.NATIVE && Events.listens(org.bukkit.event.world.EntitiesLoadEvent.class)) {
                 events.add(new org.bukkit.event.world.EntitiesLoadEvent(chunk, List.of(chunk.getEntities())));
             }
         } else {
-            if (Events.listens(org.bukkit.event.world.EntitiesUnloadEvent.class)) {
+            if (!ServerStateEvents.NATIVE && Events.listens(org.bukkit.event.world.EntitiesUnloadEvent.class)) {
                 events.add(new org.bukkit.event.world.EntitiesUnloadEvent(chunk, List.of(chunk.getEntities())));
             }
             if (Events.listens(ChunkUnloadEvent.class)) {

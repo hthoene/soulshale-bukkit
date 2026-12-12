@@ -60,6 +60,60 @@ public abstract class VPlayerDisplay extends VPlayerMenus {
         send(Texts.json(message), SoulCore.text_format.JSON);
     }
 
+    /** Whether the server sends chat of a chat type and deletes signed messages (players 1.16). */
+    private static final boolean CHAT_TYPES = Native.minor(SoulPlayers.NAME, SoulPlayers.MAJOR) >= 16;
+
+    @Override
+    public void sendMessage(Component message, net.kyori.adventure.chat.ChatType.Bound boundChatType) {
+        if (!CHAT_TYPES) {
+            sendMessage(message);
+            return;
+        }
+        var s = Native.scratch();
+        MemorySegment spec = s.alloc(SoulPlayers.ChatSpec.SIZE);
+        spec.set(JAVA_INT, SoulPlayers.ChatSpec.size, (int) SoulPlayers.ChatSpec.SIZE);
+        MemorySegment.copy(
+                s.str(boundChatType.type().key().asString()),
+                0,
+                spec,
+                SoulPlayers.ChatSpec.chat_type,
+                SoulCore.Str.SIZE);
+        Component target = boundChatType.target();
+        MemorySegment.copy(
+                s.text(Texts.json(message), SoulCore.text_format.JSON),
+                0,
+                spec,
+                SoulPlayers.ChatSpec.message,
+                SoulCore.Text.SIZE);
+        MemorySegment.copy(
+                s.text(Texts.json(boundChatType.name()), SoulCore.text_format.JSON),
+                0,
+                spec,
+                SoulPlayers.ChatSpec.sender,
+                SoulCore.Text.SIZE);
+        MemorySegment.copy(
+                target == null
+                        ? s.text("", SoulCore.text_format.PLAIN)
+                        : s.text(Texts.json(target), SoulCore.text_format.JSON),
+                0,
+                spec,
+                SoulPlayers.ChatSpec.target,
+                SoulCore.Text.SIZE);
+        int status = SoulPlayers.send_chat(Native.plugin, s.uuid(uuid), spec);
+        if (status == SoulCore.status.NOT_FOUND) {
+            throw new IllegalArgumentException(
+                    "Unknown chat type " + boundChatType.type().key());
+        }
+    }
+
+    @Override
+    public void deleteMessage(net.kyori.adventure.chat.SignedMessage.Signature signature) {
+        if (CHAT_TYPES) {
+            var s = Native.scratch();
+            SoulPlayers.delete_chat(Native.plugin, s.uuid(uuid), ClientApi.bytes(s, signature.bytes()));
+        }
+    }
+
     @Override
     public void sendRawMessage(String message) {
         sendMessage(message);

@@ -24,7 +24,10 @@ final class ServerTicks {
 
     /** A plugin registered a listener for {@code type}: start the task if it is one of the two. */
     static void listened(Class<?> type) {
-        if (started || (type != ServerTickStartEvent.class && type != ServerTickEndEvent.class)) {
+        // The server fires both itself (soulshale.events 1.30, {@link ServerStateEvents}).
+        if (ServerStateEvents.NATIVE
+                || started
+                || (type != ServerTickStartEvent.class && type != ServerTickEndEvent.class)) {
             return;
         }
         started = true;
