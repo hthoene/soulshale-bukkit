@@ -35,6 +35,7 @@ import org.bukkit.util.BlockTransformer;
 import org.bukkit.util.BlockVector;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.EntityTransformer;
+import org.openbukkit.jvm.Native;
 
 /**
  * Bukkit's structure templates ({@code StructureManager}): Vanilla's structure files
@@ -286,6 +287,20 @@ final class VStructures implements StructureManager {
         }
 
         /**
+         * Loads the chunks the template can reach from the origin in any rotation and mirror, as
+         * Bukkit's block writes do: the server places only into loaded chunks.
+         */
+        private void loadArea(World world, int ox, int oz) {
+            int reach = Math.max(sizeX, sizeZ);
+            int id = ((VWorld) world).id;
+            for (int cx = (ox - reach) >> 4; cx <= (ox + reach) >> 4; cx++) {
+                for (int cz = (oz - reach) >> 4; cz <= (oz + reach) >> 4; cz++) {
+                    NativeAccess.loadChunk(id, cx, cz);
+                }
+            }
+        }
+
+        /**
          * Places the template by the server's structure placement ({@code soulshale.structures});
          * false when the server did not take it (the caller places block by block). A world the
          * calling thread does not own gets it on its own thread, as the layer's other writes.
@@ -308,12 +323,19 @@ final class VStructures implements StructureManager {
             long seed = random.nextLong();
             Runnable placed = () -> {
                 try {
-                    StructuresApi.place(
+                    loadArea(world, ox, oz);
+                    int later = StructuresApi.place(
                             world, template, ox, oy, oz, rotation, mirror, integrity, seed, palette, includeEntities);
+                    if (later != org.openbukkit.abi.SoulCore.status.OK) {
+                        Native.log(
+                                org.openbukkit.abi.SoulCore.log_level.WARN,
+                                "Structure placement failed (" + later + "): " + Native.lastError());
+                    }
                 } finally {
                     StructuresApi.release(template);
                 }
             };
+            loadArea(world, ox, oz);
             int status = StructuresApi.place(
                     world, template, ox, oy, oz, rotation, mirror, integrity, seed, palette, includeEntities);
             if (status == org.openbukkit.abi.SoulCore.status.OK) {
@@ -324,6 +346,10 @@ final class VStructures implements StructureManager {
                 return true;
             }
             StructuresApi.release(template);
+            Native.log(
+                    org.openbukkit.abi.SoulCore.log_level.WARN,
+                    "Structure placement by the server failed (" + status + "), placing block by block: "
+                            + Native.lastError());
             return false;
         }
 
@@ -567,12 +593,12 @@ final class VStructures implements StructureManager {
         return root;
     }
 
-    /** A block state as a palette entry ({@code Name}, {@code Properties}). */
+    /** A block state as a palette entry ({@code id}, {@code properties}, as Vanilla writes it). */
     private static Map<String, Object> stateNbt(BlockData d) {
         String s = d.getAsString();
         Map<String, Object> m = new LinkedHashMap<>();
         int bracket = s.indexOf('[');
-        m.put("Name", bracket < 0 ? s : s.substring(0, bracket));
+        m.put("id", bracket < 0 ? s : s.substring(0, bracket));
         if (bracket >= 0 && s.endsWith("]") && bracket + 1 < s.length() - 1) {
             Map<String, Object> props = new LinkedHashMap<>();
             for (String kv : s.substring(bracket + 1, s.length() - 1).split(",")) {
@@ -581,18 +607,23 @@ final class VStructures implements StructureManager {
                     props.put(kv.substring(0, eq), kv.substring(eq + 1));
                 }
             }
-            m.put("Properties", props);
+            m.put("properties", props);
         }
         return m;
     }
 
-    /** A palette entry as block data; air for an unknown block. */
+    /**
+     * A palette entry as block data ({@code id} and {@code properties}, or the {@code Name} and
+     * {@code Properties} of older files); air for an unknown block.
+     */
     private static BlockData blockData(Object entry) {
-        if (!(entry instanceof Map<?, ?> m) || !(m.get("Name") instanceof String name)) {
+        if (!(entry instanceof Map<?, ?> m)
+                || !((m.containsKey("id") ? m.get("id") : m.get("Name")) instanceof String name)) {
             return Bukkit.createBlockData(org.bukkit.Material.AIR);
         }
+        Object properties = m.containsKey("properties") ? m.get("properties") : m.get("Properties");
         StringBuilder b = new StringBuilder(name);
-        if (m.get("Properties") instanceof Map<?, ?> props && !props.isEmpty()) {
+        if (properties instanceof Map<?, ?> props && !props.isEmpty()) {
             b.append('[');
             boolean comma = false;
             for (Map.Entry<?, ?> p : props.entrySet()) {

@@ -41,9 +41,13 @@ import org.openbukkit.jvm.Native;
 final class ServerStateEvents {
     private ServerStateEvents() {}
 
-    /** Whether the server fires the events of soulshale.events 1.30. */
-    static final boolean NATIVE =
-            !Native.table(SoulEvents.NAME, SoulEvents.MAJOR, 30).equals(MemorySegment.NULL);
+    /**
+     * Whether the server fires the events of soulshale.events 1.30. The JVM option {@code
+     * -Dopenbukkit.server-events=layer} keeps the layer's own paths (ping packets, tick
+     * emulation, cookie packets) to compare both.
+     */
+    static final boolean NATIVE = !"layer".equals(System.getProperty("openbukkit.server-events"))
+            && !Native.table(SoulEvents.NAME, SoulEvents.MAJOR, 30).equals(MemorySegment.NULL);
 
     static void kinds(Map<Class<? extends Event>, Integer> m) {
         if (!NATIVE) {

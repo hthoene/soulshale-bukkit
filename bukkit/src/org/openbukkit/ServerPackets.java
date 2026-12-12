@@ -65,7 +65,8 @@ final class ServerPackets {
             UNTRACK,
             CONDUCT,
             RECONFIGURE,
-            "com/destroystokyo/paper/event/server/PaperServerListPingEvent");
+            "com/destroystokyo/paper/event/server/PaperServerListPingEvent",
+            "com/destroystokyo/paper/event/server/AsyncTabCompleteEvent");
 
     interface Handler {
         /** A replacement body, {@link #CANCEL}, or null to leave the packet as it is. */
