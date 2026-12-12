@@ -449,10 +449,9 @@ public final class NmsMode {
             names.add("all plugins (nms = \"on\")");
         }
         // Mojang's classes come from the server's jar: the layer's internals are made for one version.
-        String server = ServerGame.get().minecraft();
-        if (!VBuildInfo.NMS_MINECRAFT.equals("unknown") && !VBuildInfo.NMS_MINECRAFT.equals(server)) {
-            off = "the server runs Minecraft " + server + "; NMS mode is made for Minecraft " + VBuildInfo.NMS_MINECRAFT
-                    + " only (plugins that use only the Bukkit/Paper API are not affected)";
+        if (VBuildInfo.otherMinecraft()) {
+            off = "the server runs Minecraft " + VServer.MINECRAFT + "; NMS mode is made for Minecraft "
+                    + VBuildInfo.NMS_MINECRAFT + " only (plugins that use only the Bukkit/Paper API are not affected)";
             Native.log(SoulCore.log_level.WARN, "NMS mode is off for " + String.join(", ", names) + ": " + off);
             return;
         }

@@ -207,7 +207,7 @@ final class VRegistry<T extends Keyed> implements Registry<T> {
      * have gets a stand-in, so that the class still initialises; plugins asking for that key get
      * null. Such entries: those this Minecraft version no longer has ({@code Fluid.FLOWING_WATER}
      * and {@code Sound.INTENTIONALLY_EMPTY} since 26.4), and on a server of an older Minecraft
-     * version the newer ones (logged once per registry).
+     * version the newer ones (logged once per registry at debug level).
      */
     private boolean inConstants() {
         return WALKER.walk(frames -> frames.anyMatch(f -> f.getMethodName().equals("<clinit>")
@@ -227,8 +227,9 @@ final class VRegistry<T extends Keyed> implements Registry<T> {
     private void logStandIn(NamespacedKey k) {
         if (!standInsLogged) {
             standInsLogged = true;
+            // Debug level: it comes when a plugin first touches the constants, amid its own output.
             Native.log(
-                    SoulCore.log_level.INFO,
+                    SoulCore.log_level.DEBUG,
                     "The server has no " + k + " in " + key.key().asString() + " (and maybe more entries the API "
                             + "names): their API constants are stand-ins, lookups by key give null");
         }

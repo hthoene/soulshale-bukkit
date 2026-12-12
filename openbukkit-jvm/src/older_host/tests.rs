@@ -19,7 +19,7 @@ fn profile_filters_listed_registries_only() {
     assert_eq!(p.tables.get("soulshale.events"), Some(&(24, 40)));
     assert!(p.knows("minecraft:block", "stone"));
     assert!(p.knows("minecraft:block", "minecraft:stone"));
-    assert!(!p.knows("minecraft:block", "minecraft:pale_oak_log"));
+    assert!(!p.knows("minecraft:block", "minecraft:new_block"));
     assert!(p.knows("minecraft:entity_type", "minecraft:anything"));
     assert!(Profile::parse("entry a b\n").is_err());
 }
@@ -163,7 +163,7 @@ unsafe extern "C" fn key_name(
         if key == 1 {
             "minecraft:stone"
         } else {
-            "minecraft:pale_oak_log"
+            "minecraft:new_block"
         },
     )
 }
@@ -190,7 +190,7 @@ unsafe extern "C" fn entries(
     _registry: abi::Str,
     out: *const abi::ListSink<abi::Str>,
 ) -> Status {
-    for e in ["minecraft:stone", "minecraft:pale_oak_log"] {
+    for e in ["minecraft:stone", "minecraft:new_block"] {
         let s = abi::Str::new(e);
         // SAFETY: the caller's sink.
         unsafe { ((*out).push)((*out).state, &raw const s) };
@@ -313,12 +313,12 @@ fn older_host_filters_what_the_layer_sees() {
     let st = unsafe {
         (b.parse_state)(
             1,
-            abi::Str::new("minecraft:pale_oak_log[axis=y]"),
+            abi::Str::new("minecraft:new_block[axis=y]"),
             &raw mut state,
         )
     };
     assert_eq!(st, status::INVALID_ARGUMENT);
-    assert!(last(root).contains("pale_oak_log"));
+    assert!(last(root).contains("new_block"));
     assert_eq!(last(root), "host error");
     // SAFETY: valid arguments.
     let st = unsafe { (b.parse_state)(1, abi::Str::new("stone"), &raw mut state) };

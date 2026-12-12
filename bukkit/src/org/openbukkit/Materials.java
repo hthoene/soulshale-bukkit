@@ -33,61 +33,13 @@ public final class Materials {
         return Arrays.copyOf(all, n);
     }
 
-    /** The modern materials the server has as a block or an item; null until the server answered. */
-    private static volatile Material[] present;
-
     /**
-     * {@code Material.values()} for plugins, as on Paper: without the legacy materials, and on a
-     * server of an older Minecraft version without the blocks and items it does not have.
+     * {@code Material.values()} for plugins, as on Paper: without the legacy materials. On a server
+     * of an older Minecraft version it still lists the newer ones (plugins' switch tables index it
+     * by ordinal); those are neither blocks nor items there ({@code isBlock()}, {@code isItem()}).
      */
     public static Material[] modernValues() {
-        Material[] p = present;
-        return (p == null ? present() : p).clone();
-    }
-
-    private static synchronized Material[] present() {
-        if (present != null) {
-            return present;
-        }
-        java.util.Set<String> known = new java.util.HashSet<>();
-        for (String registry : new String[] {"minecraft:block", "minecraft:item"}) {
-            java.util.List<String> entries;
-            try {
-                var s = Native.scratch();
-                entries = Native.strings(sink -> SoulData.registry_entries(Native.plugin, s.str(registry), sink));
-            } catch (UnsupportedOperationException e) {
-                // No server (the self test) or one without the call: all of them.
-                entries = null;
-            }
-            if (entries == null) {
-                return MODERN;
-            }
-            known.addAll(entries);
-        }
-        java.util.List<Material> out = new java.util.ArrayList<>(MODERN.length);
-        java.util.List<String> missing = new java.util.ArrayList<>();
-        for (Material m : MODERN) {
-            if (known.contains(m.getKey().toString())) {
-                out.add(m);
-            } else {
-                missing.add(m.name());
-            }
-        }
-        if (out.isEmpty()) {
-            // A server that lists no blocks or items: nothing to go by.
-            present = MODERN;
-            return MODERN;
-        }
-        if (!missing.isEmpty()) {
-            Native.log(
-                    SoulCore.log_level.INFO,
-                    "Material.values() lists " + out.size() + " of " + MODERN.length
-                            + " materials: the server (Minecraft " + VServer.MINECRAFT + ") has no "
-                            + String.join(", ", missing.subList(0, Math.min(5, missing.size())))
-                            + (missing.size() > 5 ? " and " + (missing.size() - 5) + " more" : ""));
-        }
-        present = out.toArray(new Material[0]);
-        return present;
+        return MODERN.clone();
     }
 
     /** Materials whose missing block was logged (once each). */

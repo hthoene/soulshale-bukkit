@@ -11,7 +11,9 @@
 # pass alone where Paper cannot run its plugins: reference_gap in scripts/scenarios.py; or be
 # unsupported by its plugin on both servers), or when such a known gap no longer holds with the
 # newest Paper build and plugin versions (re-tested in the same run). Then
-# the startup time of a part of that set, first and second start (scripts/startup-bench.sh).
+# the startup time of a part of that set, first and second start (scripts/startup-bench.sh), and
+# the plugins of the set that use only the Bukkit/Paper API on a simulated host of an older
+# Minecraft version (scripts/scenario-test.sh --older-host).
 name: plugin-suite
 
 on:
@@ -80,10 +82,23 @@ jobs:
           SOULSHALE_EULA: "true"
           SOULSHALE_BIN: soulshale/target/release-fast/soulshale
         run: scripts/startup-bench.sh --no-build
+      # The plugins of the set that use only the Bukkit/Paper API, on a simulated host of an older
+      # Minecraft version (docs/hosting.md, Minecraft versions): its version, registry entries and
+      # older interface minors.
+      - name: Older Minecraft host
+        if: success() || failure()
+        env:
+          SOULSHALE_EULA: "true"
+          SOULSHALE_BIN: soulshale/target/release-fast/soulshale
+          LOADBOT_BIN: soulshale/target/release-fast/loadbot
+        run: >-
+          scripts/scenario-test.sh --suite --jobs 2 --no-build --older-host 1.21.11
+          --only "Baseline (no plugins),EssentialsX,EssentialsX Chat,LuckPerms,WorldEdit,WorldGuard,Multiverse-Core,PlaceholderAPI,CommandPanels,CoreProtect"
       - name: Report
         if: always()
         run: |
           cat build/scenario-test/report.md >> "$GITHUB_STEP_SUMMARY" || true
+          cat build/scenario-test-older-1.21.11/report.md >> "$GITHUB_STEP_SUMMARY" || true
           cat build/startup-bench/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
@@ -96,4 +111,6 @@ jobs:
             build/startup-bench/*.log
             build/startup-bench/report.*
             build/scenario-test/run/*/*/logs/latest.log
+            build/scenario-test-older-1.21.11/report.*
+            build/scenario-test-older-1.21.11/run/*/*/logs/latest.log
           if-no-files-found: warn

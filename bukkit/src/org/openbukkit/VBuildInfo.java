@@ -20,6 +20,11 @@ public final class VBuildInfo implements ServerBuildInfo {
     /** The Minecraft version NMS mode is built for ({@code nms/minecraft.txt}); "unknown" without the build's file. */
     static final String NMS_MINECRAFT = resource("nms-minecraft");
 
+    /** Whether the server runs another Minecraft version than the one the layer is made for (an older one). */
+    public static boolean otherMinecraft() {
+        return !NMS_MINECRAFT.equals("unknown") && !NMS_MINECRAFT.equals(VServer.MINECRAFT);
+    }
+
     /** The first line of a build file next to this class, "unknown" without it. */
     private static String resource(String name) {
         try (InputStream in = VBuildInfo.class.getResourceAsStream(name)) {

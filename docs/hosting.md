@@ -62,10 +62,12 @@ older host:
   `getVersion()`), and the layer tells no plugin a version newer than the host's.
 - **Blocks, items, registries:** the host lists only what it has (`data.registry_entries`,
   `registry_entry`, `tag_entries`, `block_type`, `item_type`, `blocks.parse_state`,
-  `items.create`, `items.component`). `Material.values()` and the registries then list only
-  that; API constants of newer entries (`BlockType.PALE_OAK_LOG`, `DataComponentTypes.*`) are
-  stand-ins that plugins cannot look up, and a block the host lacks fails with
-  `IllegalArgumentException`, as Paper fails for a material that is no block. Each logs one line.
+  `items.create`, `items.component`). The registries then list only that, newer materials are
+  neither blocks nor items (`Material.isBlock()`, `isItem()`; `Material.values()` keeps them, as
+  plugins index it by ordinal), API constants of newer entries (such as newer
+  `BlockType` and `DataComponentTypes` constants) are stand-ins that plugins cannot look up, and a block the host lacks
+  fails with `IllegalArgumentException` and one log line, as Paper fails for a material that is
+  no block.
 - **Interface versions:** functions of newer interface minors the host does not offer fail only
   when called, with `UnsupportedOperationException` naming the function
   (`players.load_data`).

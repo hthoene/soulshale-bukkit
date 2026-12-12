@@ -2,7 +2,8 @@
 # Scenario test: the core features of the most used plugins, the same scripted steps on Paper (the
 # build of nms/paper.txt: the Minecraft version the load bot speaks) and on a host with this layer,
 # and what players and admins see compared (scripts/scenarios.py, scripts/scenario_test.py).
-# Report in build/scenario-test/report.md and report.json.
+# Report in build/scenario-test/report.md and report.json (with --older-host <version> in
+# build/scenario-test-older-<version>/).
 # Needs the host (SERVER_CMD, see host_server in env.sh; docs/hosting.md says what it must do), the
 # load bot (tools/loadbot in the Soulshale repository, with --log-chat) and EULA=true (you agree to
 # the Minecraft EULA for the test servers):
@@ -68,4 +69,4 @@ CATALOGUE="$BUILD/plugin-test/catalogue.json"
 exec python3 "$ROOT/scripts/scenario_test.py" --server "$SERVER" \
     --loadbot "$(realpath "$LOADBOT_BIN")" --layer "$BUILD/dist/plugins/openbukkit" --probe "$BUILD/OpenBukkitProbe.jar" --local "$BUILD/local-plugins" \
     --paper "$PAPER_JAR" --paper-version "$PAPER_VERSION" --paper-build "$PAPER_BUILD" --java-home "$JAVA_HOME" --catalogue "$CATALOGUE" \
-    --out "$BUILD/scenario-test" --cache "$CACHE" "${ARGS[@]}"
+    --out "$BUILD/scenario-test${OLDER_HOST:+-older-$OLDER_HOST}" --cache "$CACHE" "${ARGS[@]}"
