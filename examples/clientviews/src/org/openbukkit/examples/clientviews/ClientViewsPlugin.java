@@ -131,9 +131,10 @@ public final class ClientViewsPlugin extends JavaPlugin {
             case "bordernull" -> b.setWorldBorder(null);
             // Who sees whom (Entity.getTrackedBy): the one-shot effects reach the other player
             // only through it.
-            case "tracked" -> getLogger()
-                    .info("tracked: a by " + names(List.copyOf(a.getTrackedBy())) + ", b by "
-                            + names(List.copyOf(b.getTrackedBy())));
+            case "tracked" ->
+                getLogger()
+                        .info("tracked: a by " + names(List.copyOf(a.getTrackedBy())) + ", b by "
+                                + names(List.copyOf(b.getTrackedBy())));
             case "shots" -> shots(a, b);
             case "swing" -> a.swingMainHand();
             default -> {
