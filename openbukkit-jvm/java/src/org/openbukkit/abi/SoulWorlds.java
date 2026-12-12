@@ -1313,7 +1313,7 @@ public final class SoulWorlds {
     }
 
     private static final class H_particles {
-        static final MethodHandle H = Native.link(T.TABLE, 416, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "worlds.particles", 416, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** worlds.particles [global] (normal). */
     public static int particles(int plugin, MemorySegment world, MemorySegment particles, MemorySegment to) {
@@ -1328,7 +1328,7 @@ public final class SoulWorlds {
     }
 
     private static final class H_play_sound {
-        static final MethodHandle H = Native.link(T.TABLE, 424, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "worlds.play_sound", 424, FunctionDescriptor.of(JAVA_INT, JAVA_INT, SoulCore.WorldHandle.LAYOUT, ADDRESS, ADDRESS), false);
     }
     /** worlds.play_sound [global] (normal). */
     public static int play_sound(int plugin, MemorySegment world, MemorySegment sound, MemorySegment to) {

@@ -694,7 +694,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_heights {
-        static final MethodHandle H = Native.link(T.TABLE, 264, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.heights", 264, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, JAVA_INT, JAVA_INT, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** blocks.heights [read(world)] (normal). */
     public static int heights(MemorySegment ctx, MemorySegment world, int chunk_x, int chunk_z, int heightmap, MemorySegment out) {
@@ -709,7 +709,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_data {
-        static final MethodHandle H = Native.link(T.TABLE, 272, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.data", 272, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** blocks.data [read(world, pos)] -> Each<DataValue> (normal). */
     public static int data(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment key, MemorySegment out) {
@@ -724,7 +724,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_set_data {
-        static final MethodHandle H = Native.link(T.TABLE, 280, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.set_data", 280, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT, ADDRESS), false);
     }
     /** blocks.set_data [write(world, pos)] (normal). */
     public static int set_data(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment key, MemorySegment value) {
@@ -739,7 +739,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_remove_data {
-        static final MethodHandle H = Native.link(T.TABLE, 288, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.remove_data", 288, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Str.LAYOUT), false);
     }
     /** blocks.remove_data [write(world, pos)] (normal). */
     public static int remove_data(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment key) {
@@ -754,7 +754,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_data_keys {
-        static final MethodHandle H = Native.link(T.TABLE, 296, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.data_keys", 296, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.data_keys [read(world, pos)] -> Each<Str> (normal). */
     public static int data_keys(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -769,7 +769,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_entity_nbt_bytes {
-        static final MethodHandle H = Native.link(T.TABLE, 304, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.entity_nbt_bytes", 304, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, ADDRESS), false);
     }
     /** blocks.entity_nbt_bytes [read(world, pos)] -> Bytes (normal). */
     public static int entity_nbt_bytes(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment out) {
@@ -784,7 +784,7 @@ public final class SoulBlocks {
     }
 
     private static final class H_merge_entity_nbt_bytes {
-        static final MethodHandle H = Native.link(T.TABLE, 312, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "blocks.merge_entity_nbt_bytes", 312, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.WorldHandle.LAYOUT, SoulCore.BlockPos.LAYOUT, SoulCore.Bytes.LAYOUT), false);
     }
     /** blocks.merge_entity_nbt_bytes [write(world, pos)] (normal). */
     public static int merge_entity_nbt_bytes(MemorySegment ctx, MemorySegment world, MemorySegment pos, MemorySegment nbt) {

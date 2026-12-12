@@ -337,7 +337,7 @@ public final class SoulItems {
     }
 
     private static final class H_components {
-        static final MethodHandle H = Native.link(T.TABLE, 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.components", 168, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS), false);
     }
     /** items.components [global] -> Bytes (normal). */
     public static int components(int plugin, long stack, MemorySegment out) {
@@ -352,7 +352,7 @@ public final class SoulItems {
     }
 
     private static final class H_set_components {
-        static final MethodHandle H = Native.link(T.TABLE, 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.set_components", 176, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Bytes.LAYOUT), false);
     }
     /** items.set_components [global] (normal). */
     public static int set_components(int plugin, long stack, MemorySegment nbt) {
@@ -367,7 +367,7 @@ public final class SoulItems {
     }
 
     private static final class H_reset_component {
-        static final MethodHandle H = Native.link(T.TABLE, 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "items.reset_component", 184, FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_LONG, SoulCore.Str.LAYOUT), false);
     }
     /** items.reset_component [global] (normal). */
     public static int reset_component(int plugin, long stack, MemorySegment name) {

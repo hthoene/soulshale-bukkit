@@ -1095,7 +1095,7 @@ public final class SoulEntities {
     }
 
     private static final class H_get_many {
-        static final MethodHandle H = Native.link(T.TABLE, 296, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.get_many", 296, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Items.LAYOUT, SoulCore.Items.LAYOUT), false);
     }
     /** entities.get_many [read(entity)] (normal). */
     public static int get_many(MemorySegment ctx, MemorySegment entity, MemorySegment props, MemorySegment out) {
@@ -1110,7 +1110,7 @@ public final class SoulEntities {
     }
 
     private static final class H_nbt_bytes {
-        static final MethodHandle H = Native.link(T.TABLE, 304, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.nbt_bytes", 304, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, ADDRESS), false);
     }
     /** entities.nbt_bytes [read(entity)] -> Bytes (normal). */
     public static int nbt_bytes(MemorySegment ctx, MemorySegment entity, MemorySegment out) {
@@ -1125,7 +1125,7 @@ public final class SoulEntities {
     }
 
     private static final class H_merge_nbt_bytes {
-        static final MethodHandle H = Native.link(T.TABLE, 312, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "entities.merge_nbt_bytes", 312, FunctionDescriptor.of(JAVA_INT, ADDRESS, SoulCore.Uuid.LAYOUT, SoulCore.Bytes.LAYOUT), false);
     }
     /** entities.merge_nbt_bytes [write(entity)] (normal). */
     public static int merge_nbt_bytes(MemorySegment ctx, MemorySegment entity, MemorySegment nbt) {

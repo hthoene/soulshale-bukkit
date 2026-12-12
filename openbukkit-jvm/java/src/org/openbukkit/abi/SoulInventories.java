@@ -567,7 +567,7 @@ public final class SoulInventories {
     }
 
     private static final class H_holder_size {
-        static final MethodHandle H = Native.link(T.TABLE, 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "inventories.holder_size", 224, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS), false);
     }
     /** inventories.holder_size [read(holder)] -> u32 (normal). */
     public static int holder_size(MemorySegment ctx, MemorySegment holder, MemorySegment out) {
@@ -582,7 +582,7 @@ public final class SoulInventories {
     }
 
     private static final class H_slots {
-        static final MethodHandle H = Native.link(T.TABLE, 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "inventories.slots", 232, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** inventories.slots [read(holder)] (normal). */
     public static int slots(MemorySegment ctx, MemorySegment holder, int first, MemorySegment out) {
@@ -597,7 +597,7 @@ public final class SoulInventories {
     }
 
     private static final class H_set_slots {
-        static final MethodHandle H = Native.link(T.TABLE, 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "inventories.set_slots", 240, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, SoulCore.Items.LAYOUT), false);
     }
     /** inventories.set_slots [write(holder)] (normal). */
     public static int set_slots(MemorySegment ctx, MemorySegment holder, int first, MemorySegment stacks) {
@@ -612,7 +612,7 @@ public final class SoulInventories {
     }
 
     private static final class H_offers {
-        static final MethodHandle H = Native.link(T.TABLE, 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "inventories.offers", 248, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS), false);
     }
     /** inventories.offers [read(holder)] -> Each<MerchantOffer> (normal). */
     public static int offers(MemorySegment ctx, MemorySegment holder, MemorySegment out) {
@@ -627,7 +627,7 @@ public final class SoulInventories {
     }
 
     private static final class H_set_offers {
-        static final MethodHandle H = Native.link(T.TABLE, 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, SoulCore.Items.LAYOUT), false);
+        static final MethodHandle H = Native.link(T.TABLE, "inventories.set_offers", 256, FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, SoulCore.Items.LAYOUT), false);
     }
     /** inventories.set_offers [write(holder)] (normal). */
     public static int set_offers(MemorySegment ctx, MemorySegment holder, MemorySegment offers) {

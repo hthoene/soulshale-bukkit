@@ -1126,7 +1126,7 @@ public final class SoulPlayers {
     }
 
     private static final class H_known {
-        static final MethodHandle H = Native.link(T.TABLE, 392, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
+        static final MethodHandle H = Native.link(T.TABLE, "players.known", 392, FunctionDescriptor.of(JAVA_INT, JAVA_INT, ADDRESS), false);
     }
     /** players.known [global] -> Each<KnownPlayer> (normal). */
     public static int known(int plugin, MemorySegment out) {
